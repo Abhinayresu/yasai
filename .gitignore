@@ -1,10 +1,25 @@
+# Environment files
 .env*
+
+# Python
 __pycache__/
+*.py[cod]
+*$py.class
 .venv/
+env/
+venv/
+ENV/
+
+# Logs
 *.log
 backend_startup_error.txt
 file_list.txt
+
+# OS
+.FullName
+.DS_Store
+Thumbs.db
+
+# Project specific
 uploads/
 test_serve/
-.FullName
-mock_db.json

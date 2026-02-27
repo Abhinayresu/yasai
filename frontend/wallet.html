@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasai Wallet | Manage Your Credits</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ef4f5f;
+            --primary-dark: #d63d4d;
+            --text-dark: #1c1c1c;
+            --text-gray: #767c8f;
+            --text-light: #95959d;
+            --bg-light: #f8f9fa;
+            --border-color: #eaeaea;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* Yasai Header Refinement */
+        .custom-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 90px;
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #f2f2f2;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: #ffffff;
+            border-color: #ef4f5f;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar i {
+            color: #ef4f5f;
+            font-size: 16px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #1c1c1c;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-wrapper {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8f9fa;
+            color: #1c1c1c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-wrapper:hover {
+            background: #fff5f6;
+            color: #ef4f5f;
+        }
+
+        .icon-wrapper i {
+            font-size: 18px;
+        }
+
+        .icon-wrapper .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4f5f;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        /* User Menu Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .user-menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .user-menu-dropdown.active {
+            display: block;
+        }
+
+        .user-menu-section {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .user-menu-section:last-child {
+            border-bottom: none;
+        }
+
+        .user-menu-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #ef4f5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .user-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            color: #333;
+            transition: color 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .user-menu-item:hover {
+            color: #ef4f5f;
+        }
+
+        .user-menu-item i {
+            width: 20px;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .user-menu-item-content {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Wallet Content */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            grid-column: 1 / -1;
+        }
+
+        /* Left Side */
+        .wallet-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .balance-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(239, 79, 95, 0.05) 0%, rgba(239, 79, 95, 0) 100%);
+            z-index: 0;
+        }
+
+        .wallet-icon {
+            width: 80px;
+            height: 80px;
+            background: #e9f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #008296;
+            z-index: 1;
+        }
+
+        .balance-info {
+            z-index: 1;
+        }
+
+        .amount {
+            font-size: 42px;
+            font-weight: 800;
+            color: #003049;
+            margin-bottom: 4px;
+        }
+
+        .amount-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #008296;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .statement-banner {
+            background: #4a90e2;
+            border-radius: 16px;
+            padding: 24px 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .statement-banner:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .statement-text h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .statement-text p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .statement-icon {
+            font-size: 32px;
+        }
+
+        .history-section {
+            margin-top: 10px;
+        }
+
+        .history-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .chip.active {
+            background: #e9f5f5;
+            color: #008296;
+            border-color: #008296;
+        }
+
+        .no-transaction {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-gray);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Right Side Sidebar */
+        .wallet-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card-sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .amount-input-group {
+            margin-bottom: 20px;
+        }
+
+        .amount-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .amount-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-add {
+            width: 100%;
+            background: #d3d3d3;
+            color: #888;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: not-allowed;
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-add.active {
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-add.active:hover {
+            background: var(--primary-dark);
+        }
+
+        .quick-amounts {
+            display: flex;
+            gap: 10px;
+        }
+
+        .quick-chip {
+            flex: 1;
+            padding: 10px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .quick-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .quick-chip p {
+            font-size: 9px;
+            color: var(--text-gray);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .refund-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .refund-text h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .refund-desc {
+            font-size: 13px;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #5bbd9a;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Modal/Toast for Maintenance */
+        .maintenance-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .maintenance-modal {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .maintenance-icon {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .maintenance-modal h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .maintenance-modal p {
+            color: var(--text-gray);
+            margin-bottom: 25px;
+        }
+
+        .btn-close {
+            background: var(--primary);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 100px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="custom-header">
+        <div class="header-left">
+            <div class="logo-container" onclick="window.location.href='buypage.html'">
+                <span class="logo-main">Yasai</span>
+                <span class="logo-sub">to farmers</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search" onclick="window.location.href='catalog-afterlogin.html'"
+                    style="cursor: pointer;"></i>
+                <input id="searchInput" type="text" placeholder="Search for products..."
+                    onclick="window.location.href='catalog-afterlogin.html'">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-icons">
+                <div class="icon-wrapper" onclick="window.location.href='wishlist.html'">
+                    <i class="far fa-heart"></i>
+                </div>
+
+                <div class="icon-wrapper" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count badge">0</span>
+                </div>
+
+                <div class="user-menu">
+                    <button class="user-menu-btn icon-wrapper" id="userMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="user-menu-dropdown" id="userMenuDropdown">
+                        <div class="user-menu-section">
+                            <div class="user-menu-header">
+                                <div class="user-avatar" id="userInitials">G</div>
+                                <div class="user-info">
+                                    <h4 id="userName">Guest Account</h4>
+                                    <p id="userRoleHeader">Guest Outlet</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="user-menu-section">
+                            <a href="buypage.html" class="user-menu-item">
+                                <i class="fas fa-home"></i>
+                                <div class="user-menu-item-content">Dashboard</div>
+                            </a>
+                            <a href="orders.html" class="user-menu-item">
+                                <i class="fas fa-box"></i>
+                                <div class="user-menu-item-content">Your orders</div>
+                            </a>
+                            <a href="account-statement.html" class="user-menu-item">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <div class="user-menu-item-content">Account statement</div>
+                            </a>
+                            <a href="wallet.html" class="user-menu-item">
+                                <i class="fas fa-wallet"></i>
+                                <div class="user-menu-item-content">Yasai wallet</div>
+                            </a>
+                            <a href="notifications.html" class="user-menu-item">
+                                <i class="fas fa-bell"></i>
+                                <div class="user-menu-item-content">Notifications</div>
+                            </a>
+                            <a href="wishlist.html" class="user-menu-item">
+                                <i class="fas fa-list"></i>
+                                <div class="user-menu-item-content">My list</div>
+                            </a>
+                            <a href="#" onclick="logout()" class="user-menu-item" style="color: #ef4f5f;">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <div class="user-menu-item-content">Logout</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="mainContainer">
+        <h1>Yasai Wallet</h1>
+
+        <div class="wallet-main">
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="wallet-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="balance-info">
+                    <p class="amount">₹0.00</p>
+                    <p class="amount-label">Your credit balance</p>
+                </div>
+            </div>
+
+            <!-- Statement Link -->
+            <a href="account-statement.html" class="statement-banner">
+                <div class="statement-text">
+                    <h3>Get your wallet account statement</h3>
+                    <p>for a specific time period</p>
+                </div>
+                <div class="statement-icon">
+                    <i class="fas fa-file-invoice"></i>
+                </div>
+            </a>
+
+            <!-- Credit History Section -->
+            <div class="history-section">
+                <h2 class="history-title">Credit History</h2>
+                <div class="filter-chips">
+                    <div class="chip active">All</div>
+                    <div class="chip">Used</div>
+                    <div class="chip">Expiring</div>
+                    <div class="chip">Recharge</div>
+                    <div class="chip">Refund</div>
+                    <div class="chip">Loyalty</div>
+                    <div class="chip">Promotion</div>
+                    <div class="chip">Sampling</div>
+                    <div class="chip">Advance payments</div>
+                    <div class="chip">COD payment</div>
+                    <div class="chip">Cashback savings</div>
+                    <div class="chip">Yasai ads reward</div>
+                </div>
+
+                <div class="no-transaction">
+                    <p>No transaction</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="wallet-sidebar">
+            <!-- Add Money Card -->
+            <div class="card-sidebar">
+                <h3 class="card-title">Add money</h3>
+                <div class="amount-input-group">
+                    <input type="number" class="amount-input" id="amountInput" placeholder="Enter amount">
+                </div>
+                <button class="btn-add" id="btnAdd">Add</button>
+                <div class="quick-amounts">
+                    <div class="quick-chip" onclick="setAmount(1000)">+ ₹1,000</div>
+                    <div class="quick-chip" onclick="setAmount(2000)">
+                        + ₹2,000
+                        <p>Most popular</p>
+                    </div>
+                    <div class="quick-chip" onclick="setAmount(5000)">+ ₹5,000</div>
+                </div>
+            </div>
+
+            <!-- Refund Toggle Card -->
+            <div class="card-sidebar">
+                <div class="refund-section">
+                    <div class="refund-text">
+                        <h4>Refund to Yasai wallet</h4>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <p class="refund-desc">Enable this to get instant refunds to Yasai wallet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Overlay -->
+    <div class="maintenance-overlay" id="maintenanceOverlay">
+        <div class="maintenance-modal">
+            <div class="maintenance-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <h2>Maintenance Mode</h2>
+            <p>Our payment service is currently under maintenance. Please try again later.</p>
+            <button class="btn-close" onclick="closeMaintenance()">Understood</button>
+        </div>
+    </div>
+
+    <script>
+        // User menu toggle
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userMenuDropdown = document.getElementById('userMenuDropdown');
+
+        if (userMenuBtn) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userMenuDropdown.classList.toggle('active');
+            });
+        }
+
+        document.addEventListener('click', () => {
+            userMenuDropdown?.classList.remove('active');
+        });
+
+        const amountInput = document.getElementById('amountInput');
+        const btnAdd = document.getElementById('btnAdd');
+        const maintenanceOverlay = document.getElementById('maintenanceOverlay');
+
+        // Enable/Disable Add button based on input
+        amountInput.addEventListener('input', () => {
+            if (amountInput.value > 0) {
+                btnAdd.classList.add('active');
+                btnAdd.removeAttribute('disabled');
+            } else {
+                btnAdd.classList.remove('active');
+                btnAdd.setAttribute('disabled', 'true');
+            }
+        });
+
+        // Set quick amount
+        function setAmount(val) {
+            amountInput.value = val;
+            btnAdd.classList.add('active');
+            btnAdd.removeAttribute('disabled');
+        }
+
+        // Show maintenance message
+        btnAdd.addEventListener('click', () => {
+            if (btnAdd.classList.contains('active')) {
+                maintenanceOverlay.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        function closeMaintenance() {
+            maintenanceOverlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle chips
+        const chips = document.querySelectorAll('.chip');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+            });
+        });
+        function logout() {
+            localStorage.setItem('isLoggedIn', 'false');
+            localStorage.removeItem('user');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('accessToken');
+            window.location.href = 'index.html';
+        }
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const user = JSON.parse(localStorage.getItem('currentUser') || localStorage.getItem('user') || '{}');
+
+            if (!isLoggedIn) {
+                window.location.href = 'authentication.html?redirect=wallet.html';
+                return;
+            }
+
+            document.getElementById('userName').textContent = user.name || 'User';
+            document.getElementById('userRoleHeader').textContent = localStorage.getItem('userRole') || 'Customer';
+            document.getElementById('userInitials').textContent = (user.name || 'U').charAt(0).toUpperCase();
+        }
+
+        checkAuth();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasai - All Schemes</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 2000px;
+            opacity: 1;
+        }
+        .accordion-item { transition: all 0.3s ease; }
+        .accordion-item.active {
+            background-color: #fff;
+            transform: scale(1.005);
+            box-shadow: 0 20px 25px -5px rgba(239, 79, 95, 0.15), 0 8px 10px -6px rgba(239, 79, 95, 0.1);
+            border-color: #ef4f5f;
+        }
+        .accordion-item:not(.active):hover {
+            background-color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes loadProgress {
+            from { width: 0%; }
+            to { width: 30%; }
+        }
+        .progress-bar-anim { animation: loadProgress 1.5s ease-out forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-item { animation: fadeInUp 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-[#ffffff] text-[#1c1c1c] min-h-screen selection:bg-[#ef4f5f] selection:text-white">
+
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-red-100/40 blur-3xl opacity-60"></div>
+        <div class="absolute top-[40%] right-[-5%] w-[40%] h-[60%] rounded-full bg-orange-100/40 blur-3xl opacity-60"></div>
+    </div>
+
+    <header class="sticky top-0 z-50 w-full glass border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-6 py-3">
+            <div class="flex flex-col leading-tight cursor-pointer group" onclick="location.reload()">
+                <span class="text-2xl font-extrabold tracking-tighter text-[#1c1c1c] group-hover:text-[#ef4f5f] transition-colors">
+                    Yasai
+                </span>
+                <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase ml-0.5">to farmers</span>
+            </div>
+            <div class="flex-1 max-w-2xl relative group hidden md:block">
+                <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                    <i data-lucide="search" class="w-5 h-5 text-gray-400 group-focus-within:text-[#ef4f5f] transition-colors"></i>
+                </div>
+                <input type="text" id="searchInput" placeholder="Search schemes (e.g., 'Soil', 'Kisan', 'Goa')..." class="w-full pl-12 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:bg-white focus:border-[#ef4f5f] focus:ring-4 focus:ring-[#ef4f5f]/10 transition-all outline-none text-gray-700">
+            </div>
+            <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-600 bg-gray-100 rounded-xl">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto flex items-start relative z-10">
+        
+        <aside class="hidden lg:flex flex-col w-72 h-[calc(100vh-80px)] sticky top-20 pl-4 pr-2 gap-4 pt-6" id="sidebar">
+            <div class="text-xs font-bold text-gray-400 uppercase tracking-widest px-4">Browse By Type</div>
+            <div class="space-y-2" id="sidebarOptions"></div>
+            
+            <div class="mt-auto mb-6 mx-2 p-5 rounded-2xl bg-[#1c1c1c] text-white relative shadow-2xl">
+                <div class="absolute top-0 right-0 p-4 opacity-10"><i data-lucide="phone-call" class="w-24 h-24"></i></div>
+                <h4 class="font-bold text-lg relative z-10">Kisan Call Center</h4>
+                <p class="text-xs text-gray-300 mt-1 relative z-10 mb-4 leading-relaxed">Toll-free support line.</p>
+                <a href="tel:18001801551" class="w-full py-3 bg-white/10 hover:bg-white/20 border border-white/10 rounded-lg text-xs font-bold backdrop-blur-sm transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i> 1800-180-1551
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 w-full min-h-[calc(100vh-80px)] overflow-hidden">
+            <div class="sticky top-[80px] z-40 bg-[#ffffff]/95 backdrop-blur-sm py-4 border-b border-gray-100">
+                <div class="max-w-7xl mx-auto px-4 lg:px-8">
+                    <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2" id="regionCarousel"></div>
+                </div>
+            </div>
+
+            <div class="p-4 md:p-6 lg:p-8 pb-20">
+                <div class="mb-8 flex items-end justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-[#1c1c1c] tracking-tight">
+                            <span id="displayRegion">Central</span> <span class="text-[#ef4f5f]">Schemes</span>
+                        </h2>
+                        <p class="text-gray-500 mt-2 font-medium">
+                            Showing <span id="displayType" class="capitalize">All</span> opportunities
+                        </p>
+                    </div>
+                    <div class="hidden md:block text-right">
+                        <div class="text-3xl font-bold text-[#ef4f5f]" id="schemeCount">0</div>
+                        <div class="text-xs font-bold text-gray-400 uppercase tracking-widest">Active Schemes</div>
+                    </div>
+                </div>
+
+                <div class="space-y-5" id="schemesContainer"></div>
+                
+                <div id="emptyState" class="hidden flex-col items-center justify-center py-24 text-center bg-gray-50/50 backdrop-blur-sm rounded-3xl border border-dashed border-gray-300">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mb-6 shadow-md border border-gray-100">
+                        <i data-lucide="search" class="text-gray-300 w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800">No schemes found</h3>
+                    <p class="text-gray-500 max-w-sm mx-auto mt-2 leading-relaxed">Try changing the region.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA CONSTANTS ---
+        const SIDEBAR_OPTIONS = [
+            { id: 'all', label: 'All Schemes', icon: 'layers', subtitle: 'View Everything' },
+            { id: 'subsidies', label: 'Subsidies & Financial', icon: 'indian-rupee', subtitle: 'Loans, Income, Insurance' },
+            { id: 'training', label: 'Training & Tech', icon: 'graduation-cap', subtitle: 'Workshops, KVKs, Digital' },
+            { id: 'equipment', label: 'Equipment & Infra', icon: 'tractor', subtitle: 'Tools, Water, Solar, Storage' },
+        ];
+
+        const REGIONS = [
+            "Central", 
+            "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", 
+            "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", 
+            "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", 
+            "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", 
+            "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", 
+            "Uttar Pradesh", "Uttarakhand", "West Bengal"
+        ];
+
+        // --- 1. SUBSIDIES (LIST A) ---
+        const CENTRAL_SUBSIDIES = {
+            "A. Income Support": ["PM-KISAN"],
+            "B. Crop Insurance": ["Pradhan Mantri Fasal Bima Yojana (PMFBY)", "Restructured Weather Based Crop Insurance Scheme (RWBCIS)"],
+            "C. Credit / Loans": ["Kisan Credit Card (KCC)", "Interest Subvention Scheme (ISS)", "Agriculture Infrastructure Fund (AIF)", "Agriculture Gold Loan Scheme"],
+            "D. Irrigation": ["PMKSY", "Per Drop More Crop", "Har Khet Ko Pani", "AIBP", "WDC"],
+            "E. Mechanisation": ["SMAM", "Custom Hiring Centre (CHC)", "Farm Machinery Bank"],
+            "F. Organic Farming": ["PKVY", "NMSA", "RAD", "Soil Health Card Scheme", "NPOF", "NPOP"],
+            "G. Fertiliser Support": ["Urea Subsidy", "NBS Subsidy", "Soil Health Management (NMSA)"],
+            "H. Renewable Energy": ["PM-KUSUM A", "PM-KUSUM B", "PM-KUSUM C", "Solar Pump Subsidy (MNRE)"],
+            "I. Horticulture": ["MIDH", "NHM", "HMNEH", "NBM", "NMMP"],
+            "J. Livestock": ["RGM", "NPDD", "DEDS", "LH&DC", "NLM", "Artificial Insemination Subsidy", "Fodder & Feed Development"],
+            "K. Fisheries": ["PMMSY", "Blue Revolution", "FFDA", "Inland Fisheries Development"],
+            "L. Marketing": ["e-NAM", "Gramin Bhandaran", "Operation Greens", "Mega Food Park", "PM-FME"],
+            "M. FPO Support": ["10,000 FPO Formation", "Equity Grant (SFAC)", "Credit Guarantee", "Venture Capital Assistance (SFAC)"],
+            "N. Technology": ["Digital Agriculture Mission", "AI-based Agriculture", "NeGPA"],
+            "O. Women-Farmer": ["MKSP"],
+            "P. Tribal / SC / ST": ["National SC/ST Hub", "Tribal Farmer Development Programmes"],
+            "Q. Other Schemes": ["RKVY", "PSS", "MIS", "MSP Support", "Macro-Management", "NMEO–Oil Palm"]
+        };
+
+        const STATE_SUBSIDIES = {
+            "Andhra Pradesh": ["YSR Rythu Bharosa", "Rythu Bharosa Plus", "AP Micro-Irrigation Subsidy", "AP Farm Mechanisation Subsidy", "AP Horticulture Mission Components", "YSR Matsyakara Nestham", "AP Dairy / Pashu Palan Schemes", "Seed Subsidy & Certification Support"],
+            "Arunachal Pradesh": ["Atma Nirbhar Krishi Yojana (ANKY)", "Atma Nirbhar Bagwani Yojana", "Atma Nirbhar Pashu Palan Yojana", "State Micro-Irrigation Subsidy", "Farm Mechanisation & CHC Subsidies"],
+            "Assam": ["Mukhya Mantri Krishi Sa Sajuli Yojana", "CMSGUY", "BGREI State Programs", "Micro-Irrigation Subsidies", "Horticulture Mission (State)", "Fisheries & Aquaculture Schemes"],
+            "Bihar": ["Bihar Rajya Fasal Sahayata Yojna", "Drip/Subsurface Irrigation Subsidy", "Chief Minister Horticulture Mission", "Farm Mechanisation Subsidy", "Seed Production Subsidy", "State FPO Assistance"],
+            "Chhattisgarh": ["Mukhyamantri Kisan Kalyan Yojana", "Drip/Sprinkler Subsidy", "Farm Machinery Subsidy", "Horticulture Support", "Livestock Support Schemes"],
+            "Goa": ["Horticulture Promotion Subsidies", "Polyhouse Subsidies", "Micro-Irrigation & Pump Subsidies", "Allied Animal Husbandry Support"],
+            "Gujarat": ["Drip & Sprinkler Subsidy", "Mukhyamantri Kisan Sahay Yojana", "Solar Pump Subsidy", "Seed & Planting Material Subsidy", "Farm Mechanisation Subsidy", "Dairy & Animal Husbandry Schemes"],
+            "Haryana": ["Fertiliser/Seed Subventions", "Irrigation Pump Subsidies", "Farm Mechanisation Support", "Protected Cultivation Subsidies", "Dairy & Livestock Schemes"],
+            "Himachal Pradesh": ["Apple Orchard Support Schemes", "Polyhouse Subsidy", "Watershed Subsidy", "Beekeeping & Animal Husbandry Support"],
+            "Jharkhand": ["Micro-Irrigation Subsidy", "Farm Mechanisation Subsidy", "Horticulture Mission Components", "Livestock & Poultry Grants"],
+            "Karnataka": ["Raita Siri Schemes", "Drip/Micro-Irrigation (Krishi Bhagya)", "Farm Mechanisation Subsidies", "Horticulture Mission Components", "Karnataka FPO Support"],
+            "Kerala": ["Paddy Subsidy", "Organic Farming Incentives", "Dairy & Poultry Support", "Fisheries Grant Programmes"],
+            "Madhya Pradesh": ["Mukhyamantri Kisan Kalyan Yojana", "MP Kisan Anudan Yojana", "Rani Durgawati Shri Anna Yojana", "Drip/Sprinkler Subsidy", "Farm Machinery Subsidies", "Dairy & Allied Sector Schemes"],
+            "Maharashtra": ["MahaDBT Farmer Schemes", "Farm Mechanisation Subsidies", "Micro-Irrigation Subsidy", "Maharashtra FPO Schemes", "Horticulture Cold Chain Grants"],
+            "Manipur": ["Horticulture Grants", "Micro-Irrigation Subsidies", "Mechanisation Support", "Fisheries & Livestock Assistance"],
+            "Meghalaya": ["Hill Agriculture Support", "Organic Farming Incentives", "Horticulture Plantations Support", "Livestock & Fisheries Grants"],
+            "Mizoram": ["Horticulture Assistance", "Farm Mechanisation Support", "Micro-Irrigation Subsidy", "Fisheries & Livestock Support"],
+            "Nagaland": ["Terrace Farming Support", "Horticulture Schemes", "Livestock & Fisheries Grants", "Mechanisation Subsidies"],
+            "Odisha": ["NFSM State Components", "Drip & Watershed Subsidies", "Horticulture Mission Components", "Inland Aquaculture Support"],
+            "Punjab": ["Input Subsidies", "MSP Linked Procurement Support", "Drip & Pump Subsidies", "Farm Mechanisation Subsidy"],
+            "Rajasthan": ["Drip/Micro Irrigation Subsidy", "Fodder & Animal Husbandry Schemes", "Interest Subvention (State)", "Desert Farming Support"],
+            "Sikkim": ["Organic Farming Incentives", "Horticulture Terrace Support", "Livestock & Fisheries Support"],
+            "Tamil Nadu": ["Rythu / Farmer Support Schemes", "Micro Irrigation (State)", "Farm Mechanisation Subsidies", "Fisheries Development", "Horticulture Schemes"],
+            "Telangana": ["Rythu Bandhu", "Rythu Bima", "Micro-Irrigation Support", "Borewell/Pump Support", "CHC Mechanisation Subsidy", "Fisheries Grants"],
+            "Tripura": ["Horticulture Subsidies", "Micro-Irrigation Subsidy", "Fisheries & Livestock Support"],
+            "Uttar Pradesh": ["DBT Farmer Schemes", "Interest Subvention Schemes", "Micro-Irrigation Support", "Farm Mechanisation Subsidies", "Dairy & Livestock Grants"],
+            "Uttarakhand": ["Horticulture Subsidies", "Organic Mountain Farming Support", "Watershed/Micro-Irrigation Aid", "Beekeeping & Livestock Grants"],
+            "West Bengal": ["State Procurement Support", "Input Subsidies", "Fisheries Promotion Schemes", "Horticulture & Allied Sector Schemes"]
+        };
+
+        // --- 2. TRAINING (LIST B) ---
+        const CENTRAL_TRAINING = {
+            "A. Min of Agriculture": ["National Training Programme on Organic Farming", "NMAET – Extension Reforms (ATMA) Farmer Training", "National Institute of Agricultural Extension Management (MANAGE) Trainings", "Central Fertilizer Quality Control & Training Institute Trainings", "National Seed Research & Training Centre Programs", "National Institute for Plant Health Management Trainings", "Soil Health Card Training Programs", "National Horticulture Mission Training", "Pradhan Mantri Krishi Sinchayee Yojana (Training Component)", "National Bamboo Mission Training", "Mission for Integrated Development of Horticulture Trainings", "Farmer Field Schools (FFS)", "National Mission on Sustainable Agriculture Training", "Paramparagat Krishi Vikas Yojana (PKVY) Trainings", "National Beekeeping & Honey Mission Trainings", "Krishi Vigyan Kendra Training Programs (Pan-India)", "National Food Security Mission Training", "Farmer Producer Organisation (FPO) Training Programs", "Kisan Suryoday Training Program", "National e-Governance Agriculture Training"],
+            "B. Min of Fisheries/Animal": ["National Livestock Mission Training", "Dairy Entrepreneurship Development Scheme Training", "Fisheries Training under PMMSY", "Poultry Farming Training", "Goatery & Sheep Farming Training", "Piggery Training Programme", "Fodder Training Programme", "Artificial Insemination Technician Training"],
+            "C. Min of Rural Dev": ["Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU–GKY) Agro Trainings", "RSETI Agriculture Skill Trainings", "NRLM Livelihood Training Programs", "Krishi Sakhi Training"],
+            "D. Min of Food Processing": ["PM FME Scheme Trainings", "Skill Development in Food Processing Sector", "Training under Mega Food Parks Scheme"],
+            "E. Min of Tribal Affairs": ["Tribal Farmer Training Programs", "Van Dhan Vikas Kendra Skill Trainings"]
+        };
+
+        const STATE_TRAINING = {
+            "Andhra Pradesh": ["Rythu Bharosa Training", "AP Agri Transformation Project Training", "Polam Badi Programme", "CMAPP Training", "Organic Farming Training (APOC)", "Horticulture Training Program", "Animal Husbandry Skill Training", "Fisheries Skill Development Training"],
+            "Arunachal Pradesh": ["State Agriculture Training Program", "Horticulture Training Scheme", "Organic Farming Training", "Animal Husbandry Farmer Training", "Fisheries Training Program"],
+            "Assam": ["Assam Agricultural Training Scheme", "Farmer Field School Training", "Organic Assam Training Programme", "Horticulture Training Mission", "Assam Fishery Training", "Dairy Training (AAHD)"],
+            "Bihar": ["Bihar Agriculture Training Scheme", "JAICA Agriculture Training", "Horticulture Training Mission Bihar", "ATMA Bihar Farmer Training", "Dairy Training (COMFED)", "Fishery Training Bihar"],
+            "Chhattisgarh": ["Godhan Nyay Training Program", "Chhattisgarh Krishi Vikas Training", "Organic Farming Training", "Horticulture Training CG", "Fishery & Aquaculture Training", "Livestock Training Scheme"],
+            "Goa": ["Goa Agriculture Skill Training", "Organic Farming Training Goa", "Horticulture Training Program", "Fishery Training Goa", "Dairy Training Goa"],
+            "Gujarat": ["Krishi Mahotsav Trainings", "Gujarat Organic Farming Training", "Horticulture Mission Gujarat Training", "Fisheries Gujarat Training", "Livestock Training Scheme Gujarat"],
+            "Haryana": ["Haryana Agriculture Training Scheme", "Horticulture Training Mission Haryana", "Organic Farming Board Training", "Dairy Training (Haryana Dairy)", "Fishery Training Haryana"],
+            "Himachal Pradesh": ["Himachal Agri Training Programme", "Horticulture Skill Development Training", "Organic Farming Training HP", "Dairy & Livestock Training", "Fishery Training Himachal"],
+            "Jharkhand": ["Jharkhand Farmer Training Program", "Organic Jharkhand Training", "Horticulture Training Scheme", "Dairy Training (JMF)", "Fishery Training Jharkhand"],
+            "Karnataka": ["Raitha Siri Training", "Krishi YantraDhare Training", "Horticulture Karnataka Training", "Organic Farming Training (SOMA)", "Dairy Training (KMF)", "Fisheries Training Karnataka"],
+            "Kerala": ["Kerala Karshaka Training", "Jaivam Organic Training", "Kerala Horticulture Mission Training", "Dairy Training (MILMA)", "Fishery Training Kerala", "Precision Farming Training"],
+            "Madhya Pradesh": ["MP Krishi Training Program", "MP Horticulture Training", "Organic Farming Training (MPOF)", "Dairy Training MP", "Fishery Training MP"],
+            "Maharashtra": ["Shetkari Training Scheme", "Maharashtra Horticulture Training", "Organic Farming Mission Training", "Dairy Training (Mahananda)", "Fishery Training Maharashtra"],
+            "Manipur": ["Manipur Agri Training Scheme", "Horticulture Training Manipur", "Organic Manipur Training", "Fishery Training Manipur", "Animal Husbandry Training"],
+            "Meghalaya": ["Meghalaya Farmer Training", "Organic Farming Mission Training", "Horticulture Training Meghalaya", "Piggery Training Meghalaya", "Fishery Training Meghalaya"],
+            "Mizoram": ["Mizoram Organic Training", "Horticulture Farmer Training", "Livestock Training Mizoram", "Fishery Training Mizoram"],
+            "Nagaland": ["Nagaland Organic Farmer Training", "Horticulture Training Scheme", "Fishery Training Nagaland", "Livestock Training Nagaland"],
+            "Odisha": ["Odisha Agriculture Training", "Horticulture Mission Odisha Training", "Organic Odisha Training", "Fishery Training Odisha", "Dairy Training Odisha"],
+            "Punjab": ["Punjab Farmer Training Scheme", "Horticulture Training Punjab", "Organic Farming Punjab Training", "Fishery Training Punjab", "Dairy Training (Verka)"],
+            "Rajasthan": ["Rajasthan Agriculture Skill Training", "Horticulture Training Rajasthan", "Organic Farming Training", "Dairy Training (SARAS)", "Fishery Training Rajasthan"],
+            "Sikkim": ["Sikkim Organic Agriculture Training", "Horticulture Training Scheme", "Dairy Training Sikkim", "Fishery Training Sikkim"],
+            "Tamil Nadu": ["TN Agricultural Engineering Training", "TN Organic Farming Training", "Horticulture Training TN", "Dairy Training (Aavin)", "Fishery Training Tamil Nadu", "TANUVAS Livestock Training"],
+            "Telangana": ["Rythu Vedika Training", "Telangana Horticulture Training", "Organic Farming Telangana Training", "Dairy Training (TSDDCF)", "Fishery Training Telangana"],
+            "Tripura": ["Tripura Krishi Training", "Horticulture Training Tripura", "Organic Tripura Training", "Fishery Training Tripura", "Livestock Training Tripura"],
+            "Uttar Pradesh": ["UP Krishi Training Scheme", "Horticulture Training Mission UP", "Organic Farming Training UP", "Dairy Training (PARAG)", "Fishery Training UP"],
+            "Uttarakhand": ["Uttarakhand Agri Training", "Organic Uttarakhand Training", "Horticulture Training UK", "Dairy Training Uttarakhand", "Fishery Training Uttarakhand"],
+            "West Bengal": ["West Bengal Farmer Training", "Horticulture Mission Training WB", "Organic Farming WB Training", "Fishery Training West Bengal", "Dairy Training (WBCMPF)"]
+        };
+
+        // --- 3. EQUIPMENT (LIST C) ---
+        const CENTRAL_EQUIPMENT = {
+            "Central Mechanisation": ["Sub-Mission on Agricultural Mechanization (SMAM)", "Custom Hiring Centre (CHC) Subsidy Scheme", "Farm Machinery Bank Scheme", "Farm Machinery Subsidy (central components under SMAM)", "Agriculture Infrastructure Fund (AIF) — equipment/infra financing", "Solar Pump Subsidy Scheme (MNRE)", "PM-KUSUM (Component B — Solar Pumps; Component C — Solarisation)", "Per Drop More Crop (Micro-Irrigation Subsidy — PMKSY)", "Pradhan Mantri Krishi Sinchayee Yojana (PMKSY) — equipment", "Accelerated Irrigation Benefit Programme (AIBP) — equipment"]
+        };
+
+        const STATE_EQUIPMENT = {
+            "Andhra Pradesh": ["AP Farm Mechanisation Subsidy (tractor & implements)", "AP Micro-Irrigation Subsidy (PMKSY)", "AP Borewell / Pump & Solar Pump Support"],
+            "Arunachal Pradesh": ["State Farm Mechanisation Support & CHC Subsidies", "State Micro-Irrigation / Pump Subsidy", "Hill-appropriate Equipment Subsidy"],
+            "Assam": ["State Farm Mechanisation Subsidy (CHC / implements)", "State Micro-Irrigation / Pump Subsidy", "Mechanisation support under BGREI"],
+            "Bihar": ["State Farm Mechanisation Subsidy (CHC / implements)", "State Micro-Irrigation / Pump Subsidy", "Tractor & Implements Subsidy (state scheme)"],
+            "Chhattisgarh": ["State Farm Machinery Subsidy / CHC Scheme", "State Micro-Irrigation Subsidy (drip & sprinkler)", "Mechanisation Subsidy (tractor / implements)"],
+            "Goa": ["Farm Mechanisation Subsidy (state)", "Micro-Irrigation & Pump Subsidy", "Protected Cultivation Equipment Subsidy"],
+            "Gujarat": ["Farm Mechanisation Subsidy / CHC Support (state)", "State Micro-Irrigation / Drip & Sprinkler Subsidy", "Solar Pump & Solarisation Subsidy (state PM-KUSUM)"],
+            "Haryana": ["Farm Mechanisation Subsidy (state / CHC incentives)", "Pump & Irrigation Equipment Subsidy", "Protected Cultivation / Polyhouse Equipment Subsidy"],
+            "Himachal Pradesh": ["Horticulture Mechanisation & Equipment Subsidy", "Protected Cultivation / Polyhouse Subsidy", "Micro-Irrigation & Watershed Equipment Subsidy"],
+            "Jharkhand": ["State Farm Mechanisation Subsidy / CHC Support", "Micro-Irrigation Subsidy (drip & sprinkler)", "Farm Equipment Subsidy (implements)"],
+            "Karnataka": ["Farm Mechanisation Subsidy (CHC & farm equipment)", "Krishi Bhagya / Micro-Irrigation Equipment Subsidy", "Tractor & Implements Subsidy (state)"],
+            "Kerala": ["Farm Mechanisation & Equipment Subsidy (state)", "Micro-Irrigation / Pump Support", "Fisheries & Allied Equipment Subsidy"],
+            "Madhya Pradesh": ["MP Kisan Anudan Yojana (Agricultural equipment subsidy)", "Mukhyamantri Kisan Kalyan — Equipment Subsidy", "Drip / Micro-Irrigation Subsidy (state)"],
+            "Maharashtra": ["Farm Mechanisation Subsidy / CHC Support (Maharashtra)", "Micro-Irrigation Subsidy (drip & pump)", "Horticulture Cold-chain / Equipment Grants"],
+            "Manipur": ["Farm Mechanisation Subsidy (hill-adaptive equipment)", "Micro-Irrigation & Pump Subsidy", "Fisheries & Allied Equipment Support"],
+            "Meghalaya": ["Farm Mechanisation & Hill-equipment Subsidy", "Organic / Terrace-farm Equipment Support", "Micro-Irrigation Subsidy"],
+            "Mizoram": ["Farm Mechanisation Subsidy (state)", "Horticulture Equipment Support", "Micro-Irrigation Subsidy"],
+            "Nagaland": ["Farm Mechanisation & Small-equipment Subsidy (hill contexts)", "Micro-Irrigation / Pump Subsidy"],
+            "Odisha": ["State Farm Machinery Subsidy / CHC Support", "Drip & Watershed Equipment Subsidy", "Fisheries & Aquaculture Equipment Subsidy"],
+            "Punjab": ["Farm Mechanisation Subsidy (implements / CHC)", "Micro-Irrigation & Pump Subsidy", "Procurement-linked Equipment Incentives"],
+            "Rajasthan": ["Drip / Micro-Irrigation Subsidy (state)", "Farm Mechanisation Subsidy (tractor & implements)", "Desert / Protected Cultivation Equipment Subsidy"],
+            "Sikkim": ["Hill / Terrace Farm Mechanisation Subsidy", "Organic Farming Equipment Support", "Micro-Irrigation Equipment Subsidy"],
+            "Tamil Nadu": ["State Farm Mechanisation Subsidy / CHC Scheme", "TN Micro-Irrigation / Per Drop More Crop Implementation", "Farm Implements & Tractor Subsidy"],
+            "Telangana": ["Farm Mechanisation Subsidy / CHC Support (state)", "Borewell / Pump & Micro-Irrigation Support", "Solar Pump & Solarisation State Support"],
+            "Tripura": ["Farm Mechanisation Subsidy (state)", "Micro-Irrigation / Pump Subsidy", "Horticulture Equipment Grants"],
+            "Uttar Pradesh": ["State Farm Mechanisation Subsidy / CHC Programmes", "Micro-Irrigation / Canal / Pump Equipment Subsidy", "Tractor & Implements State Subsidy"],
+            "Uttarakhand": ["Mountain Agriculture Mechanisation Subsidy (equipment for hills)", "Micro-Irrigation & Watershed Equipment Subsidy", "Protected Cultivation Equipment Subsidy"],
+            "West Bengal": ["State Farm Mechanisation Subsidy / CHC Support", "Micro-Irrigation & Pump Subsidy", "Fisheries / Aquaculture Equipment Subsidy"]
+        };
+
+
+        // --- HELPER LOGIC ---
+        let schemesData = [];
+
+        // --- SMART CONTENT GENERATOR ---
+        function generateContent(title, category, region, type) {
+            const t = title.toLowerCase();
+            
+            // Base content depending on Type
+            let content = {
+                description: `A specific initiative by the ${region} government to support farmers in the ${category} sector.`,
+                eligibility: "Resident farmers of the state with valid land documents.",
+                benefits: ["Financial Assistance", "Technical Support", "Subsidized Inputs"],
+                support: "Variable Benefit",
+                docs: "Aadhar, Land Record (RoR), Bank Passbook, Domicile Certificate"
+            };
+
+            if (type === 'training') {
+                content.description = `Skill development and capacity building program under ${category}.`;
+                content.benefits = ["Free Training", "Certification", "Stipend (if applicable)"];
+                content.support = "Skill Enhancement";
+                content.docs = "Aadhar, Voter ID, Passport Photo";
+            } else if (type === 'equipment') {
+                content.description = `Subsidy and financing support for purchasing agricultural machinery and infrastructure.`;
+                content.benefits = ["Capital Subsidy", "Loan Availability", "Modern Tech Access"];
+                content.support = "40-80% Subsidy";
+            }
+
+            // Keyword Enhancements
+            if (t.includes('rythu') || t.includes('kalia') || t.includes('kisan kalyan') || t.includes('pm-kisan')) {
+                content.description = "Direct investment support scheme providing financial assistance per acre per season.";
+                content.benefits = ["Direct Cash Transfer", "Investment Support", "No intermediaries"];
+                content.support = "₹4,000 - ₹10,000 / Year";
+            }
+            else if (t.includes('insurance') || t.includes('bima') || t.includes('fasal')) {
+                content.description = "Crop insurance scheme protecting against financial loss due to crop failure.";
+                content.benefits = ["Risk Coverage", "Sum Insured Payout", "Post-harvest loss coverage"];
+                content.support = "Claim based on loss";
+            }
+            else if (t.includes('solar') || t.includes('pump') || t.includes('kusum')) {
+                content.description = "Subsidy for installation of standalone or grid-connected solar pumps.";
+                content.benefits = ["High Subsidy on Pump", "Free Electricity", "Reduced Diesel Cost"];
+                content.support = "60% - 90% Subsidy";
+            }
+            else if (t.includes('tractor') || t.includes('mechanisation') || t.includes('chc') || t.includes('machinery')) {
+                content.description = "Financial assistance for purchasing modern farm machinery to improve efficiency.";
+                content.benefits = ["Subsidy on purchase", "Access to modern tech", "Reduced drudgery"];
+                content.support = "40% - 50% Subsidy";
+            }
+            else if (t.includes('irrigation') || t.includes('drip') || t.includes('sprinkler') || t.includes('borewell')) {
+                content.description = "Promotes water-use efficiency through Micro-Irrigation technologies.";
+                content.benefits = ["Water Saving", "Higher Yield", "Subsidy on Equipment"];
+                content.support = "75% - 90% Subsidy";
+            }
+
+            return content;
+        }
+
+        function initData() {
+            schemesData = [];
+            let idCounter = 1;
+
+            // 1. Process Subsidies
+            const addSchemes = (dataset, regionType, forcedType) => {
+                Object.entries(dataset).forEach(([category, schemes]) => {
+                    schemes.forEach(title => {
+                        const region = regionType === 'Central' ? 'Central' : category; // For State objs, key is State Name
+                        const catLabel = regionType === 'Central' ? category : "State Initiative";
+                        
+                        const content = generateContent(title, catLabel, region, forcedType);
+                        
+                        const searchLink = `https://www.google.com/search?q=${encodeURIComponent('Apply for ' + title + ' scheme ' + region)}`;
+                        
+                        schemesData.push({
+                            id: `${forcedType[0]}-${idCounter++}`,
+                            title, 
+                            region, 
+                            category: catLabel, 
+                            type: forcedType, 
+                            ...content, 
+                            link: searchLink
+                        });
+                    });
+                });
+            };
+
+            addSchemes(CENTRAL_SUBSIDIES, 'Central', 'subsidies');
+            addSchemes(STATE_SUBSIDIES, 'State', 'subsidies');
+            
+            addSchemes(CENTRAL_TRAINING, 'Central', 'training');
+            addSchemes(STATE_TRAINING, 'State', 'training');
+            
+            addSchemes(CENTRAL_EQUIPMENT, 'Central', 'equipment');
+            addSchemes(STATE_EQUIPMENT, 'State', 'equipment');
+        }
+
+        // --- RENDER LOGIC ---
+        let appState = {
+            activeTab: 'all', 
+            selectedRegion: 'Central',
+            searchQuery: ''
+        };
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebarOptions');
+            container.innerHTML = SIDEBAR_OPTIONS.map(opt => `
+                <button onclick="setTab('${opt.id}')" class="w-full flex items-center gap-4 px-4 py-4 rounded-xl transition-all duration-300 group relative overflow-hidden text-left ${appState.activeTab === opt.id ? 'bg-white text-[#ef4f5f] shadow-lg shadow-red-500/5 ring-1 ring-black/5' : 'text-gray-500 hover:bg-white/50 hover:text-gray-900'}">
+                    ${appState.activeTab === opt.id ? '<div class="absolute left-0 top-0 bottom-0 w-1 bg-[#ef4f5f]"></div>' : ''}
+                    <div class="p-2.5 rounded-lg transition-colors duration-300 ${appState.activeTab === opt.id ? 'bg-[#fff5f6] text-[#ef4f5f]' : 'bg-gray-100 group-hover:bg-white'}">
+                        <i data-lucide="${opt.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex-1">
+                        <span class="font-bold text-sm block">${opt.label}</span>
+                        <span class="text-[10px] opacity-60 font-medium">${opt.subtitle}</span>
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderCarousel() {
+            const container = document.getElementById('regionCarousel');
+            container.innerHTML = REGIONS.map(region => `
+                <button onclick="setRegion('${region}')" class="whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 border flex-shrink-0 ${appState.selectedRegion === region ? 'bg-[#ef4f5f] text-white border-[#ef4f5f] shadow-lg shadow-red-500/30' : 'bg-white text-gray-600 border-gray-200 hover:border-[#ef4f5f] hover:text-[#ef4f5f] hover:shadow-md'}">
+                    ${region}
+                </button>
+            `).join('');
+        }
+
+        function renderSchemes() {
+            const container = document.getElementById('schemesContainer');
+            const emptyState = document.getElementById('emptyState');
+            const displayRegion = document.getElementById('displayRegion');
+            const displayType = document.getElementById('displayType');
+            const schemeCount = document.getElementById('schemeCount');
+
+            displayRegion.innerText = appState.selectedRegion;
+            displayType.innerText = SIDEBAR_OPTIONS.find(o => o.id === appState.activeTab).label;
+
+            const filtered = schemesData.filter(s => {
+                const regionMatch = s.region === appState.selectedRegion;
+                const typeMatch = appState.activeTab === 'all' || s.type === appState.activeTab;
+                const query = appState.searchQuery.toLowerCase();
+                const searchMatch = !query || s.title.toLowerCase().includes(query) || s.description.toLowerCase().includes(query);
+                
+                return regionMatch && typeMatch && searchMatch;
+            });
+
+            schemeCount.innerText = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+                
+                container.innerHTML = filtered.map((scheme, index) => {
+                    let iconName = 'leaf';
+                    const t = scheme.title;
+                    if (t.includes('Solar') || t.includes('KUSUM')) iconName = 'sun';
+                    else if (t.includes('Soil')) iconName = 'flask-conical';
+                    else if (t.includes('Water') || t.includes('Irrigation') || t.includes('Drip') || t.includes('Sprinkler')) iconName = 'droplets';
+                    else if (t.includes('Credit') || t.includes('Kisan') || t.includes('Rythu') || t.includes('Bank') || t.includes('Money') || t.includes('Loan')) iconName = 'indian-rupee';
+                    else if (t.includes('Training') || t.includes('Skill') || t.includes('Mission') || t.includes('Digital')) iconName = 'book-open';
+                    else if (t.includes('Machine') || t.includes('Tractor') || t.includes('Yantra') || t.includes('Equip')) iconName = 'settings';
+                    else if (t.includes('Fish') || t.includes('Matsya') || t.includes('Blue')) iconName = 'fish';
+                    else if (t.includes('Horticulture') || t.includes('Fruit') || t.includes('Apple')) iconName = 'apple';
+
+                    const tagClass = scheme.type === 'subsidies' ? 'bg-[#fff5f6] text-[#ef4f5f] border-[#ff7e8b]' :
+                                     scheme.type === 'training' ? 'bg-blue-50 text-blue-600 border-blue-200' :
+                                     'bg-amber-50 text-amber-600 border-amber-200';
+                    const tagLabel = scheme.type === 'subsidies' ? 'Subsidy' : scheme.type === 'training' ? 'Training' : 'Equipment';
+
+                    const videoLink = `https://www.youtube.com/results?search_query=how+to+apply+for+${encodeURIComponent(scheme.title)}+scheme+guide`;
+
+                    const benefitsHtml = scheme.benefits.map(b => `
+                        <div class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg shadow-sm border border-gray-100 text-[#1c1c1c] font-medium text-xs whitespace-nowrap">
+                            <span class="text-[#ef4f5f]">✦</span> <span>${b}</span>
+                        </div>
+                    `).join('');
+
+                    return `
+                    <div class="accordion-item relative overflow-hidden rounded-2xl border border-gray-200 bg-white mb-4 fade-in-item" style="animation-delay: ${index * 0.05}s">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-[#ef4f5f] opacity-0 transition-opacity duration-300 accent-bar"></div>
+                        <button class="accordion-trigger w-full p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between text-left relative z-10 gap-4" onclick="toggleAccordion(this)">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${scheme.region === 'Central' ? 'bg-gray-100 text-gray-600 border-gray-200' : 'bg-purple-50 text-purple-700 border-purple-100'}">${scheme.region}</span>
+                                    <span class="text-xs text-gray-400 font-medium flex items-center gap-1">• ${scheme.category}</span>
+                                </div>
+                                <h3 class="font-bold text-lg md:text-xl text-[#1c1c1c] transition-colors title-text">${scheme.title}</h3>
+                            </div>
+                            <div class="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto">
+                                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-bold border ${tagClass}">${tagLabel}</div>
+                                <div class="icon-wrapper p-3 rounded-full bg-gray-50 text-gray-400 border border-gray-100 transition-all duration-300">
+                                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="progress-bar absolute bottom-0 left-0 right-0 h-0.5 bg-gray-100">
+                                <div class="h-full bg-[#ef4f5f] w-0 progress-bar-inner"></div>
+                            </div>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 pt-2 border-t border-gray-100 bg-[#fff5f6]/30">
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 mt-4">
+                                    <div class="lg:col-span-6 bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
+                                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#ef4f5f]"></i> What is this?</h4>
+                                        <p class="text-gray-600 text-sm leading-relaxed font-medium">${scheme.description}</p>
+                                    </div>
+                                    <div class="lg:col-span-6 bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
+                                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5 text-[#ef4f5f]"></i> Who Can Apply?</h4>
+                                        <div class="flex items-start gap-2 text-gray-600 text-sm font-medium">
+                                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#ef4f5f] mt-0.5 shrink-0"></i>
+                                            <p>${scheme.eligibility}</p>
+                                        </div>
+                                    </div>
+                                    <div class="lg:col-span-12 bg-gradient-to-r from-[#fff5f6] to-white rounded-xl p-6 border border-red-100 relative overflow-hidden group">
+                                        <div class="absolute top-0 right-0 p-8 opacity-5">
+                                            <i data-lucide="${iconName}" class="w-32 h-32 text-[#ef4f5f]"></i>
+                                        </div>
+                                        <h4 class="text-xs font-bold text-[#ef4f5f] uppercase tracking-wider mb-4 flex items-center gap-2 relative z-10"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Benefits & Uses</h4>
+                                        <div class="flex flex-wrap gap-3 relative z-10">
+                                            ${benefitsHtml}
+                                        </div>
+                                    </div>
+                                    <div class="lg:col-span-4 bg-yellow-50 border-yellow-100 p-5 rounded-xl border shadow-sm">
+                                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i data-lucide="indian-rupee" class="w-3.5 h-3.5 text-[#ef4f5f]"></i> Support Amount</h4>
+                                        <div class="text-[#1c1c1c] font-bold text-xl tracking-tight">${scheme.support}</div>
+                                        <div class="h-1.5 w-full bg-yellow-200 mt-3 rounded-full overflow-hidden"><div class="h-full w-2/3 bg-yellow-500 rounded-full"></div></div>
+                                    </div>
+                                    <div class="lg:col-span-4 bg-gray-50 border-gray-200 p-5 rounded-xl border shadow-sm">
+                                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i data-lucide="file-check" class="w-3.5 h-3.5 text-[#ef4f5f]"></i> Documents</h4>
+                                        <div class="text-gray-700 text-xs font-medium leading-relaxed">${scheme.docs}</div>
+                                    </div>
+                                    <div class="lg:col-span-4 flex flex-col gap-3">
+                                        <a href="${videoLink}" target="_blank" class="flex-1 bg-white border border-gray-200 rounded-xl p-4 flex items-center justify-between text-[#1c1c1c] group cursor-pointer relative overflow-hidden shadow-sm hover:border-[#ef4f5f] transition-colors">
+                                            <div class="flex items-center gap-3 relative z-10">
+                                                <div class="w-10 h-10 rounded-full bg-[#fff5f6] flex items-center justify-center">
+                                                    <i data-lucide="play-circle" class="w-5 h-5 text-[#ef4f5f]"></i>
+                                                </div>
+                                                <div><p class="font-bold text-sm">Watch Video</p><p class="text-[10px] text-gray-400 uppercase tracking-widest">YouTube Guide</p></div>
+                                            </div>
+                                        </a>
+                                        <a href="${scheme.link}" target="_blank" class="flex-1 bg-[#ef4f5f] hover:bg-[#d63d4d] text-white font-bold py-3 rounded-xl shadow-lg shadow-red-500/20 transition-all active:scale-95 flex items-center justify-center gap-2">
+                                            Apply Now <i data-lucide="external-link" class="w-4 h-4"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+            
+            document.querySelectorAll('.accordion-item:not(.active) .progress-bar-inner').forEach(el => {
+                el.classList.add('progress-bar-anim');
+            });
+        }
+
+        function setTab(tabId) {
+            appState.activeTab = tabId;
+            renderSidebar();
+            renderSchemes();
+        }
+
+        function setRegion(region) {
+            appState.selectedRegion = region;
+            renderCarousel();
+            renderSchemes();
+        }
+
+        function resetFilters() {
+            appState.searchQuery = '';
+            appState.activeTab = 'all';
+            appState.selectedRegion = 'Central';
+            document.getElementById('searchInput').value = '';
+            renderSidebar();
+            renderCarousel();
+            renderSchemes();
+        }
+
+        function toggleAccordion(trigger) {
+            const item = trigger.closest('.accordion-item');
+            const isActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.accordion-item').forEach(i => {
+               if(i !== item) {
+                   i.classList.remove('active');
+                   i.querySelector('.accent-bar').classList.remove('opacity-100');
+                   const icon = i.querySelector('.icon-wrapper');
+                   icon.classList.remove('bg-[#ef4f5f]', 'text-white', 'rotate-180');
+                   icon.classList.add('bg-gray-50', 'text-gray-400');
+                   i.querySelector('.title-text').classList.remove('text-[#ef4f5f]');
+                   i.querySelector('.progress-bar').style.display = 'block';
+               }
+            });
+
+            if (!isActive) {
+                item.classList.add('active');
+                item.querySelector('.accent-bar').classList.add('opacity-100');
+                const icon = item.querySelector('.icon-wrapper');
+                icon.classList.remove('bg-gray-50', 'text-gray-400');
+                icon.classList.add('bg-[#ef4f5f]', 'text-white', 'rotate-180');
+                item.querySelector('.title-text').classList.add('text-[#ef4f5f]');
+                item.querySelector('.progress-bar').style.display = 'none';
+            } else {
+                item.classList.remove('active');
+                item.querySelector('.accent-bar').classList.remove('opacity-100');
+                const icon = item.querySelector('.icon-wrapper');
+                icon.classList.add('bg-gray-50', 'text-gray-400');
+                icon.classList.remove('bg-[#ef4f5f]', 'text-white', 'rotate-180');
+                item.querySelector('.title-text').classList.remove('text-[#ef4f5f]');
+                item.querySelector('.progress-bar').style.display = 'block';
+                const pBar = item.querySelector('.progress-bar-inner');
+                pBar.classList.remove('progress-bar-anim');
+                void pBar.offsetWidth; 
+                pBar.classList.add('progress-bar-anim');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initData();
+            renderSidebar();
+            renderCarousel();
+            renderSchemes();
+
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                appState.searchQuery = e.target.value;
+                renderSchemes();
+            });
+        });
+
+    </script>
+</body>
+</html>

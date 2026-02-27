@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Statement | Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ef4f5f;
+            --primary-dark-red: #d63d4d;
+            --primary-light-red: #fff5f6;
+            --text-dark: #1c1c1c;
+            --text-gray: #767c8f;
+            --text-light: #95959d;
+            --bg-light: #f8f9fa;
+            --border-color: #f0f0f0;
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Yasai Header Refinement */
+        .custom-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 90px;
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #f2f2f2;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: #ffffff;
+            border-color: #ef4f5f;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar i {
+            color: #ef4f5f;
+            font-size: 16px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #1c1c1c;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-wrapper {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8f9fa;
+            color: #1c1c1c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-wrapper:hover {
+            background: #fff5f6;
+            color: #ef4f5f;
+        }
+
+        .icon-wrapper i {
+            font-size: 18px;
+        }
+
+        .icon-wrapper .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4f5f;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        /* User Menu Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .user-menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .user-menu-dropdown.active {
+            display: block;
+        }
+
+        .user-menu-section {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .user-menu-section:last-child {
+            border-bottom: none;
+        }
+
+        .user-menu-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #ef4f5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .user-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            color: #333;
+            transition: color 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .user-menu-item:hover {
+            color: #ef4f5f;
+        }
+
+        .user-menu-item i {
+            width: 20px;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .user-menu-item-content {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* Statement Selection Card */
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 20px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            color: var(--text-dark);
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        /* Filter Chips */
+        .filter-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .filter-chip {
+            padding: 10px 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover {
+            border-color: #ccc;
+            background: #fafafa;
+        }
+
+        .filter-chip.active {
+            border-color: var(--primary-red);
+            background: var(--primary-light-red);
+            color: var(--primary-red);
+        }
+
+        /* Date Selection */
+        .date-section {
+            margin-bottom: 30px;
+        }
+
+        .date-section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .date-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .date-input-group {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            background: #fcfcfc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .date-input-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .date-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        .date-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .date-input-group i {
+            color: var(--primary-red);
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        /* Note Section */
+        .note-section {
+            border-top: 1px solid var(--border-color);
+            padding-top: 25px;
+            margin-bottom: 40px;
+        }
+
+        .note-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #aaa;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .note-item {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark-red);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light-red);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            .date-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Yasai Header -->
+    <header class="custom-header">
+        <div class="header-left">
+            <div class="logo-container" onclick="window.location.href='buypage.html'">
+                <span class="logo-main">Yasai</span>
+                <span class="logo-sub">to farmers</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search" onclick="window.location.href='catalog-afterlogin.html'"
+                    style="cursor: pointer;"></i>
+                <input id="searchInput" type="text" placeholder="Search for products..."
+                    onclick="window.location.href='catalog-afterlogin.html'">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-icons">
+                <div class="icon-wrapper" onclick="window.location.href='wishlist.html'">
+                    <i class="far fa-heart"></i>
+                </div>
+
+                <div class="icon-wrapper" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count badge">0</span>
+                </div>
+
+                <div class="user-menu">
+                    <button class="user-menu-btn icon-wrapper" id="userMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="user-menu-dropdown" id="userMenuDropdown">
+                        <div class="user-menu-section">
+                            <div class="user-menu-header">
+                                <div class="user-avatar">G</div>
+                                <div class="user-info">
+                                    <h4>Guest Account</h4>
+                                    <p>Guest Outlet</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="user-menu-section">
+                            <a href="buypage.html" class="user-menu-item">
+                                <i class="fas fa-home"></i>
+                                <div class="user-menu-item-content">Dashboard</div>
+                            </a>
+                            <a href="orders.html" class="user-menu-item">
+                                <i class="fas fa-box"></i>
+                                <div class="user-menu-item-content">Your orders</div>
+                            </a>
+                            <a href="account-statement.html" class="user-menu-item">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <div class="user-menu-item-content">Account statement</div>
+                            </a>
+                            <a href="wallet.html" class="user-menu-item">
+                                <i class="fas fa-wallet"></i>
+                                <div class="user-menu-item-content">Yasai wallet</div>
+                            </a>
+                            <a href="notifications.html" class="user-menu-item">
+                                <i class="fas fa-bell"></i>
+                                <div class="user-menu-item-content">Notifications</div>
+                            </a>
+                            <a href="wishlist.html" class="user-menu-item">
+                                <i class="fas fa-list"></i>
+                                <div class="user-menu-item-content">My list</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            <i class="fas fa-times close-btn" onclick="window.location.href='buypage.html'"></i>
+
+            <h1 class="card-title">Choose accounting period</h1>
+
+            <!-- Filter Chips -->
+            <div class="filter-section">
+                <div class="filter-chip" onclick="setActiveChip(this, 'custom')">Custom</div>
+                <div class="filter-chip active" onclick="setActiveChip(this, 'last-month')">Last month</div>
+                <div class="filter-chip" onclick="setActiveChip(this, 'current-month')">Current month</div>
+                <div class="filter-chip" onclick="setActiveChip(this, 'last-quarter')">Last quarter</div>
+                <div class="filter-chip" onclick="setActiveChip(this, 'current-quarter')">Current quarter</div>
+            </div>
+
+            <!-- Date Selection -->
+            <div class="date-section">
+                <h2 class="date-section-title">Select Date</h2>
+                <div class="date-grid">
+                    <div class="date-input-group" id="startDateGroup">
+                        <div class="date-input-info">
+                            <span class="date-label">Start Date</span>
+                            <span class="date-value" id="startDateText">January 1, 2026</span>
+                        </div>
+                        <i class="far fa-calendar-alt"></i>
+                        <input type="date" id="startDatePicker" style="display:none">
+                    </div>
+                    <div class="date-input-group" id="endDateGroup">
+                        <div class="date-input-info">
+                            <span class="date-label">End Date</span>
+                            <span class="date-value" id="endDateText">January 31, 2026</span>
+                        </div>
+                        <i class="far fa-calendar-alt"></i>
+                        <input type="date" id="endDatePicker" style="display:none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <div class="note-section">
+                <div class="note-title">Note:</div>
+                <div class="note-item">
+                    <span>1.</span>
+                    <span>Account statement includes details of all your transactions on Yasai</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="requestStatement('email')">Send Email</button>
+                <button class="btn btn-outline" onclick="requestStatement('download')">Download</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function setActiveChip(chip, period) {
+            // Remove active class from all chips
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            // Add active class to clicked chip
+            chip.classList.add('active');
+
+            // Set dates based on period
+            updateDates(period);
+        }
+
+        function updateDates(period) {
+            const startNode = document.getElementById('startDateText');
+            const endNode = document.getElementById('endDateText');
+
+            const now = new Date();
+            let start, end;
+
+            switch (period) {
+                case 'last-month':
+                    start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+                    end = new Date(now.getFullYear(), now.getMonth(), 0);
+                    break;
+                case 'current-month':
+                    start = new Date(now.getFullYear(), now.getMonth(), 1);
+                    end = now;
+                    break;
+                case 'last-quarter':
+                    const lq = Math.floor((now.getMonth() / 3));
+                    start = new Date(now.getFullYear(), (lq - 1) * 3, 1);
+                    end = new Date(now.getFullYear(), lq * 3, 0);
+                    break;
+                case 'current-quarter':
+                    const cq = Math.floor((now.getMonth() / 3));
+                    start = new Date(now.getFullYear(), cq * 3, 1);
+                    end = now;
+                    break;
+                case 'custom':
+                    // Just open the picker for start date
+                    document.getElementById('startDatePicker').click();
+                    return;
+                default:
+                    return;
+            }
+
+            if (start && end) {
+                startNode.innerText = formatDate(start);
+                endNode.innerText = formatDate(end);
+            }
+        }
+
+        function formatDate(date) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function requestStatement(type) {
+            const mode = type === 'email' ? 'sent to your email' : 'downloaded';
+            alert(`Your account statement has been requested and will be ${mode} shortly.`);
+        }
+
+        // Setup Pickers
+        document.getElementById('startDateGroup').addEventListener('click', () => {
+            document.getElementById('startDatePicker').showPicker();
+        });
+        document.getElementById('endDateGroup').addEventListener('click', () => {
+            document.getElementById('endDatePicker').showPicker();
+        });
+
+        document.getElementById('startDatePicker').addEventListener('change', function () {
+            if (this.value) {
+                document.getElementById('startDateText').innerText = formatDate(new Date(this.value));
+            }
+        });
+        document.getElementById('endDatePicker').addEventListener('change', function () {
+            if (this.value) {
+                document.getElementById('endDateText').innerText = formatDate(new Date(this.value));
+            }
+        });
+
+        // User menu toggle
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userMenuDropdown = document.getElementById('userMenuDropdown');
+
+        if (userMenuBtn) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userMenuDropdown.classList.toggle('active');
+            });
+        }
+
+        document.addEventListener('click', () => {
+            userMenuDropdown?.classList.remove('active');
+        });
+
+        // Initialize with default
+        window.onload = () => updateDates('last-month');
+    </script>
+</body>
+
+</html>

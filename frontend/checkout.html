@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --primary-hover: #d63d4d;
+            --secondary-color: #1c1c1c;
+            --bg-color: #f8f9fa;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Simple Header */
+        nav {
+            height: 70px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--secondary-color);
+            cursor: pointer;
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Checkout Layout */
+        .checkout-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkout-main {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .checkout-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-number {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / span 2;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(239, 79, 95, 0.1);
+        }
+
+        /* Payment Methods */
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary-color);
+            background: #fff5f6;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary-color);
+            background: #fff5f6;
+            box-shadow: 0 0 0 1px var(--primary-color);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .payment-radio {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+
+        .payment-icon {
+            font-size: 20px;
+            color: #555;
+            width: 30px;
+            text-align: center;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .payment-details {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-option.active .payment-details {
+            display: block;
+        }
+
+        /* Slot Selection */
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .slot-chip {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slot-chip:hover:not(.disabled) {
+            border-color: var(--primary-color);
+            background: #fff5f6;
+        }
+
+        .slot-chip.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Order Summary Card */
+        .order-summary-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .summary-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .summary-item.total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dotted #ccc;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+
+        .cart-mini-list {
+            margin-bottom: 25px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .mini-cart-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f9f9f9;
+        }
+
+        .mini-img {
+            width: 50px;
+            height: 50px;
+            background: #eee;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        .mini-details {
+            flex: 1;
+        }
+
+        .mini-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .mini-meta {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .mini-price {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Place Order Button */
+        .place-order-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(239, 79, 95, 0.3);
+        }
+
+        .place-order-btn:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .place-order-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Coupons */
+        .coupon-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .coupon-group input {
+            flex: 1;
+        }
+
+        /* Terms */
+        .terms-box {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .terms-box input {
+            margin-top: 3px;
+        }
+
+        /* Pay Split Logic Info */
+        .split-info {
+            background: #fff9db;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 10px;
+            border-left: 4px solid #fcc419;
+        }
+
+        /* Loading Overlay */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo" onclick="window.location.href='buypage.html'">Yasai</div>
+        <div class="secure-badge">
+            <i class="fas fa-lock"></i>
+            <span>Secure 256-bit SSL Checkout</span>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <!-- Main Form Part -->
+        <main class="checkout-main">
+            <!-- 1. Account Info -->
+            <section class="checkout-section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <h2 class="section-title">Account Information</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="acc_name" class="form-input" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="acc_email" class="form-input" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" id="acc_phone" class="form-input" placeholder="+91 XXXX XXXX">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Delivery Address -->
+            <section class="checkout-section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <h2 class="section-title">Delivery Address</h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group full">
+                        <label class="form-label">Street Address / House No.</label>
+                        <input type="text" id="addr_line1" class="form-input"
+                            placeholder="House/Flat No, Apartment, Street" required>
+                    </div>
+                    <div class="form-group full">
+                        <label class="form-label">Landmark (Optional)</label>
+                        <input type="text" id="addr_landmark" class="form-input" placeholder="e.g. Near Market Square">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" id="addr_city" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pincode</label>
+                        <input type="text" id="addr_pincode" class="form-input" maxlength="6" required>
+                    </div>
+                    <div class="form-group full">
+                        <label style="font-size: 13px; font-weight: 500; display:flex; align-items:center; gap:8px;">
+                            <input type="checkbox" id="save_address" checked> Save this address for future
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Delivery Schedule -->
+            <section class="checkout-section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <h2 class="section-title">Delivery Schedule</h2>
+                </div>
+
+                <label class="form-label">Select Date</label>
+                <div class="slot-grid" id="dateGrid">
+                    <!-- Dynamic Dates -->
+                </div>
+
+                <label class="form-label" style="margin-top: 20px;">Select Time Slot</label>
+                <div class="slot-grid" id="timeGrid">
+                    <div class="slot-chip active" onclick="selectSlot(this, 'time')">Morning (6 AM - 10 AM)</div>
+                    <div class="slot-chip" onclick="selectSlot(this, 'time')">Afternoon (12 PM - 3 PM)</div>
+                    <div class="slot-chip" onclick="selectSlot(this, 'time')">Evening (6 PM - 9 PM)</div>
+                </div>
+
+                <div id="recurringOption"
+                    style="display:none; margin-top: 20px; padding: 15px; background: #f0f7ff; border-radius: 8px; border-left: 4px solid #007bff;">
+                    <label
+                        style="font-size: 13px; color: #004085; font-weight: 600; display:flex; align-items:center; gap:10px;">
+                        <input type="checkbox"> Add to Weekly Supply Cycle (Mon, Wed, Fri)
+                    </label>
+                    <small style="color: #666; margin-top: 5px; display:block;">Recommended for Business
+                        Accounts</small>
+                </div>
+            </section>
+
+            <!-- 4. Payment Method -->
+            <section class="checkout-section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <h2 class="section-title">Payment Method</h2>
+                </div>
+
+                <div class="payment-options">
+                    <!-- UPI -->
+                    <div class="payment-option active" onclick="selectPayment(this, 'upi')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio" checked>
+                            <i class="fas fa-mobile-alt payment-icon"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">UPI Payment (Recommended)</div>
+                                <div style="font-size: 12px; color: #666;">Google Pay, PhonePe, Paytm, Any UPI ID</div>
+                            </div>
+                        </div>
+                        <div class="payment-details">
+                            <div class="form-group">
+                                <label class="form-label">Enter UPI ID</label>
+                                <input type="text" class="form-input" placeholder="username@bank">
+                            </div>
+                            <div style="text-align:center; padding: 10px; background: #fafafa; border-radius: 8px;">
+                                <i class="fas fa-qrcode" style="font-size: 80px; color: #eee;"></i>
+                                <p style="font-size:11px; color:#888; margin-top:5px;">Scanner will appear after
+                                    clicking Place Order</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards -->
+                    <div class="payment-option" onclick="selectPayment(this, 'card')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio">
+                            <i class="far fa-credit-card payment-icon"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">Credit / Debit Card</div>
+                            </div>
+                        </div>
+                        <div class="payment-details">
+                            <div class="form-grid">
+                                <div class="form-group full">
+                                    <label class="form-label">Card Number</label>
+                                    <input type="text" class="form-input" placeholder="XXXX XXXX XXXX XXXX">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Expiry Date</label>
+                                    <input type="text" class="form-input" placeholder="MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="password" class="form-input" placeholder="***">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wallet -->
+                    <div class="payment-option" onclick="selectPayment(this, 'wallet')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio">
+                            <i class="fas fa-wallet payment-icon"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">Yasai Wallet</div>
+                                <div style="font-size: 12px; color: #ef4f5f; font-weight: 600;" id="walletBalanceLabel">
+                                    Balance: ₹0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partial Pay (30% Now) -->
+                    <div class="payment-option" onclick="selectPayment(this, 'partial')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio">
+                            <i class="fas fa-percentage payment-icon" style="color:#d9480f"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">Partial Payment (30% Advance)</div>
+                                <div style="font-size: 12px; color: #666;">Pay remaining after delivery via cash or UPI
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-details">
+                            <div class="split-info" id="partialSplitInfo">
+                                <!-- Dynamic Split -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Net Banking / Bank Transfer -->
+                    <div class="payment-option" onclick="selectPayment(this, 'bank')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio">
+                            <i class="fas fa-university payment-icon"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">Net Banking / Bank Transfer</div>
+                            </div>
+                        </div>
+                        <div class="payment-details">
+                            <select class="form-input" style="margin-bottom:15px;">
+                                <option>Select Bank</option>
+                                <option>State Bank of India</option>
+                                <option>HDFC Bank</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                            </select>
+                            <div class="form-group">
+                                <label class="form-label">UTR/Transaction ID (If already transferred)</label>
+                                <input type="text" class="form-input" placeholder="Optional for confirmation">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Business Credit (Dynamic) -->
+                    <div id="businessCreditOption" class="payment-option" style="display:none;"
+                        onclick="selectPayment(this, 'credit')">
+                        <div class="payment-header">
+                            <input type="radio" name="pay" class="payment-radio">
+                            <i class="fas fa-handshake payment-icon" style="color:#007bff"></i>
+                            <div class="payment-info">
+                                <div class="payment-name">Business Credit (Net 30)</div>
+                                <div style="font-size: 12px; color: #666;">Approved for enterprise accounts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Order Notes -->
+            <section class="checkout-section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <h2 class="section-title">Order Notes</h2>
+                </div>
+                <textarea id="order_notes" class="form-input" rows="4"
+                    placeholder="Special delivery instructions, packaging preferences, etc. (Optional)"></textarea>
+
+                <div class="terms-box">
+                    <input type="checkbox" id="termsCheck">
+                    <label for="termsCheck">
+                        I agree to the <a href="#" style="color:var(--primary-color)">Payment Terms & Conditions</a>.
+                        I understand that bulk orders are subject to verification and non-refundable once dispatched.
+                    </label>
+                </div>
+            </section>
+        </main>
+
+        <!-- Sidebar Summary -->
+        <aside class="order-summary-sidebar">
+            <div class="summary-card">
+                <h3 class="section-title" style="margin-bottom: 20px;">Order Summary</h3>
+
+                <div class="cart-mini-list" id="cartList">
+                    <!-- Items injected via JS -->
+                </div>
+
+                <div class="coupon-group">
+                    <input type="text" id="couponCode" class="form-input" placeholder="Promo Code">
+                    <button class="btn btn-secondary" onclick="applyCoupon()">Apply</button>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-item">
+                        <span>Cart Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Delivery Fee</span>
+                        <span id="delFee" style="color:#319795">FREE</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Tax & Platform Fee</span>
+                        <span id="taxFee">₹0</span>
+                    </div>
+                    <div class="summary-item" id="discountRow" style="display:none; color: #319795;">
+                        <span>Coupon Discount</span>
+                        <span id="discountVal">-₹0</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Grand Total</span>
+                        <span id="grandTotal">₹0</span>
+                    </div>
+                </div>
+
+                <button id="placeOrderBtn" class="place-order-btn" onclick="processOrder()" disabled>
+                    PLACE ORDER
+                </button>
+
+                <p style="text-align:center; font-size: 12px; color: #777; margin-top: 15px;">
+                    By clicking "Place Order", you authorize Yasai to secure these products from the listed farmers for
+                    your delivery.
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <h3 style="font-weight:700;">Processing Your Secure Payment...</h3>
+        <p style="color:#666; margin-top:5px;">Please do not refresh or close the page.</p>
+    </div>
+
+    <script>
+        let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        if (!isLoggedIn) {
+            window.location.href = 'authentication.html?redirect=checkout.html';
+        }
+
+        let cartData = JSON.parse(localStorage.getItem('yasai_cart') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('user') || localStorage.getItem('currentUser') || '{}');
+        let buyerType = localStorage.getItem('userRole') || 'retailer';
+        let appliedDiscount = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCheckout();
+            renderCart();
+            calculateTotals();
+            generateDates();
+
+            // Sync Terms and Form for button state
+            document.querySelectorAll('input, select, textarea').forEach(input => {
+                input.addEventListener('change', validateForm);
+                input.addEventListener('keyup', validateForm);
+            });
+        });
+
+        function initCheckout() {
+            // Fill Account Info
+            document.getElementById('acc_name').value = currentUser.full_name || 'Guest User';
+            document.getElementById('acc_email').value = currentUser.email || 'guest@example.com';
+            document.getElementById('acc_phone').value = currentUser.phone || '';
+
+            // Handle Industry/Restaurant UI
+            if (buyerType === 'industry' || buyerType === 'restaurant') {
+                document.getElementById('recurringOption').style.display = 'block';
+                document.getElementById('businessCreditOption').style.display = 'block';
+            }
+
+            // Wallet Balance
+            const wallet = JSON.parse(localStorage.getItem('yasai_wallet') || '{"balance": 2500}'); // Default mock 2500
+            document.getElementById('walletBalanceLabel').innerText = `Balance: ₹${wallet.balance.toLocaleString()}`;
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cartList');
+            if (cartData.length === 0) {
+                list.innerHTML = `<p style="padding:20px; text-align:center; color:#888;">Your cart is empty.</p>`;
+                return;
+            }
+
+            list.innerHTML = cartData.map(item => `
+                <div class="mini-cart-item">
+                    <img src="${item.image || 'https://via.placeholder.com/50'}" class="mini-img">
+                    <div class="mini-details">
+                        <div class="mini-name">${item.name}</div>
+                        <div class="mini-meta">Qty: ${item.quantity} ${item.unit || 'kg'} | ${item.farmer || 'Yasai Farm'}</div>
+                    </div>
+                    <div class="mini-price">₹${(item.price * item.quantity).toLocaleString()}</div>
+                </div>
+            `).join('');
+        }
+
+        function calculateTotals() {
+            let subtotal = cartData.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+            let delFee = subtotal > 1000 ? 0 : 49;
+            let taxes = Math.round(subtotal * 0.05); // 5% simulated tax/fee
+            let total = subtotal + delFee + taxes - appliedDiscount;
+
+            document.getElementById('subtotal').innerText = `₹${subtotal.toLocaleString()}`;
+            document.getElementById('delFee').innerText = delFee === 0 ? 'FREE' : `₹${delFee}`;
+            document.getElementById('taxFee').innerText = `₹${taxes.toLocaleString()}`;
+            document.getElementById('grandTotal').innerText = `₹${total.toLocaleString()}`;
+
+            // Update Partial Pay split info
+            const advance = Math.round(total * 0.3);
+            const remaining = total - advance;
+            document.getElementById('partialSplitInfo').innerHTML = `
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <strong>Pay 30% Now:</strong>
+                    <strong>₹${advance.toLocaleString()}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; color:#666;">
+                    <span>Remaining (Post-delivery):</span>
+                    <span>₹${remaining.toLocaleString()}</span>
+                </div>
+            `;
+        }
+
+        function generateDates() {
+            const grid = document.getElementById('dateGrid');
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+            for (let i = 1; i <= 5; i++) {
+                const date = new Date();
+                date.setDate(date.getDate() + i);
+                const chip = document.createElement('div');
+                chip.className = `slot-chip ${i === 1 ? 'active' : ''}`;
+                chip.innerHTML = `<div>${date.getDate()} ${months[date.getMonth()]}</div><div style="font-size:10px; opacity:0.7;">Today+${i}d</div>`;
+                chip.onclick = () => selectSlot(chip, 'date');
+                grid.appendChild(chip);
+            }
+        }
+
+        function selectSlot(el, type) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.slot-chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            validateForm();
+        }
+
+        function selectPayment(el, method) {
+            document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+            document.querySelectorAll('.payment-radio').forEach(r => r.checked = false);
+            el.classList.add('active');
+            el.querySelector('.payment-radio').checked = true;
+            validateForm();
+        }
+
+        function applyCoupon() {
+            const code = document.getElementById('couponCode').value.toUpperCase();
+            if (code === 'YASAI50' || code === 'FIRSTBUY') {
+                appliedDiscount = 100; // Flat ₹100 discount
+                document.getElementById('discountRow').style.display = 'flex';
+                document.getElementById('discountVal').innerText = `-₹100`;
+                calculateTotals();
+                alert('Voucher applied successfully!');
+            } else {
+                alert('Invalid coupon code.');
+            }
+        }
+
+        function validateForm() {
+            const addr1 = document.getElementById('addr_line1').value;
+            const city = document.getElementById('addr_city').value;
+            const pin = document.getElementById('addr_pincode').value;
+            const terms = document.getElementById('termsCheck').checked;
+
+            const isFormValid = addr1.length > 5 && city.length > 2 && pin.length === 6 && terms;
+            document.getElementById('placeOrderBtn').disabled = !isFormValid;
+        }
+
+        function processOrder() {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = 'flex';
+
+            // Simulate Network Delay
+            setTimeout(() => {
+                const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+                const orderData = {
+                    id: orderId,
+                    items: cartData,
+                    total: document.getElementById('grandTotal').innerText,
+                    date: new Date().toISOString(),
+                    status: 'Processing'
+                };
+
+                // Store Order
+                let orders = JSON.parse(localStorage.getItem('yasai_orders') || '[]');
+                orders.push(orderData);
+                localStorage.setItem('yasai_orders', JSON.stringify(orders));
+
+                // Clear Cart
+                localStorage.removeItem('yasai_cart');
+
+                // Redirect
+                window.location.href = `order-confirmation.html?oid=${orderId}`;
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>

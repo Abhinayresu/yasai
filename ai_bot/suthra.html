@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Support & Assistance - Official Smart Helpdesk</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --primary-green: #2e7d32;
+            --dark-green: #1b5e20;
+            --light-green: #e8f5e9;
+            --accent-gold: #ffb300;
+            --charcoal-dark: #121212;
+            --charcoal-medium: #1e1e1e;
+            --charcoal-light: #2d2d2d;
+            --white: #ffffff;
+            --off-white: #f5f5f7;
+            --gray-light: #e0e0e0;
+            --gray-medium: #9e9e9e;
+            --gray-dark: #616161;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: var(--charcoal-dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Page 1 - Language Selection */
+        #language-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--charcoal-dark) 0%, #1a331a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #language-page::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M0,100 Q50,80 100,100 T200,100" stroke="%232e7d32" fill="none" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 400px;
+            opacity: 0.3;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-icon i {
+            font-size: 24px;
+            color: var(--white);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tagline h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--white), var(--light-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline p {
+            font-size: 1.1rem;
+            color: var(--gray-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .language-cards {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .language-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 3rem;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(46, 125, 50, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(46, 125, 50, 0.5);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46, 125, 50, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .language-card:hover::before {
+            left: 100%;
+        }
+
+        .language-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .language-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .language-card p {
+            color: var(--gray-medium);
+            font-size: 0.95rem;
+        }
+
+        .language-card.english {
+            color: var(--primary-green);
+        }
+
+        .language-card.hindi {
+            color: var(--accent-gold);
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            text-align: center;
+            width: 100%;
+            color: var(--gray-dark);
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        /* Page 2 - Chatbot Home */
+        #chatbot-page {
+            background-color: var(--off-white);
+            color: var(--charcoal-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--white);
+            box-shadow: var(--shadow-sm);
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .header-logo-icon i {
+            color: var(--white);
+            font-size: 18px;
+        }
+
+        .header-logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--charcoal-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .help-btn, .language-btn {
+            background: none;
+            border: none;
+            color: var(--charcoal-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        .help-btn:hover, .language-btn:hover {
+            color: var(--primary-green);
+        }
+
+        .profile-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .profile-icon i {
+            color: var(--primary-green);
+            font-size: 18px;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            display: none;
+            flex-direction: column;
+            z-index: 5;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            display: flex;
+        }
+
+        .menu-section {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--charcoal-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+
+        .menu-section:hover {
+            background-color: var(--light-green);
+            border-left: 3px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .menu-section i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-section.active {
+            background-color: var(--light-green);
+            border-left: 3px solid var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-color: var(--off-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section.hidden {
+            display: none;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,30 Q25,10 50,30 T100,30 L100,100 L0,100 Z" fill="%232e7d32" opacity="0.03"/></svg>');
+            background-size: 100% 100%;
+            opacity: 0.5;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(46, 125, 50, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-box h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--charcoal-dark);
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            color: var(--gray-dark);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .start-chat-btn {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+        }
+
+        .start-chat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Chat Interface */
+        .chat-interface {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            background-color: var(--off-white);
+            overflow: hidden;
+        }
+
+        .chat-interface.active {
+            display: flex;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 70%;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .message-bubble {
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            position: relative;
+        }
+
+        .bot-message .message-bubble {
+            background-color: var(--white);
+            border-top-left-radius: 4px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-green);
+        }
+
+        .user-message .message-bubble {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border-top-right-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bot-icon {
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bot-icon i {
+            color: var(--white);
+            font-size: 12px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray-medium);
+            margin-top: 0.25rem;
+            text-align: right;
+        }
+
+        .user-message .message-time {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Profile Questions */
+        .profile-questions {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .question-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--charcoal-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .question-title i {
+            margin-right: 10px;
+            color: var(--primary-green);
+        }
+
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 50px;
+            background-color: var(--off-white);
+            border: 1px solid var(--gray-light);
+            color: var(--charcoal-dark);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-btn:hover {
+            background-color: var(--light-green);
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .option-btn.selected {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* Accordion UI */
+        .accordion {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light);
+        }
+
+        .accordion-header {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--charcoal-dark);
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: var(--off-white);
+        }
+
+        .accordion-header i {
+            transition: var(--transition);
+            color: var(--gray-medium);
+        }
+
+        .accordion.active .accordion-header i {
+            transform: rotate(180deg);
+            color: var(--primary-green);
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            border-top: 1px solid transparent;
+        }
+
+        .accordion.active .accordion-content {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            max-height: 1000px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        /* Smart Suggestions */
+        .smart-suggestions {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed var(--gray-light);
+        }
+
+        .suggestions-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--charcoal-dark);
+        }
+
+        .suggestion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .suggestion-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-green);
+        }
+
+        .suggestion-card i {
+            color: var(--primary-green);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .suggestion-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .suggestion-card p {
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+
+        /* Chat Input */
+        .chat-input-container {
+            padding: 1rem 2rem;
+            background-color: var(--white);
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            border-radius: 50px;
+            border: 1px solid var(--gray-light);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--off-white);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+
+        .input-action-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--off-white);
+            color: var(--gray-medium);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .input-action-btn:hover {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .send-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .send-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Right Side Panel */
+        .right-panel {
+            width: 300px;
+            background-color: var(--white);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: none;
+            overflow-y: auto;
+        }
+
+        .right-panel.active {
+            display: block;
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title i {
+            color: var(--gray-medium);
+            cursor: pointer;
+        }
+
+        .panel-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .panel-section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--charcoal-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .panel-section h4 i {
+            margin-right: 8px;
+            color: var(--primary-green);
+        }
+
+        .panel-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .stat-box {
+            background-color: var(--off-white);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-dark);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .save-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Footer */
+        .footer-chat {
+            padding: 1.5rem 2rem;
+            background-color: var(--white);
+            border-top: 1px solid var(--gray-light);
+            text-align: center;
+            color: var(--gray-dark);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .language-cards {
+                flex-direction: column;
+            }
+            
+            .right-panel {
+                position: fixed;
+                right: 0;
+                top: 0;
+                height: 100%;
+                z-index: 20;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-out;
+            }
+            
+            .right-panel.active {
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .chat-container {
+                padding: 1rem;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Language Selection -->
+    <div id="language-page" class="page active">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <div class="logo-text">Govt. Agri Assist</div>
+        </div>
+        
+        <div class="tagline">
+            <h1>Farmer Support & Assistance</h1>
+            <p>Official Smart Helpdesk - Empowering Indian Farmers with Modern Knowledge</p>
+        </div>
+        
+        <div class="language-cards">
+            <div class="language-card english" id="english-card">
+                <div class="language-icon">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h3>English</h3>
+                <p>Continue in English</p>
+            </div>
+            
+            <div class="language-card hindi" id="hindi-card">
+                <div class="language-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3>हिंदी</h3>
+                <p>हिंदी में जारी रखें</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Empowering Indian Farmers with Modern Knowledge — 2026
+        </div>
+    </div>
+    
+    <!-- Page 2: Chatbot Home -->
+    <div id="chatbot-page" class="page">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-logo">
+                <div class="header-logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="header-logo-text">Farmer Assistance Bot</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="help-btn">Help</button>
+                <button class="language-btn">Language: English</button>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar (hidden initially) -->
+            <div class="sidebar" id="sidebar">
+                <a href="#" class="menu-section active">
+                    <i class="fas fa-user"></i> Farmer Profile
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-tractor"></i> Farming Techniques
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-file-contract"></i> Govt Schemes
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-hand-holding-usd"></i> Subsidies
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-rupee-sign"></i> Loan & Finance
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-graduation-cap"></i> Training Support
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-bookmark"></i> Saved Solutions
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-map-marker-alt"></i> Assistance Near Me
+                </a>
+            </div>
+            
+            <!-- Hero Section (shown initially) -->
+            <div class="hero-section" id="hero-section">
+                <div class="welcome-box">
+                    <h2>Welcome to India's Official Farmer Support Assistant</h2>
+                    <p>Your smart guide for Farming Techniques, Government Schemes, Subsidies, Loans, and Training Support. Get personalized assistance based on your location, crops, and farm size.</p>
+                    <button class="start-chat-btn" id="start-chat-btn">
+                        <i class="fas fa-comments" style="margin-right: 8px;"></i> Start Chat
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Interface (hidden initially) -->
+            <div class="chat-interface" id="chat-interface">
+                <!-- Chat Messages Container -->
+                <div class="chat-container" id="chat-container">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <button class="input-action-btn">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Type your question...">
+                    <button class="input-action-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="input-action-btn send-btn" id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Right Panel (hidden initially) -->
+            <div class="right-panel" id="right-panel">
+                <div class="panel-title">
+                    Scheme Details
+                    <i class="fas fa-times" id="close-panel"></i>
+                </div>
+                
+                <div class="panel-section">
+                    <h4><i class="fas fa-chart-line"></i> Quick Stats</h4>
+                    <div class="panel-stats">
+                        <div class="stat-box">
+                            <div class="stat-value">85%</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">₹25K</div>
+                            <div class="stat-label">Avg. Subsidy</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel-section">
+                    <h4><i class="fas fa-file-invoice-dollar"></i> Cost Summary</h4>
+                    <p style="font-size: 0.9rem; color: var(--gray-dark);">Estimated implementation cost: ₹15,000 - ₹20,000 per acre. Subsidy covers up to 50% of total cost.</p>
+                </div>
+                
+                <div class="panel-section">
+                    <h4><i class="fas fa-star"></i> Scheme Highlights</h4>
+                    <ul style="font-size: 0.9rem; color: var(--gray-dark); padding-left: 1.2rem;">
+                        <li>Direct benefit transfer to bank account</li>
+                        <li>No middlemen involved</li>
+                        <li>Applicable for all soil types</li>
+                        <li>Training provided free of cost</li>
+                    </ul>
+                </div>
+                
+                <div class="panel-section">
+                    <h4><i class="fas fa-id-card"></i> Important Documents</h4>
+                    <p style="font-size: 0.9rem; color: var(--gray-dark);">Required: Aadhaar card, Land ownership papers, Bank account details, Recent photograph</p>
+                </div>
+                
+                <button class="save-btn">
+                    <i class="fas fa-bookmark"></i> Save to Favorites
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer-chat">
+            Farmer Assistance Bot – Government of India Supported Agricultural Information Platform<br>
+            © 2026. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const languagePage = document.getElementById('language-page');
+        const chatbotPage = document.getElementById('chatbot-page');
+        const englishCard = document.getElementById('english-card');
+        const hindiCard = document.getElementById('hindi-card');
+        const startChatBtn = document.getElementById('start-chat-btn');
+        const heroSection = document.getElementById('hero-section');
+        const chatInterface = document.getElementById('chat-interface');
+        const sidebar = document.getElementById('sidebar');
+        const chatContainer = document.getElementById('chat-container');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const rightPanel = document.getElementById('right-panel');
+        const closePanelBtn = document.getElementById('close-panel');
+        
+        // Profile question data
+        const profileQuestions = [
+            {
+                id: 1,
+                question: "Select your State",
+                type: "dropdown",
+                options: ["Punjab", "Maharashtra", "Uttar Pradesh", "Karnataka", "Tamil Nadu", "Gujarat", "Rajasthan", "Madhya Pradesh", "West Bengal", "Bihar", "Other"]
+            },
+            {
+                id: 2,
+                question: "Choose your Crop(s)",
+                type: "chips",
+                options: ["Wheat", "Rice", "Cotton", "Sugarcane", "Corn", "Soybean", "Pulses", "Vegetables", "Fruits", "Spices", "Other"]
+            },
+            {
+                id: 3,
+                question: "Farm Size",
+                type: "buttons",
+                options: ["Small (0-2 hectares)", "Medium (2-10 hectares)", "Large (10+ hectares)"]
+            },
+            {
+                id: 4,
+                question: "What do you need help with today?",
+                type: "tiles",
+                options: [
+                    {icon: "fas fa-tractor", text: "Farming Techniques"},
+                    {icon: "fas fa-file-contract", text: "Government Schemes"},
+                    {icon: "fas fa-hand-holding-usd", text: "Subsidies"},
+                    {icon: "fas fa-rupee-sign", text: "Loans & Finance"},
+                    {icon: "fas fa-graduation-cap", text: "Training Support"},
+                    {icon: "fas fa-seedling", text: "Increase Yield"},
+                    {icon: "fas fa-chart-line-down", text: "Reduce Cost"}
+                ]
+            }
+        ];
+        
+        // Accordion data for responses
+        const accordionData = [
+            { title: "1. Context / Overview", content: "This technique involves using modern irrigation methods to optimize water usage. Drip irrigation delivers water directly to the plant roots, reducing water wastage by up to 60% compared to traditional methods." },
+            { title: "2. Why It Is Used", content: "To conserve water resources, reduce labor costs, increase crop yield, and provide plants with the precise amount of water they need for optimal growth." },
+            { title: "3. Before vs After", content: "Before: Flood irrigation with 70% water wastage. After: Drip irrigation with 90% efficiency and 30% higher yield." },
+            { title: "4. Key Features", content: "Water efficiency, reduced labor, compatibility with fertilizer application, suitable for all soil types, customizable for different crops." },
+            { title: "5. Traditional Method vs Modern", content: "Traditional flood irrigation uses large amounts of water with uneven distribution. Modern drip irrigation provides controlled, precise watering directly to root zones." },
+            { title: "6. Best Time to Implement", content: "Ideal during the pre-planting season or between crop cycles. Can be implemented year-round with proper planning." },
+            { title: "7. Step-by-Step Guide", content: "1. Survey your field and design the layout. 2. Purchase quality drip irrigation kit. 3. Install mainline and sub-main pipes. 4. Lay drip lines with emitters. 5. Connect to water source and filter. 6. Test the system thoroughly." },
+            { title: "8. Required Resources", content: "Drip irrigation kit, water source, filters, pressure gauge, installation tools, and technical guidance." },
+            { title: "9. Cost Breakdown", content: "Approximately ₹25,000-₹35,000 per acre including equipment and installation. Subsidies can cover 50-75% of this cost." },
+            { title: "10. Expected Outcomes", content: "Water savings of 40-60%, yield increase of 20-50%, labor reduction of 70%, and improved crop quality." },
+            { title: "11. Potential Challenges", content: "Initial investment cost, maintenance of filters and emitters, potential clogging issues, and need for electricity/power for pumps." },
+            { title: "12. Success Tips", content: "Regular maintenance, proper filtration, correct pressure management, and seasonal adjustments based on crop needs." },
+            { title: "13. Government Support", content: "PMKSY (Pradhan Mantri Krishi Sinchayee Yojana) provides up to 75% subsidy for small and marginal farmers. State-specific schemes also available." },
+            { title: "14. Related Schemes", content: "Per Drop More Crop, Micro Irrigation Fund, Rashtriya Krishi Vikas Yojana, and State Agriculture Department subsidies." },
+            { title: "15. Case Studies", content: "Farmers in Maharashtra reported 45% water savings and 35% yield increase. Gujarat farmers achieved 50% reduction in labor costs." },
+            { title: "16. Video Tutorials", content: "Available on the Agriculture Ministry's YouTube channel and Krishi Vigyan Kendra portals. Free training available at local KVKs." },
+            { title: "17. Local Contacts", content: "Contact your District Agriculture Officer, local Krishi Vigyan Kendra, or Agriculture Technology Management Agency (ATMA) for assistance." },
+            { title: "18. Explore Similar Techniques", content: "Sprinkler irrigation, rainwater harvesting, solar-powered irrigation, sensor-based smart irrigation systems." }
+        ];
+        
+        // Smart suggestions data
+        const smartSuggestions = [
+            {icon: "fas fa-map-marker-alt", title: "Training Centers", desc: "Find nearby KVKs for hands-on training"},
+            {icon: "fas fa-hand-holding-usd", title: "Subsidies", desc: "Check subsidies available in your state"},
+            {icon: "fas fa-seedling", title: "Crop Techniques", desc: "Crop-specific modern techniques"},
+            {icon: "fas fa-calculator", title: "Cost Calculator", desc: "Calculate implementation costs"},
+            {icon: "fas fa-video", title: "Video Tutorials", desc: "Watch step-by-step guides"}
+        ];
+        
+        // User profile data
+        let userProfile = {
+            state: "",
+            crops: [],
+            farmSize: "",
+            helpCategory: ""
+        };
+        
+        // Current question index
+        let currentQuestionIndex = 0;
+        
+        // Event Listeners
+        englishCard.addEventListener('click', () => {
+            // Switch to chatbot page
+            languagePage.classList.remove('active');
+            chatbotPage.classList.add('active');
+        });
+        
+        hindiCard.addEventListener('click', () => {
+            // Show Hindi message (for demo)
+            alert("हिंदी सपोर्ट जल्द ही उपलब्ध होगा। कृपया अंग्रेजी का उपयोग जारी रखें।\n(Hindi support coming soon. Please continue in English.)");
+        });
+        
+        startChatBtn.addEventListener('click', () => {
+            // Hide hero section, show chat interface and sidebar
+            heroSection.classList.add('hidden');
+            chatInterface.classList.add('active');
+            sidebar.classList.add('active');
+            
+            // Show welcome message
+            addBotMessage("Welcome! Before we begin, I need a few details to give accurate solutions.", true);
+            
+            // Start asking profile questions
+            setTimeout(() => askProfileQuestion(), 1000);
+        });
+        
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        closePanelBtn.addEventListener('click', () => {
+            rightPanel.classList.remove('active');
+        });
+        
+        // Sidebar menu click handlers
+        document.querySelectorAll('.menu-section').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.menu-section').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                // For demo purposes, show the right panel when any menu item is clicked
+                if (this.textContent.includes("Techniques") || this.textContent.includes("Schemes")) {
+                    rightPanel.classList.add('active');
+                }
+            });
+        });
+        
+        // Functions
+        function askProfileQuestion() {
+            if (currentQuestionIndex >= profileQuestions.length) {
+                // All questions answered, show help options
+                addBotMessage("Thank you! Now I can provide personalized assistance. What would you like to know about?", true);
+                showHelpOptions();
+                return;
+            }
+            
+            const question = profileQuestions[currentQuestionIndex];
+            let questionHTML = `
+                <div class="question-card">
+                    <div class="question-title">
+                        <i class="fas fa-question-circle"></i>
+                        ${question.question}
+                    </div>
+                    <div class="options-container" id="options-${question.id}">
+            `;
+            
+            if (question.type === "tiles") {
+                question.options.forEach((option, index) => {
+                    questionHTML += `
+                        <div class="option-btn tile-option" data-value="${option.text}">
+                            <i class="${option.icon}"></i> ${option.text}
+                        </div>
+                    `;
+                });
+            } else {
+                question.options.forEach((option, index) => {
+                    questionHTML += `
+                        <div class="option-btn" data-value="${option}">${option}</div>
+                    `;
+                });
+            }
+            
+            questionHTML += `</div></div>`;
+            
+            addBotMessage(questionHTML, false);
+            
+            // Add event listeners to options
+            setTimeout(() => {
+                document.querySelectorAll(`#options-${question.id} .option-btn`).forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Remove selected class from all options in this question
+                        document.querySelectorAll(`#options-${question.id} .option-btn`).forEach(b => {
+                            b.classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked option
+                        this.classList.add('selected');
+                        
+                        // Save user's answer
+                        const answer = this.getAttribute('data-value');
+                        saveAnswer(question.id, answer);
+                        
+                        // Move to next question after a delay
+                        setTimeout(() => {
+                            currentQuestionIndex++;
+                            askProfileQuestion();
+                        }, 800);
+                    });
+                });
+            }, 100);
+        }
+        
+        function saveAnswer(questionId, answer) {
+            switch(questionId) {
+                case 1:
+                    userProfile.state = answer;
+                    break;
+                case 2:
+                    if (!userProfile.crops.includes(answer)) {
+                        userProfile.crops.push(answer);
+                    }
+                    break;
+                case 3:
+                    userProfile.farmSize = answer;
+                    break;
+                case 4:
+                    userProfile.helpCategory = answer;
+                    break;
+            }
+            
+            // Show user's selection as a message
+            addUserMessage(`Selected: ${answer}`);
+        }
+        
+        function showHelpOptions() {
+            const helpOptionsHTML = `
+                <div class="question-card">
+                    <div class="question-title">
+                        <i class="fas fa-hands-helping"></i>
+                        Select a topic to get detailed information
+                    </div>
+                    <div class="options-container">
+                        <div class="option-btn help-topic" data-topic="drip-irrigation">
+                            <i class="fas fa-tint"></i> Drip Irrigation
+                        </div>
+                        <div class="option-btn help-topic" data-topic="pm-kisan">
+                            <i class="fas fa-file-invoice-dollar"></i> PM-KISAN Scheme
+                        </div>
+                        <div class="option-btn help-topic" data-topic="soil-health">
+                            <i class="fas fa-vial"></i> Soil Health Card
+                        </div>
+                        <div class="option-btn help-topic" data-topic="crop-insurance">
+                            <i class="fas fa-shield-alt"></i> Crop Insurance
+                        </div>
+                        <div class="option-btn help-topic" data-topic="organic-farming">
+                            <i class="fas fa-leaf"></i> Organic Farming
+                        </div>
+                        <div class="option-btn help-topic" data-topic="solar-pump">
+                            <i class="fas fa-solar-panel"></i> Solar Pump Subsidy
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            addBotMessage(helpOptionsHTML, false);
+            
+            // Add event listeners to help topics
+            setTimeout(() => {
+                document.querySelectorAll('.help-topic').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const topic = this.getAttribute('data-topic');
+                        addUserMessage(`Tell me about ${this.textContent.trim()}`);
+                        showTopicDetails(topic);
+                    });
+                });
+            }, 100);
+        }
+        
+        function showTopicDetails(topic) {
+            // Show loading message
+            const loadingMsg = addBotMessage("Fetching detailed information for you...", true);
+            
+            // Simulate API delay
+            setTimeout(() => {
+                // Remove loading message
+                if (loadingMsg && loadingMsg.parentNode) {
+                    loadingMsg.parentNode.remove();
+                }
+                
+                // Create accordion UI
+                let accordionHTML = `
+                    <div class="question-card">
+                        <div class="question-title">
+                            <i class="fas fa-info-circle"></i>
+                            Detailed Information: ${getTopicTitle(topic)}
+                        </div>
+                        <div class="accordion-container">
+                `;
+                
+                accordionData.forEach((item, index) => {
+                    accordionHTML += `
+                        <div class="accordion">
+                            <div class="accordion-header">
+                                ${item.title}
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <p>${item.content}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                accordionHTML += `</div></div>`;
+                
+                addBotMessage(accordionHTML, false);
+                
+                // Add smart suggestions
+                showSmartSuggestions();
+                
+                // Show right panel
+                rightPanel.classList.add('active');
+                
+                // Add accordion toggle functionality
+                setTimeout(() => {
+                    document.querySelectorAll('.accordion-header').forEach(header => {
+                        header.addEventListener('click', function() {
+                            const accordion = this.parentElement;
+                            accordion.classList.toggle('active');
+                        });
+                    });
+                }, 100);
+            }, 1500);
+        }
+        
+        function getTopicTitle(topic) {
+            const titles = {
+                'drip-irrigation': 'Drip Irrigation System',
+                'pm-kisan': 'PM-KISAN Scheme',
+                'soil-health': 'Soil Health Card Scheme',
+                'crop-insurance': 'Pradhan Mantri Fasal Bima Yojana',
+                'organic-farming': 'Organic Farming Techniques',
+                'solar-pump': 'Solar Pump Subsidy Scheme'
+            };
+            return titles[topic] || topic;
+        }
+        
+        function showSmartSuggestions() {
+            let suggestionsHTML = `
+                <div class="smart-suggestions">
+                    <div class="suggestions-title">
+                        <i class="fas fa-lightbulb"></i> You may also want to see:
+                    </div>
+                    <div class="suggestion-cards">
+            `;
+            
+            smartSuggestions.forEach(suggestion => {
+                suggestionsHTML += `
+                    <div class="suggestion-card">
+                        <i class="${suggestion.icon}"></i>
+                        <h4>${suggestion.title}</h4>
+                        <p>${suggestion.desc}</p>
+                    </div>
+                `;
+            });
+            
+            suggestionsHTML += `</div></div>`;
+            
+            addBotMessage(suggestionsHTML, false);
+            
+            // Add click event to suggestion cards
+            setTimeout(() => {
+                document.querySelectorAll('.suggestion-card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const title = this.querySelector('h4').textContent;
+                        addUserMessage(`Show me ${title}`);
+                        
+                        // Show a response
+                        setTimeout(() => {
+                            addBotMessage(`Based on your location (${userProfile.state}), I found 3 ${title.toLowerCase()} options nearby. Would you like me to show them on a map?`, true);
+                        }, 800);
+                    });
+                });
+            }, 100);
+        }
+        
+        function addBotMessage(content, isText = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            if (isText) {
+                messageDiv.innerHTML = `
+                    <div class="bot-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="message-bubble">${content}</div>
+                    <div class="message-time">${time}</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bot-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="message-bubble">${content}</div>
+                    <div class="message-time">${time}</div>
+                `;
+            }
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            return messageDiv;
+        }
+        
+        function addUserMessage(content) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.innerHTML = `
+                <div class="message-bubble">${content}</div>
+                <div class="message-time">${time}</div>
+            `;
+            
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+            
+            addUserMessage(message);
+            chatInput.value = '';
+            
+            // Simulate bot response after a delay
+            setTimeout(() => {
+                const responses = [
+                    "I can help you with that. Let me check the latest information for your region.",
+                    "Based on your farm size and crops, here's what I recommend...",
+                    "That's a great question. Let me provide you with detailed information.",
+                    "I found some relevant schemes and techniques for your query.",
+                    "For that topic, I suggest checking the following options..."
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addBotMessage(randomResponse, true);
+                
+                // Show help options again after a delay
+                setTimeout(() => {
+                    showHelpOptions();
+                }, 1200);
+            }, 1000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add some visual effects
+            document.querySelectorAll('.language-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

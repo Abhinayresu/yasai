@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund & Cancellation Policy - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --secondary-color: #1c1c1c;
+            --text-muted: #718096;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #f1f3f5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 10px;
+            display: block;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1c1c1c 0%, #333 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #cbd5e0;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: block;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .content section {
+            margin-bottom: 60px;
+        }
+
+        .content h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content h2 i {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content ul {
+            margin: 20px 0 30px 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+        }
+
+        .alert-box {
+            background: #fff5f5;
+            border-left: 4px solid #c53030;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            color: #c53030;
+        }
+
+        .alert-box h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            background: #fff;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Yasai<span>to farmers</span></a>
+        <div style="display:flex; gap:20px;">
+            <a href="authentication.html"
+                style="text-decoration:none; color:var(--text-muted); font-weight:600; font-size:14px;">Log In</a>
+            <a href="buypage.html"
+                style="text-decoration:none; color:var(--primary-color); font-weight:700; font-size:14px;">Marketplace</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Refund & Cancellation Policy</h1>
+        <p>Transparency in fair trade. Understanding our policy on perishable and agricultural goods.</p>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h4>Sections</h4>
+            <ul class="nav-links">
+                <li><a href="#cancellation" class="active">1. Order Cancellation</a></li>
+                <li><a href="#perishable">2. Perishable Goods Clause</a></li>
+                <li><a href="#eligibility">3. Refund Eligibility</a></li>
+                <li><a href="#timeline">4. Refund Timeline</a></li>
+                <li><a href="#fraud">5. Fraud Prevention</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section id="cancellation">
+                <h2><i class="fas fa-times-circle"></i> 1. Order Cancellation</h2>
+                <p>We understand that plans can change. Our cancellation policy is designed to be fair to both buyers
+                    and our farming partners:</p>
+                <ul>
+                    <li><strong>Before Dispatch:</strong> Orders can be cancelled for a full refund through your
+                        dashboard.</li>
+                    <li><strong>After Dispatch:</strong> Once an order is with our logistics partner, cancellation is
+                        subject to review and delivery charges may still apply (as per our Farmer Protection Clause).
+                    </li>
+                </ul>
+            </section>
+
+            <section id="perishable">
+                <h2><i class="fas fa-leaf"></i> 2. Perishable Goods Clause</h2>
+                <p>Since Yasai deals primarily with agricultural and perishable goods, we have a specialized quality
+                    window:</p>
+                <div class="alert-box">
+                    <h4><i class="fas fa-clock"></i> 24-Hour Complaint Window</h4>
+                    <p>Issues regarding quality, freshness, or damage must be raised within **24 hours of delivery**.
+                        Due to the nature of fresh produce, we cannot process claims beyond this timeframe.</p>
+                </div>
+                <p>Providing clear evidence (high-resolution photos or videos) is mandatory for us to investigate and
+                    resolve your claim with the farmer.</p>
+            </section>
+
+            <section id="eligibility">
+                <h2><i class="fas fa-check-circle"></i> 3. Refund Eligibility</h2>
+                <p>A full or partial refund may be issued in the following circumstances:</p>
+                <ul>
+                    <li>Wrong item delivered (Incorrect variety or grade).</li>
+                    <li>Damaged product (Crushed, bruised, or spoiled beyond use upon arrival).</li>
+                    <li>Severe quality defect (Significant deviation from listed product standards).</li>
+                    <li>Order not delivered (Failed logistics fulfillment).</li>
+                </ul>
+                <p>Note: Delivery charges are non-refundable if a valid delivery attempt was made and the produce was
+                    handled as per standards.</p>
+            </section>
+
+            <section id="timeline">
+                <h2><i class="fas fa-history"></i> 4. Refund Timeline</h2>
+                <p>Approved refunds are processed within <strong>5–10 business days</strong>. The refund amount will be
+                    credited back to your original payment mode (Card, UPI, or Yasai Wallet).</p>
+            </section>
+
+            <section id="fraud">
+                <h2><i class="fas fa-user-shield"></i> 5. Fraud Prevention</h2>
+                <p>To protect our farming community, Yasai monitors for suspicious refund behavior. False claims or
+                    repeated abuse of the refund policy may lead to immediate account suspension and, in severe cases,
+                    legal action for commercial fraud.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="buypage.html">Marketplace</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="payment-terms.html">Payment Terms</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="refund-policy.html" style="font-weight:700; color:var(--primary-color);">Refund &
+                            Cancellation</a></li>
+                    <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
+                    <li><a href="data-protection.html">Data Protection</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>For Farmers</h4>
+                <ul class="footer-links">
+                    <li><a href="farmerpage.html">Sell on Yasai</a></li>
+                    <li><a href="vendor-agreement.html">Vendor Agreement</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Yasai Marketplace. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

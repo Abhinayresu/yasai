@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasai - Product Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #1c1c1c;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ef4f5f;
+      color: white;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-primary:hover {
+      background-color: #d63d4d;
+      border-color: #d63d4d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #1c1c1c;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* New Header */
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 80px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #828282;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .location-box {
+      border-left: 1px solid #e0e0e0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-label {
+      font-size: 11px;
+      color: #9e9e9e;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .location-select {
+      font-size: 15px;
+      color: #363636;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .chevron-down {
+      width: 16px;
+      height: 16px;
+      stroke: #ef4f5f;
+      stroke-width: 2.5;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: #ef4f5f;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: -12px;
+      right: -15px;
+      background-color: #ef4f5f;
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-login {
+      background-color: #ef4f5f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: #d63d4d;
+    }
+
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      height: 3px;
+      width: 100%;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .mobile-nav.active {
+      display: block;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .mobile-nav-link {
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-weight: 500;
+    }
+
+    .mobile-auth-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mobile-auth-buttons .btn {
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #767c8f;
+    }
+
+    .breadcrumb a {
+      color: #767c8f;
+      transition: color 0.3s;
+    }
+
+    .breadcrumb a:hover {
+      color: #ef4f5f;
+    }
+
+    .breadcrumb span {
+      color: #1c1c1c;
+      font-weight: 500;
+    }
+
+    /* Product Section */
+    .product-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .product-gallery {
+      position: relative;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 400px;
+      background-color: #f8f9fa;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .main-image img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+    }
+
+    .thumbnail-container {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      flex-shrink: 0;
+    }
+
+    .thumbnail.active {
+      border-color: #ef4f5f;
+    }
+
+    .thumbnail img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 20px 0;
+    }
+
+    .product-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #1c1c1c;
+    }
+
+    .product-size {
+      color: #828282;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .farmer-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .farmer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ef4f5f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .farmer-details h4 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .farmer-details p {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .product-details {
+      margin-bottom: 30px;
+    }
+
+    .product-details h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .product-features {
+      list-style: none;
+    }
+
+    .product-features li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      color: #696969;
+    }
+
+    .product-features li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #ef4f5f;
+    }
+
+    .product-note {
+      color: #696969;
+      font-size: 14px;
+      margin: 20px 0;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #f4f6fb;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .pricing-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      background: #f8f9fa;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .pricing-tab.active {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .pricing-content {
+      display: none;
+    }
+
+    .pricing-content.active {
+      display: block;
+    }
+
+    .bulk-pricing {
+      background: #f7faff;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .bulk-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+
+    .bulk-option:not(:last-child) {
+      border-bottom: 1px solid #edf4ff;
+    }
+
+    .bulk-price {
+      color: #256fef;
+      font-weight: 500;
+    }
+
+    .bulk-action {
+      color: #ef4f5f;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .current-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1c1c1c;
+    }
+
+    .add-to-cart {
+      background: #fff5f6;
+      color: #ef4f5f;
+      border: 1px solid #ff7e8b;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+    }
+
+    .add-to-cart:hover {
+      background: #ef4f5f;
+      color: white;
+    }
+
+    /* Product Carousel */
+    .product-carousel-section {
+      margin: 60px 0;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .view-all {
+      color: #ef4f5f;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+      transition: all 0.3s;
+      flex: 0 0 260px;
+      margin-right: 20px;
+      position: relative;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #666;
+      border: 1px solid #eee;
+      z-index: 1;
+    }
+
+    .product-image {
+      height: 200px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      position: relative;
+    }
+
+    .product-image img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .add-btn-container {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+    }
+
+    .add-btn-styled {
+      background: white;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(239, 79, 95, 0.15);
+    }
+
+    .add-btn-styled:hover {
+      background: #ef4f5f;
+      color: white;
+    }
+
+    .add-btn-styled span.plus {
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .product-info-small {
+      padding: 15px;
+    }
+
+    .product-name-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: #1c1c1c;
+      line-height: 1.4;
+      height: 40px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #828282;
+    }
+
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      color: #1c1c1c;
+      font-weight: 700;
+    }
+
+    .card-rating i {
+      color: #2d9d78;
+      /* Green star as in some designs or stick to theme */
+      color: #2d9d78;
+      font-size: 10px;
+    }
+
+    .product-price-row {
+      margin-top: 10px;
+    }
+
+    .main-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1c1c1c;
+    }
+
+    .unit-price {
+      font-size: 12px;
+      color: #828282;
+      margin-top: 2px;
+    }
+
+    .best-rate-badge {
+      display: inline-block;
+      background: #f0fff4;
+      color: #2d9d78;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Dynamic Pricing Container */
+    .dynamic-pricing-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #f0f0f0;
+      margin-top: 20px;
+    }
+
+    .user-type-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #fff5f6;
+      color: #ef4f5f;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .price-display {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .price-display .amount {
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .price-display .unit {
+      color: #767c8f;
+      font-size: 16px;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .carousel-nav.prev {
+      left: -20px;
+    }
+
+    .carousel-nav.next {
+      right: -20px;
+    }
+
+    .carousel-nav:hover {
+      background: #f8f9fa;
+    }
+
+    /* Explore Section */
+    .explore-section {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 30px;
+      margin: 60px 0;
+    }
+
+    .explore-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .category-tab {
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: #f8f9fa;
+      color: #596378;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+    }
+
+    .category-tab.active {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .category-content {
+      display: none;
+    }
+
+    .category-content.active {
+      display: block;
+    }
+
+    .category-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .category-link {
+      color: #596378;
+      font-size: 14px;
+      padding: 5px 0;
+      transition: color 0.3s;
+    }
+
+    .category-link:hover {
+      color: #ef4f5f;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f4f6fb;
+      padding: 60px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #e23744;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #eaeaea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .social-link:hover {
+      background: #e23744;
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ebebeb;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-bottom p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Location Popup */
+    .location-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .location-popup.active {
+      display: flex;
+    }
+
+    .location-popup-content {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .location-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .location-popup-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .location-popup-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .location-popup-close:hover {
+      color: #333;
+    }
+
+    .location-search {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .location-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .location-item {
+      padding: 12px 15px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .location-item:hover {
+      background: #f8f9fa;
+      border-color: #ef4f5f;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .product-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .product-card {
+        flex: 0 0 calc(33.333% - 15px);
+      }
+    }
+
+    @media (max-width: 900px) {
+
+      .nav-links,
+      .location-box {
+        display: none;
+      }
+
+      .custom-header {
+        padding: 15px 20px;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .product-title {
+        font-size: 24px;
+      }
+
+      .category-tabs {
+        gap: 8px;
+      }
+
+      .category-tab {
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
+      .product-card {
+        flex: 0 0 calc(50% - 10px);
+      }
+
+      .carousel-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .category-links {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pricing-tabs {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 10px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .product-card {
+        flex: 0 0 calc(100% - 10px);
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .category-links {
+        grid-template-columns: 1fr;
+      }
+
+      .main-image {
+        height: 300px;
+      }
+
+      .product-section {
+        gap: 20px;
+      }
+    }
+
+    /* Yasai Header Refinement */
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 90px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      max-width: 600px;
+      margin: 0 40px;
+    }
+
+    .search-bar {
+      width: 100%;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #f2f2f2;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar:focus-within {
+      background: #ffffff;
+      border-color: #ef4f5f;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-bar i {
+      color: #ef4f5f;
+      font-size: 16px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: #1c1c1c;
+      outline: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-wrapper {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f8f9fa;
+      color: #1c1c1c;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-wrapper:hover {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .icon-wrapper i {
+      font-size: 18px;
+    }
+
+    .icon-wrapper .badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #ef4f5f;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .user-menu {
+      position: relative;
+    }
+
+    .user-menu-btn {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: #333;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .user-menu-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 280px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      display: none;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .user-menu-dropdown.active {
+      display: block;
+    }
+
+    .user-menu-section {
+      padding: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .user-menu-section:last-child {
+      border-bottom: none;
+    }
+
+    .user-menu-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: #ef4f5f;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .user-info h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .user-info p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .user-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      color: #333;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .user-menu-item:hover {
+      color: #ef4f5f;
+    }
+
+    .user-menu-item i {
+      width: 20px;
+      margin-right: 12px;
+      font-size: 16px;
+    }
+
+    .user-menu-item-content {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .user-menu-badge {
+      background: #ef4f5f;
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .wallet-amount {
+      color: #ef4f5f;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* Rating and Date styles */
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      color: #ef4f5f;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .product-rating i {
+      color: #ffb800;
+    }
+
+    .harvested-date {
+      font-size: 14px;
+      color: #767c8f;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .farmer-info-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s;
+    }
+
+    .farmer-info-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #767c8f;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Yasai Header -->
+  <header class="custom-header">
+    <div class="header-left">
+      <div class="logo-container" onclick="window.location.href='index.html'">
+        <span class="logo-main">Yasai</span>
+        <span class="logo-sub">to farmers</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="search-bar">
+        <i class="fas fa-search" onclick="searchProducts()" style="cursor: pointer;"></i>
+        <input id="searchInput" type="text" placeholder="Search for products...">
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="header-icons">
+        <div class="icon-wrapper" onclick="window.location.href='wishlist.html'">
+          <i class="far fa-heart"></i>
+        </div>
+
+        <div class="icon-wrapper" onclick="window.location.href='cart.html'">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count badge">0</span>
+        </div>
+
+        <div class="user-menu">
+          <button class="user-menu-btn icon-wrapper" id="userMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="user-menu-dropdown" id="userMenuDropdown">
+            <div class="user-menu-section">
+              <div class="user-menu-header">
+                <div class="user-avatar">G</div>
+                <div class="user-info">
+                  <h4>Guest Account</h4>
+                  <p>Guest Outlet</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="user-menu-section">
+              <div class="user-menu-item" onclick="window.location.href='orders.html'">
+                <i class="fas fa-box"></i>
+                <div class="user-menu-item-content">Your orders</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='account-statement.html'">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <div class="user-menu-item-content">Account statement</div>
+              </div>
+              <div class="user-menu-item" onclick="alert('AI Bot coming soon!')">
+                <i class="fas fa-question-circle"></i>
+                <div class="user-menu-item-content">Need help</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='wallet.html'">
+                <i class="fas fa-wallet"></i>
+                <div class="user-menu-item-content">Yasai wallet</div>
+                <div class="wallet-amount">₹0</div>
+              </div>
+            </div>
+
+            <div class="user-menu-section">
+              <div class="user-menu-item">
+                <i class="fas fa-user-cog"></i>
+                <div class="user-menu-item-content">Profile settings</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='register-business.html'">
+                <i class="fas fa-briefcase"></i>
+                <div class="user-menu-item-content">Register as business</div>
+                <div class="user-menu-badge">NEW</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='notifications.html'">
+                <i class="fas fa-bell"></i>
+                <div class="user-menu-item-content">Notifications</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='wishlist.html'">
+                <i class="fas fa-list"></i>
+                <div class="user-menu-item-content">My list</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='trusted-farmers.html'">
+                <i class="fas fa-users"></i>
+                <div class="user-menu-item-content">Trusted farmers</div>
+              </div>
+              <div class="user-menu-item" onclick="window.location.href='faq.html'">
+                <i class="fas fa-headset"></i>
+                <div class="user-menu-item-content">Contact us</div>
+              </div>
+            </div>
+
+            <div class="user-menu-section">
+              <div class="user-menu-item" onclick="window.location.href='index.html'">
+                <i class="fas fa-sign-out-alt"></i>
+                <div class="user-menu-item-content">Logout</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Location Popup -->
+  <div class="location-popup" id="locationPopup">
+    <div class="location-popup-content">
+      <div class="location-popup-header">
+        <h2 class="location-popup-title">Select Your Location</h2>
+        <button class="location-popup-close" id="locationPopupClose">&times;</button>
+      </div>
+      <input type="text" class="location-search" placeholder="Search for your city...">
+      <div class="location-list" id="locationList">
+        <!-- Cities will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="#">Home</a> &gt;
+      <a href="#">Dairy</a> &gt;
+      <a href="#">Butter</a> &gt;
+      <span>Amul - Butter Salted, 500 gm</span>
+    </div>
+
+    <!-- Product Section -->
+    <div class="product-section">
+      <div class="product-gallery">
+        <div class="main-image" id="mainImage">
+          <img src="https://via.placeholder.com/400x400?text=Amul+Butter+500gm" alt="Amul Butter Salted 500gm"
+            id="currentImage">
+        </div>
+        <div class="thumbnail-container">
+          <div class="thumbnail active" data-image="https://via.placeholder.com/400x400?text=Amul+Butter+500gm">
+            <img src="https://via.placeholder.com/100x100?text=Amul+Butter+500gm" alt="Amul Butter Front">
+          </div>
+          <div class="thumbnail" data-image="https://via.placeholder.com/400x400?text=Amul+Butter+Back">
+            <img src="https://via.placeholder.com/100x100?text=Amul+Butter+Back" alt="Amul Butter Back">
+          </div>
+          <div class="thumbnail" data-image="https://via.placeholder.com/400x400?text=Amul+Butter+Side">
+            <img src="https://via.placeholder.com/100x100?text=Amul+Butter+Side" alt="Amul Butter Side">
+          </div>
+          <div class="thumbnail" data-image="https://via.placeholder.com/400x400?text=Amul+Butter+Open">
+            <img src="https://via.placeholder.com/100x100?text=Amul+Butter+Open" alt="Amul Butter Open">
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1 class="product-title">Amul - Butter Salted, 500 gm</h1>
+
+        <div class="product-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+          <span>4.5 (120 reviews)</span>
+        </div>
+
+        <div class="harvested-date">
+          <i class="far fa-calendar-check"></i>
+          <span>Harvested Date: 20 Feb 2026</span>
+        </div>
+
+        <div class="product-size">1 pack</div>
+
+        <!-- Dynamic Pricing Card -->
+        <div id="dynamicPricingContainer">
+          <!-- Populated by JavaScript based on user type -->
+          <div class="dynamic-pricing-card">
+            <div class="user-type-badge" id="userTypeBadge">Checking account type...</div>
+            <div class="price-display">
+              <span class="amount" id="dynamicPrice">₹0</span>
+              <span class="unit" id="dynamicUnit">/ pack</span>
+            </div>
+            <div class="bulk-pricing" id="dynamicBulkPricing">
+              <!-- Bulk options if available -->
+            </div>
+            <div class="current-price" style="margin-top: 20px;">
+              <button class="add-to-cart" style="width: 100%;">
+                <span>ADD TO CART</span>
+                <span>+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Farmer Details -->
+        <a href="trusted-farmers.html" class="farmer-info-link">
+          <div class="farmer-info">
+            <div class="farmer-avatar">RS</div>
+            <div class="farmer-details">
+              <h4>Rajesh Singh</h4>
+              <p>Verified Farmer • 4.8 ★</p>
+              <p style="font-size: 12px; color: #ef4f5f; font-weight: 600; margin-top: 4px;">View Farmer Profile →</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product Description -->
+        <div class="product-details">
+          <h3>Product details</h3>
+          <ul class="product-features">
+            <li>Made from the fresh cream</li>
+            <li>Finely processed with natural milk/ cream</li>
+            <li>Pure and tastes best over with toasts and sandwiches</li>
+            <li>Storage - Keep refrigerated at 0°C to +4°C</li>
+          </ul>
+        </div>
+
+        <div class="product-note">This product is non-returnable.</div>
+      </div>
+    </div>
+
+    <!-- Similar Items Section -->
+    <div class="product-carousel-section">
+      <div class="section-header">
+        <h2 class="section-title">Similar items</h2>
+        <div class="view-all">View all</div>
+      </div>
+      <div class="carousel-container">
+        <div class="carousel-nav prev">‹</div>
+        <div class="carousel-track" id="similarItemsTrack">
+          <!-- Similar items will be populated by JavaScript -->
+        </div>
+        <div class="carousel-nav next">›</div>
+      </div>
+    </div>
+
+    <!-- More from Farmer Section -->
+    <div class="product-carousel-section">
+      <div class="section-header">
+        <h2 class="section-title" id="moreFromFarmerTitle">More from Rajesh Singh</h2>
+        <div class="view-all">View all</div>
+      </div>
+      <div class="carousel-container">
+        <div class="carousel-nav prev">‹</div>
+        <div class="carousel-track" id="moreFromAmulTrack">
+          <!-- Dynamic farmer items will be populated by JavaScript -->
+        </div>
+        <div class="carousel-nav next">›</div>
+      </div>
+    </div>
+
+    <!-- Recommendations Across Platform (Explore More Styled Cards) -->
+    <div class="product-carousel-section">
+      <div class="section-header">
+        <h2 class="section-title">Recommended Across Yasai</h2>
+        <div class="view-all">View all</div>
+      </div>
+      <div class="carousel-container">
+        <div class="carousel-nav prev">‹</div>
+        <div class="carousel-track" id="exploreRecommendationsTrack">
+          <!-- Dynamic recommendations will be populated by JavaScript -->
+        </div>
+        <div class="carousel-nav next">›</div>
+      </div>
+    </div>
+
+    <!-- Explore Section -->
+    <div class="explore-section">
+      <h2 class="explore-title">Explore more on Yasai</h2>
+      <div class="category-tabs">
+        <div class="category-tab active" data-category="popular">Popular Searches</div>
+        <div class="category-tab" data-category="fruits">Fruits & Vegetables</div>
+        <div class="category-tab" data-category="dairy">Dairy</div>
+        <div class="category-tab" data-category="masala">Masala, Salt & Sugar</div>
+        <div class="category-tab" data-category="chicken">Chicken & Eggs</div>
+        <div class="category-tab" data-category="flours">Flours</div>
+        <div class="category-tab" data-category="pulses">Pulses</div>
+      </div>
+
+      <!-- Popular Searches -->
+      <div class="category-content active" id="popular-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Tomato, Onion, Potato near me</a>
+          <a href="#" class="category-link">Paneer near me</a>
+          <a href="#" class="category-link">Tea & Coffee Near me</a>
+          <a href="#" class="category-link">Dahi near me</a>
+          <a href="#" class="category-link">Milk Near me</a>
+          <a href="#" class="category-link">Oil near me</a>
+          <a href="#" class="category-link">Cheese Near me</a>
+          <a href="#" class="category-link">Rice near me</a>
+        </div>
+      </div>
+
+      <!-- Fruits & Vegetables -->
+      <div class="category-content" id="fruits-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Fresh Tomatoes</a>
+          <a href="#" class="category-link">Organic Potatoes</a>
+          <a href="#" class="category-link">Seasonal Fruits</a>
+          <a href="#" class="category-link">Leafy Vegetables</a>
+          <a href="#" class="category-link">Exotic Vegetables</a>
+          <a href="#" class="category-link">Local Fruits</a>
+          <a href="#" class="category-link">Root Vegetables</a>
+          <a href="#" class="category-link">Tropical Fruits</a>
+        </div>
+      </div>
+
+      <!-- Dairy -->
+      <div class="category-content" id="dairy-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Fresh Milk</a>
+          <a href="#" class="category-link">Curd & Yogurt</a>
+          <a href="#" class="category-link">Butter & Ghee</a>
+          <a href="#" class="category-link">Cheese Varieties</a>
+          <a href="#" class="category-link">Paneer</a>
+          <a href="#" class="category-link">Cream</a>
+          <a href="#" class="category-link">Buttermilk</a>
+          <a href="#" class="category-link">Milk Products</a>
+        </div>
+      </div>
+
+      <!-- Masala, Salt & Sugar -->
+      <div class="category-content" id="masala-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Turmeric Powder</a>
+          <a href="#" class="category-link">Red Chilli Powder</a>
+          <a href="#" class="category-link">Coriander Powder</a>
+          <a href="#" class="category-link">Garam Masala</a>
+          <a href="#" class="category-link">Salt Varieties</a>
+          <a href="#" class="category-link">Sugar & Jaggery</a>
+          <a href="#" class="category-link">Whole Spices</a>
+          <a href="#" class="category-link">Blended Masalas</a>
+        </div>
+      </div>
+
+      <!-- Chicken & Eggs -->
+      <div class="category-content" id="chicken-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Fresh Chicken</a>
+          <a href="#" class="category-link">Farm Eggs</a>
+          <a href="#" class="category-link">Chicken Cuts</a>
+          <a href="#" class="category-link">Organic Eggs</a>
+          <a href="#" class="category-link">Chicken Marinades</a>
+          <a href="#" class="category-link">Egg Trays</a>
+          <a href="#" class="category-link">Chicken Products</a>
+          <a href="#" class="category-link">Specialty Eggs</a>
+        </div>
+      </div>
+
+      <!-- Flours -->
+      <div class="category-content" id="flours-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Wheat Flour</a>
+          <a href="#" class="category-link">Rice Flour</a>
+          <a href="#" class="category-link">Besan</a>
+          <a href="#" class="category-link">Maida</a>
+          <a href="#" class="category-link">Ragi Flour</a>
+          <a href="#" class="category-link">Multigrain Flour</a>
+          <a href="#" class="category-link">Organic Flours</a>
+          <a href="#" class="category-link">Specialty Flours</a>
+        </div>
+      </div>
+
+      <!-- Pulses -->
+      <div class="category-content" id="pulses-content">
+        <div class="category-links">
+          <a href="#" class="category-link">Toor Dal</a>
+          <a href="#" class="category-link">Moong Dal</a>
+          <a href="#" class="category-link">Chana Dal</a>
+          <a href="#" class="category-link">Urad Dal</a>
+          <a href="#" class="category-link">Masoor Dal</a>
+          <a href="#" class="category-link">Rajma</a>
+          <a href="#" class="category-link">Whole Pulses</a>
+          <a href="#" class="category-link">Organic Pulses</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Team</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Know More</h4>
+          <ul class="footer-links">
+            <li><a href="#">Corporate Announcements</a></li>
+            <li><a href="#">Governance</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Supplier Code of Conduct</a></li>
+            <li><a href="#">Weather Union</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><a href="mailto:info@Yasai.com">info@Yasai.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Follow us on</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 12C22 6.477 17.523 2 12 2S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10 0-5.523-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" />
+                <path
+                  d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" />
+                <circle cx="18" cy="6" r="1" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Yasai All Rights Reserved</p>
+        <p>License No. 10020064002537</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header functionality
+    function searchProducts() {
+      const query = document.getElementById("searchInput")?.value.trim();
+      if (query) {
+        window.location.href = `catalog-afterlogin.html?search=${encodeURIComponent(query)}`;
+      }
+    }
+
+    // User menu toggle
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userMenuDropdown = document.getElementById('userMenuDropdown');
+    if (userMenuBtn && userMenuDropdown) {
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenuDropdown.classList.toggle('active');
+      });
+      document.addEventListener('click', () => {
+        userMenuDropdown.classList.remove('active');
+      });
+    }
+
+    // Enter key for search
+    const sInput = document.getElementById('searchInput');
+    if (sInput) {
+      sInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          searchProducts();
+        }
+      });
+    }
+
+    // Indian cities data
+    const indianCities = [
+      "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur",
+      "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara",
+      "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Kalyan-Dombivli", "Vasai-Virar", "Varanasi",
+      "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Allahabad", "Ranchi", "Howrah", "Coimbatore", "Jabalpur",
+      "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli-Dharwad"
+    ];
+
+    // Product data
+    // Product data
+    const similarItemsData = [
+      {
+        name: "Heritage - Table Butter, 500 gm",
+        size: "500 gm",
+        price: "₹236",
+        unitPrice: "₹236/kg",
+        bestRate: "₹220/kg Best rate",
+        rating: "4.7",
+        reviews: "154",
+        badge: "Recent favorite",
+        image: "https://via.placeholder.com/200x200?text=Heritage+Butter"
+      },
+      {
+        name: "Amul - Butter Blisters, Chiplets (100 Units/Pack), 1 Kg",
+        size: "100 pc",
+        price: "₹531",
+        unitPrice: "₹531/kg",
+        bestRate: "₹510/kg Best rate",
+        rating: "4.8",
+        reviews: "320",
+        badge: "Bulk Choice",
+        image: "https://via.placeholder.com/200x200?text=Amul+Butter+Blisters"
+      },
+      {
+        name: "Dairy Craft - Salted Butter, 500 gm",
+        size: "500 gm",
+        price: "₹245",
+        unitPrice: "₹245/kg",
+        bestRate: "₹230/kg Best rate",
+        rating: "4.5",
+        reviews: "98",
+        badge: "Chef's Choice",
+        image: "https://via.placeholder.com/200x200?text=Dairy+Craft+Butter"
+      },
+      {
+        name: "Milky Mist - Table Butter, 500 gm",
+        size: "500 gm",
+        price: "₹240",
+        unitPrice: "₹240/kg",
+        bestRate: "₹225/kg Best rate",
+        rating: "4.6",
+        reviews: "210",
+        badge: "Premium Quality",
+        image: "https://via.placeholder.com/200x200?text=Milky+Mist+Butter"
+      }
+    ];
+
+    const moreFromFarmerData = [
+      {
+        name: "Amul - Fresh Cream, 1 L",
+        size: "1 ltr",
+        price: "₹225",
+        unitPrice: "₹225/ltr",
+        bestRate: "₹210/ltr Best rate",
+        rating: "4.9",
+        reviews: "512",
+        badge: "High Demand",
+        image: "https://via.placeholder.com/200x200?text=Amul+Fresh+Cream"
+      },
+      {
+        name: "Amul - Processed Cheese Block, 1 Kg",
+        size: "1 kg",
+        price: "₹484",
+        unitPrice: "₹484/kg",
+        bestRate: "₹465/kg Best rate",
+        rating: "4.8",
+        reviews: "420",
+        badge: "Bestseller",
+        image: "https://via.placeholder.com/200x200?text=Amul+Cheese+Block"
+      },
+      {
+        name: "Amul - Ghee, 1 L",
+        size: "1 ltr",
+        price: "₹520",
+        unitPrice: "₹520/ltr",
+        bestRate: "₹495/ltr Best rate",
+        rating: "4.9",
+        reviews: "1.2k",
+        badge: "Pure Quality",
+        image: "https://via.placeholder.com/200x200?text=Amul+Ghee"
+      },
+      {
+        name: "Amul - Toned Curd, 1 Kg",
+        size: "1 kg",
+        price: "₹47",
+        unitPrice: "₹47/kg",
+        bestRate: "₹42/kg Best rate",
+        rating: "4.7",
+        reviews: "850",
+        badge: "Fresh Daily",
+        image: "https://via.placeholder.com/200x200?text=Amul+Toned+Curd"
+      }
+    ];
+
+    const exploreRecommendationsData = [
+      {
+        name: "Organic Tomatoes",
+        size: "1 kg",
+        price: "₹40",
+        unitPrice: "₹40/kg",
+        bestRate: "₹35/kg Best rate",
+        rating: "4.5",
+        reviews: "2k+",
+        badge: "Farm Fresh",
+        image: "https://via.placeholder.com/200x200?text=Tomatoes"
+      },
+      {
+        name: "Farm Fresh Eggs",
+        size: "12 pc",
+        price: "₹84",
+        unitPrice: "₹7/pc",
+        bestRate: "₹6/pc Best rate",
+        rating: "4.8",
+        reviews: "5k+",
+        badge: "Direct from Farm",
+        image: "https://via.placeholder.com/200x200?text=Eggs"
+      }
+    ];
+
+    // Populate location list
+    const locationList = document.getElementById('locationList');
+    indianCities.forEach(city => {
+      const locationItem = document.createElement('div');
+      locationItem.className = 'location-item';
+      locationItem.textContent = city;
+      locationItem.addEventListener('click', () => {
+        document.querySelector('.location-select').innerHTML = `${city} <svg class="chevron-down" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        document.getElementById('locationPopup').classList.remove('active');
+      });
+      locationList.appendChild(locationItem);
+    });
+
+    // Location popup functionality
+    document.getElementById('locationSelect').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.add('active');
+    });
+
+    document.getElementById('locationPopupClose').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.remove('active');
+    });
+
+    // Close popup when clicking outside
+    document.getElementById('locationPopup').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('locationPopup')) {
+        document.getElementById('locationPopup').classList.remove('active');
+      }
+    });
+
+    // Mobile menu functionality
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobileNav').classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.custom-header') && !e.target.closest('.mobile-nav')) {
+        document.getElementById('mobileNav').classList.remove('active');
+      }
+    });
+
+    // Image gallery functionality
+    const thumbnails = document.querySelectorAll('.thumbnail');
+    const currentImage = document.getElementById('currentImage');
+
+    thumbnails.forEach(thumbnail => {
+      thumbnail.addEventListener('click', () => {
+        // Remove active class from all thumbnails
+        thumbnails.forEach(t => t.classList.remove('active'));
+        // Add active class to clicked thumbnail
+        thumbnail.classList.add('active');
+        // Change main image
+        const newImage = thumbnail.getAttribute('data-image');
+        currentImage.src = newImage;
+      });
+    });
+
+    // Dynamic Pricing Logic
+    function updateDynamicPricing() {
+      const buyerType = localStorage.getItem('buyerType') || 'retailer';
+      const userTypeBadge = document.getElementById('userTypeBadge');
+      const dynamicPrice = document.getElementById('dynamicPrice');
+      const dynamicUnit = document.getElementById('dynamicUnit');
+      const dynamicBulkPricing = document.getElementById('dynamicBulkPricing');
+
+      const pricingData = {
+        'retailer': { label: 'Retailer Pricing', price: '₹280', unit: '/ 500gm', bulk: [] },
+        'wholesaler': { label: 'Wholesale Pricing', price: '₹245', unit: '/ kg', bulk: [{ qty: '100kg+', price: '₹235' }, { qty: '50kg+', price: '₹240' }] },
+        'restaurant': { label: 'Restaurant Pricing', price: '₹260', unit: '/ kg', bulk: [{ qty: '50kg+', price: '₹245' }, { qty: '20kg+', price: '₹250' }] },
+        'industry': { label: 'Industry Pricing', price: '₹230', unit: '/ kg', bulk: [{ qty: '500kg+', price: '₹210' }, { qty: '200kg+', price: '₹220' }] }
+      };
+
+      const data = pricingData[buyerType] || pricingData['retailer'];
+
+      userTypeBadge.innerText = data.label;
+      dynamicPrice.innerText = data.price;
+      dynamicUnit.innerText = data.unit;
+
+      dynamicBulkPricing.innerHTML = '';
+      data.bulk.forEach(b => {
+        const div = document.createElement('div');
+        div.className = 'bulk-option';
+        div.innerHTML = `
+          <div class="bulk-price">${b.price}/kg for ${b.qty}</div>
+          <div class="bulk-action">Add ${b.qty.replace('+', '')}</div>
+        `;
+        dynamicBulkPricing.appendChild(div);
+      });
+    }
+
+    // Initialize Dynamic Pricing
+    document.addEventListener('DOMContentLoaded', updateDynamicPricing);
+
+    // Category tabs functionality
+    const categoryTabs = document.querySelectorAll('.category-tab');
+    categoryTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs
+        categoryTabs.forEach(t => t.classList.remove('active'));
+        // Add active class to clicked tab
+        tab.classList.add('active');
+
+        // Hide all category content
+        document.querySelectorAll('.category-content').forEach(content => {
+          content.classList.remove('active');
+        });
+
+        // Show selected category content
+        const category = tab.getAttribute('data-category');
+        document.getElementById(`${category}-content`).classList.add('active');
+      });
+    });
+
+    // Carousel functionality
+    function initializeCarousel(containerId, items) {
+      const track = document.getElementById(containerId);
+      if (!track) return;
+      const cards = [];
+
+      // Create product cards
+      items.forEach(item => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+          ${item.badge ? `<div class="card-badge">${item.badge}</div>` : ''}
+          <div class="product-image">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="add-btn-container">
+              <button class="add-btn-styled">
+                ADD <span class="plus">+</span>
+              </button>
+            </div>
+          </div>
+          <div class="product-info-small">
+            <div class="product-name-row">
+              <div class="product-name">${item.name}</div>
+              <div class="card-meta">
+                <span>${item.size}</span>
+                <span class="card-rating">
+                  <i class="fas fa-star"></i> ${item.rating} (${item.reviews})
+                </span>
+              </div>
+            </div>
+            <div class="product-price-row">
+              <div class="main-price">${item.price}</div>
+              <div class="unit-price">${item.unitPrice}</div>
+              ${item.bestRate ? `<div class="best-rate-badge">${item.bestRate}</div>` : ''}
+            </div>
+          </div>
+        `;
+        cards.push(productCard);
+        track.appendChild(productCard);
+      });
+
+      // Set initial position
+      let currentPosition = 0;
+      let cardWidth = cards[0].offsetWidth + 20; // width + margin
+
+      // Navigation buttons
+      const prevBtn = track.previousElementSibling;
+      const nextBtn = track.nextElementSibling;
+
+      // Next button functionality
+      nextBtn.addEventListener('click', () => {
+        if (currentPosition < cards.length - getVisibleCards()) {
+          currentPosition++;
+          updateCarouselPosition();
+        }
+      });
+
+      // Previous button functionality
+      prevBtn.addEventListener('click', () => {
+        if (currentPosition > 0) {
+          currentPosition--;
+          updateCarouselPosition();
+        }
+      });
+
+      // Update carousel position
+      function updateCarouselPosition() {
+        track.style.transform = `translateX(-${currentPosition * cardWidth}px)`;
+      }
+
+      // Calculate visible cards based on screen size
+      function getVisibleCards() {
+        if (window.innerWidth < 576) return 1;
+        if (window.innerWidth < 900) return 2;
+        if (window.innerWidth < 1024) return 3;
+        return 4;
+      }
+
+      // Handle window resize
+      window.addEventListener('resize', () => {
+        cardWidth = cards[0].offsetWidth + 20;
+        updateCarouselPosition();
+      });
+    }
+
+    // Initialize carousels
+    initializeCarousel('similarItemsTrack', similarItemsData);
+    initializeCarousel('moreFromAmulTrack', moreFromFarmerData);
+    initializeCarousel('exploreRecommendationsTrack', exploreRecommendationsData);
+
+    // Add to cart functionality
+    const addToCartButtons = document.querySelectorAll('.add-to-cart, .add-btn-styled');
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function (e) {
+        e.preventDefault();
+        const productName = this.closest('.product-info') ?
+          document.querySelector('.product-title').textContent :
+          this.closest('.product-card').querySelector('.product-name').textContent;
+
+        // Show success message
+        alert(`${productName} added to cart!`);
+
+        // You can add actual cart functionality here
+      });
+    });
+
+    // Bulk action buttons
+    const bulkActions = document.querySelectorAll('.bulk-action');
+    bulkActions.forEach(action => {
+      action.addEventListener('click', function () {
+        const quantity = this.textContent;
+        alert(`Added ${quantity} to cart!`);
+      });
+    });
+  </script>
+</body>
+
+</html>

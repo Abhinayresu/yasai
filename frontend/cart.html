@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #ef4f5f;
+            --primary-dark-red: #d63d4d;
+            --text-dark: #1c1c1c;
+            --text-gray: #767c8f;
+            --text-light: #95959d;
+            --bg-light: #f8f9fa;
+            --border-color: #f0f0f0;
+            --shadow-light: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Yasai Header */
+        .custom-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 80px;
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .logo-main {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1c1c1c;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: #828282;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            font-size: 22px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .header-icon:hover {
+            color: var(--primary-red);
+        }
+
+        /* Main Content Container */
+        .cart-container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            width: 100%;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .empty-state.active {
+            display: flex;
+        }
+
+        .empty-illustration {
+            width: 300px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .empty-illustration i.fa-shopping-cart {
+            font-size: 120px;
+            color: #e0e0e0;
+        }
+
+        .empty-illustration .box-icon {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #ffb74d;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .start-shopping-btn {
+            background: var(--primary-red);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .start-shopping-btn:hover {
+            background: var(--primary-dark-red);
+            transform: translateY(-2px);
+        }
+
+        /* Populated State Layout */
+        .cart-populated {
+            display: none;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+        }
+
+        .cart-populated.active {
+            display: grid;
+        }
+
+        /* Left Side: Items */
+        .items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .items-count {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .items-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-red);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: var(--shadow-light);
+            transition: 0.2s;
+        }
+
+        .action-link:hover {
+            box-shadow: var(--shadow-medium);
+        }
+
+        .action-link.delete {
+            color: #666;
+            padding: 6px 10px;
+        }
+
+        /* Category Sections */
+        .category-section {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-light);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .category-header {
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: #fff;
+            transition: background 0.2s;
+        }
+
+        .category-header:hover {
+            background: #fafafa;
+        }
+
+        .category-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .category-header i {
+            font-size: 14px;
+            color: var(--text-gray);
+            transition: transform 0.3s;
+        }
+
+        .category-section.open .category-header i {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            display: none;
+            padding: 0 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .category-section.open .category-content {
+            display: block;
+        }
+
+        /* Product Item */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f8f9fa;
+            flex-shrink: 0;
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .item-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .item-size {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .price-savings {
+            font-size: 12px;
+            color: #28a745;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        /* Quantity Selector */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid var(--primary-red);
+            border-radius: 6px;
+            padding: 4px 10px;
+            background: #fff5f6;
+        }
+
+        .qty-btn {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-red);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .qty-val {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* Right Side: Sidebar */
+        .cart-sidebar {
+            position: sticky;
+            top: 110px;
+            height: fit-content;
+        }
+
+        .savings-banner {
+            background: #f0fdf4;
+            color: #166534;
+            padding: 12px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #dcfce7;
+        }
+
+        .savings-banner i {
+            color: #22c55e;
+            font-size: 18px;
+        }
+
+        .bill-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .bill-row:last-of-type {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .bill-row.total {
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 18px;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 25px;
+        }
+
+        .free-tag {
+            color: #28a745;
+            font-weight: 700;
+        }
+
+        /* Toggle Button Styles */
+        .invoice-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-red);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Checkout Button */
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary-red);
+            color: white;
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark-red);
+            transform: translateY(-2px);
+        }
+
+        /* Coupons Corner */
+        .coupons-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .coupon-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .coupon-icon {
+            width: 40px;
+            height: 40px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .coupon-text h5 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 992px) {
+            .cart-populated {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Yasai Header -->
+    <header class="custom-header">
+        <div class="header-left">
+            <div class="logo-container" onclick="window.location.href='buypage.html'">
+                <span class="logo-main">Yasai</span>
+                <span class="logo-sub">to farmers</span>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-icons">
+                <div class="header-icon" onclick="window.location.href='wishlist.html'">
+                    <i class="far fa-heart"></i>
+                </div>
+                <!-- User Profile icon -->
+                <div class="header-icon" onclick="window.location.href='profile.html'">
+                    <i class="far fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <!-- Empty State View -->
+        <div id="cartEmpty" class="empty-state">
+            <div class="empty-illustration">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="box-icon">
+                    <i class="fas fa-box-open"></i>
+                </div>
+            </div>
+            <div class="empty-title">Your cart is empty!</div>
+            <a href="catalog-afterlogin.html" class="start-shopping-btn">Start Shopping</a>
+        </div>
+
+        <!-- Populated State View -->
+        <div id="cartPopulated" class="cart-populated">
+            <!-- Left Side: Items -->
+            <div class="cart-items-column">
+                <div class="items-header">
+                    <div class="items-count" id="totalItemsText">0 items in cart</div>
+                    <div class="items-actions">
+                        <div class="action-link">
+                            <i class="fas fa-share"></i>
+                            Move Items
+                        </div>
+                        <div class="action-link delete" onclick="clearCart()">
+                            <i class="far fa-trash-can"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categorized Items Containers -->
+                <div id="itemsContainer">
+                    <!-- Dairy Category -->
+                    <div class="category-section open" id="cat-dairy">
+                        <div class="category-header" onclick="toggleCategory('cat-dairy')">
+                            <div class="category-title">Dairy (1)</div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="category-content">
+                            <div class="cart-item">
+                                <div class="item-img">
+                                    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=200"
+                                        alt="Paneer">
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name">Milky Mist - Mozzarella Cheese (Shredded)</div>
+                                    <div class="item-size">2 Kg Pack</div>
+                                    <div class="item-price">
+                                        ₹883.05 <span style="color:#888; font-weight:400; font-size:11px;">(incl. 5%
+                                            tax)</span>
+                                    </div>
+                                </div>
+                                <div class="quantity-control">
+                                    <div class="qty-btn" onclick="updateQty('paneer', -1)">-</div>
+                                    <div class="qty-val" id="qty-paneer">1</div>
+                                    <div class="qty-btn" onclick="updateQty('paneer', 1)">+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fruits & Veg Category -->
+                    <div class="category-section open" id="cat-fruits">
+                        <div class="category-header" onclick="toggleCategory('cat-fruits')">
+                            <div class="category-title">Fruits & Vegetables (2)</div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="category-content">
+                            <!-- Carrots -->
+                            <div class="cart-item">
+                                <div class="item-img">
+                                    <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=200"
+                                        alt="Carrots">
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name">Carrots (Big)</div>
+                                    <div class="item-size">1 Kg</div>
+                                    <div class="item-price">
+                                        ₹270 <span class="price-savings">Savings ₹18</span>
+                                    </div>
+                                </div>
+                                <div class="quantity-control">
+                                    <div class="qty-btn" onclick="updateQty('carrots', -1)">-</div>
+                                    <div class="qty-val" id="qty-carrots">6</div>
+                                    <div class="qty-btn" onclick="updateQty('carrots', 1)">+</div>
+                                </div>
+                            </div>
+                            <!-- Mint Leaves -->
+                            <div class="cart-item">
+                                <div class="item-img">
+                                    <img src="https://images.unsplash.com/photo-1532320646673-313c239501d2?w=200"
+                                        alt="Mint">
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name">Mint Leaves (Pudina)</div>
+                                    <div class="item-size">250 gm</div>
+                                    <div class="item-price">
+                                        ₹133 <span class="price-savings">Savings ₹7</span>
+                                    </div>
+                                    <div style="font-size:10px; color:#ef4f5f; margin-top:4px;">Min. Qty 2</div>
+                                </div>
+                                <div class="quantity-control">
+                                    <div class="qty-btn" onclick="updateQty('mint', -1)">-</div>
+                                    <div class="qty-val" id="qty-mint">7</div>
+                                    <div class="qty-btn" onclick="updateQty('mint', 1)">+</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Sidebar -->
+            <div class="cart-sidebar">
+                <div class="savings-banner">
+                    <i class="fas fa-hand-holding-dollar"></i>
+                    Saving ₹260 on this order
+                </div>
+
+                <div class="bill-card">
+                    <div class="bill-row">
+                        <span>Item total</span>
+                        <span>₹1,504.19</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Product discount</span>
+                        <span style="color:var(--primary-red)">- ₹260.19</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>GST + Cess</span>
+                        <span>₹42.05</span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Delivery charge</span>
+                        <span class="free-tag">FREE</span>
+                    </div>
+                    <div class="invoice-row">
+                        <div style="font-size:14px;">I need a printed invoice</div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="bill-row total">
+                        <span>Total</span>
+                        <span>₹1,286.05</span>
+                    </div>
+                    <button class="checkout-btn" onclick="proceedToCheckout()">
+                        <span>Checkout</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="coupons-card">
+                    <div class="coupon-info">
+                        <div class="coupon-icon">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="coupon-text">
+                            <h5>Coupons corner</h5>
+                            <p style="font-size:12px; color:var(--text-gray);">View deals & save more</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div style="width:250px;">
+                <h6 style="color:var(--text-gray); text-transform:uppercase; font-size:12px; margin-bottom:15px;">
+                    Company</h6>
+                <p style="font-size:13px; color:#555; line-height:1.8;">Yasai Private Limited<br>Ground Floor, 12A, New
+                    Delhi</p>
+            </div>
+            <div style="width:200px;">
+                <h6 style="color:var(--text-gray); text-transform:uppercase; font-size:12px; margin-bottom:15px;">Know
+                    More</h6>
+                <p style="font-size:13px; color:#555; line-height:1.8;">Blog<br>Announcements<br>Governance</p>
+            </div>
+            <div style="width:200px;">
+                <h6 style="color:var(--text-gray); text-transform:uppercase; font-size:12px; margin-bottom:15px;">Follow
+                    us on</h6>
+                <p style="font-size:13px; color:#555; line-height:1.8;">LinkedIn<br>Instagram<br>Twitter</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Basic interactivity for the cart page demo
+        let cartItemsCount = 3;
+
+        function toggleCategory(catId) {
+            const section = document.getElementById(catId);
+            section.classList.toggle('open');
+        }
+
+        function updateQty(itemId, delta) {
+            const qtyElement = document.getElementById(`qty-${itemId}`);
+            let currentQty = parseInt(qtyElement.innerText);
+            currentQty += delta;
+            if (currentQty < 0) currentQty = 0;
+            qtyElement.innerText = currentQty;
+
+            // Note: In a real app, you would re-calculate total and possibly remove item if qty is 0
+        }
+
+        function clearCart() {
+            if (confirm("Are you sure you want to clear your cart?")) {
+                cartItemsCount = 0;
+                updateDisplay();
+            }
+        }
+
+        function proceedToCheckout() {
+            window.location.href = 'checkout.html';
+        }
+
+        function updateDisplay() {
+            const emptyState = document.getElementById('cartEmpty');
+            const populatedState = document.getElementById('cartPopulated');
+            const totalText = document.getElementById('totalItemsText');
+
+            if (cartItemsCount === 0) {
+                emptyState.classList.add('active');
+                populatedState.classList.remove('active');
+            } else {
+                emptyState.classList.remove('active');
+                populatedState.classList.add('active');
+                totalText.innerText = `${cartItemsCount} items in cart`;
+            }
+        }
+
+        // Initialize display
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDisplay();
+        });
+    </script>
+</body>
+
+</html>

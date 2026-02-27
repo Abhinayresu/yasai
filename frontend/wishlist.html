@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasai - My Wishlist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1c1c1c;
+            background-color: #f4f6fb;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        /* Yasai Color Scheme */
+        :root {
+            --primary-red: #ef4f5f;
+            --primary-dark-red: #d63d4d;
+            --dark-bg: #1c1c1c;
+            --light-bg: #f8f9fa;
+            --border-color: #eaeaea;
+            --text-dark: #1c1c1c;
+            --text-gray: #767c8f;
+            --text-light: #95959d;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Yasai Header Refinement */
+        .custom-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: 90px;
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .logo-main {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1c1c1c;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: #828282;
+            margin-top: 2px;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 40px;
+        }
+
+        .search-bar {
+            width: 100%;
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #f2f2f2;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: #ffffff;
+            border-color: #ef4f5f;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .search-bar i {
+            color: #ef4f5f;
+            font-size: 16px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #1c1c1c;
+            outline: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-wrapper {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8f9fa;
+            color: #1c1c1c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-wrapper:hover {
+            background: #fff5f6;
+            color: #ef4f5f;
+        }
+
+        .icon-wrapper i {
+            font-size: 18px;
+        }
+
+        .icon-wrapper .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4f5f;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        /* User Menu Dropdown */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .user-menu-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            display: none;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .user-menu-dropdown.active {
+            display: block;
+        }
+
+        .user-menu-section {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .user-menu-section:last-child {
+            border-bottom: none;
+        }
+
+        .user-menu-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #ef4f5f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .user-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            color: #333;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .user-menu-item:hover {
+            color: #ef4f5f;
+        }
+
+        .user-menu-item i {
+            width: 20px;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .user-menu-item-content {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .user-menu-badge {
+            background: #ef4f5f;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .wallet-amount {
+            color: #ef4f5f;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1c1c1c;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .empty-state img {
+            width: 250px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
+        .empty-state h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1c1c1c;
+        }
+
+        .empty-state p {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        .btn-primary {
+            background: var(--primary-red);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 79, 95, 0.3);
+        }
+
+        /* Populated State */
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #ebebeb;
+            box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06);
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 5;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .remove-btn:hover {
+            color: var(--primary-red);
+            background: #fff5f6;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background: #f5f5f5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: #ffb400;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .farmer-name {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .product-price-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1c1c1c;
+        }
+
+        .add-btn {
+            background: #fff5f6;
+            color: #ef4f5f;
+            border: 1px solid #ff7e8b;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #ef4f5f;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 60px 40px 30px;
+            margin-top: 80px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #293142;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #666;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1024px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="custom-header">
+        <div class="header-left">
+            <div class="logo-container" onclick="window.location.href='index.html'">
+                <span class="logo-main">Yasai</span>
+                <span class="logo-sub">to farmers</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input id="searchInput" type="text" placeholder="Search for products...">
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="header-icons">
+                <div class="icon-wrapper active" onclick="window.location.href='wishlist.html'">
+                    <i class="fas fa-heart" style="color: #ef4f5f;"></i>
+                </div>
+
+                <div class="icon-wrapper" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count badge" id="cartCount">0</span>
+                </div>
+
+                <div class="user-menu">
+                    <button class="user-menu-btn icon-wrapper">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="user-menu-dropdown">
+                        <div class="user-menu-section">
+                            <div class="user-menu-header">
+                                <div class="user-avatar" id="userInitial">G</div>
+                                <div class="user-info">
+                                    <h4 id="userName">Guest Account</h4>
+                                    <p id="userType">Guest Outlet</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="user-menu-section">
+                            <div class="user-menu-item" onclick="window.location.href='orders.html'">
+                                <i class="fas fa-box"></i>
+                                <div class="user-menu-item-content">Your orders</div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='account-statement.html'">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <div class="user-menu-item-content">Account statement</div>
+                            </div>
+                            <div class="user-menu-item" onclick="openAIBot()">
+                                <i class="fas fa-question-circle"></i>
+                                <div class="user-menu-item-content">Need help</div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='wallet.html'">
+                                <i class="fas fa-wallet"></i>
+                                <div class="user-menu-item-content">Yasai wallet</div>
+                                <div class="wallet-amount" id="walletBalance">₹0</div>
+                            </div>
+                        </div>
+
+                        <div class="user-menu-section">
+                            <div class="user-menu-item">
+                                <i class="fas fa-user-cog"></i>
+                                <div class="user-menu-item-content">Profile settings</div>
+                            </div>
+                            <div class="user-menu-item" id="registerBusinessItem" style="display: none;"
+                                onclick="window.location.href='register-business.html'">
+                                <i class="fas fa-briefcase"></i>
+                                <div class="user-menu-item-content">Register as business</div>
+                                <div class="user-menu-badge">NEW</div>
+                            </div>
+                            <div class="user-menu-item" onclick="toggleVegMode()">
+                                <i class="fas fa-leaf"></i>
+                                <div class="user-menu-item-content">Veg mode</div>
+                                <div id="vegModeStatus"
+                                    style="font-size: 10px; color: #ef4f5f; font-weight: 600; margin-left: 5px;">OFF
+                                </div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='notifications.html'">
+                                <i class="fas fa-bell"></i>
+                                <div class="user-menu-item-content">Notifications</div>
+                            </div>
+                            <div class="user-menu-item active" onclick="window.location.href='wishlist.html'">
+                                <i class="fas fa-list"></i>
+                                <div class="user-menu-item-content">My list</div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='trusted-farmers.html'">
+                                <i class="fas fa-users"></i>
+                                <div class="user-menu-item-content">Trusted farmers</div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='request-product.html'">
+                                <i class="fas fa-plus-circle"></i>
+                                <div class="user-menu-item-content">Request new product</div>
+                            </div>
+                            <div class="user-menu-item" onclick="window.location.href='faq.html'">
+                                <i class="fas fa-headset"></i>
+                                <div class="user-menu-item-content">Contact us</div>
+                            </div>
+                        </div>
+
+                        <div class="user-menu-section">
+                            <div class="user-menu-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <div class="user-menu-item-content">Logout</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="populatedState" style="display: none;">
+            <div class="page-header">
+                <h1 class="page-title">My List</h1>
+                <div id="wishlistCount" style="color: #666; font-weight: 500;">0 items saved</div>
+            </div>
+            <div class="wishlist-grid" id="wishlistGrid">
+                <!-- Wishlist items will be rendered here -->
+            </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/empty-wishlist-v2-11666826-9505886.png?f=webp"
+                alt="Empty Wishlist">
+            <h2>Add items to your list</h2>
+            <p>Add regularly bought items to your list and shop faster at a single place</p>
+            <button class="btn-primary" onclick="window.location.href='catalog.html'">Start shopping</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Yasai</a></li>
+                    <li><a href="#">Our Farmers</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Center</a></li>
+                    <li><a href="#">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Cookies Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Law Enforcement</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Install App</h4>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <a href="#"><img
+                            src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                            alt="App Store" style="height: 40px;"></a>
+                    <a href="#"><img
+                            src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                            alt="Google Play" style="height: 40px;"></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © Yasai All Rights Reserved</p>
+            <div style="display: flex; gap: 20px;">
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mock Data for demonstration
+        const productsData = {
+            products: [
+                { id: 1, name: "Fresh Organic Tomatoes", price: 45, size: "1 kg", farmer: "Green Valley Farm", image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400", rating: 4.5 },
+                { id: 2, name: "Premium Red Onions", price: 30, size: "1 kg", farmer: "Sun Valley Organics", image: "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=400", rating: 4.2 },
+                { id: 3, name: "Fresh Farm Potatoes", price: 25, size: "1 kg", farmer: "Roots & Tubers", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400", rating: 4.0 },
+                { id: 5, name: "Kashmiri Apples", price: 120, size: "1 kg", farmer: "Orchard Fresh", image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400", rating: 4.8 }
+            ]
+        };
+
+        // Wishlist Persistence Logic
+        let wishlistItems = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+        // For Demo: Add some items if empty on first load if user is logged in
+        if (wishlistItems.length === 0 && localStorage.getItem('isLoggedIn') === 'true') {
+            // Just for demo purposes, adding items 1 and 2
+            // wishlistItems = [1, 2];
+            // localStorage.setItem('wishlist', JSON.stringify(wishlistItems));
+        }
+
+        function renderWishlist() {
+            const populatedState = document.getElementById('populatedState');
+            const emptyState = document.getElementById('emptyState');
+            const wishlistGrid = document.getElementById('wishlistGrid');
+            const wishlistCount = document.getElementById('wishlistCount');
+
+            if (wishlistItems.length === 0) {
+                populatedState.style.display = 'none';
+                emptyState.style.display = 'flex';
+            } else {
+                populatedState.style.display = 'block';
+                emptyState.style.display = 'none';
+
+                wishlistGrid.innerHTML = '';
+                wishlistCount.textContent = `${wishlistItems.length} items saved`;
+
+                wishlistItems.forEach(productId => {
+                    const product = productsData.products.find(p => p.id === productId);
+                    if (product) {
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        card.innerHTML = `
+              <div class="remove-btn" onclick="removeFromWishlist(${product.id})">
+                <i class="fas fa-trash-alt"></i>
+              </div>
+              <div class="product-image">
+                <img src="${product.image}" alt="${product.name}">
+              </div>
+              <div class="product-rating">
+                ${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 >= 0.5 ? '½' : ''}
+                <span style="color: #666; margin-left: 5px;">(${product.rating})</span>
+              </div>
+              <div class="product-name">${product.name}</div>
+              <div class="farmer-name">By ${product.farmer}</div>
+              <div class="product-price-info">
+                <div class="product-price">₹${product.price}</div>
+                <button class="add-btn" onclick="addToCart(${product.id})">ADD +</button>
+              </div>
+            `;
+                        wishlistGrid.appendChild(card);
+                    }
+                });
+            }
+        }
+
+        function removeFromWishlist(productId) {
+            wishlistItems = wishlistItems.filter(id => id !== productId);
+            localStorage.setItem('wishlist', JSON.stringify(wishlistItems));
+            renderWishlist();
+
+            // Update badge if any exists in future
+        }
+
+        function addToCart(productId) {
+            alert("Added to cart!");
+            // Standard cart logic would go here
+        }
+
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+            const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+            if (isLoggedIn) {
+                document.getElementById('userName').textContent = user.full_name || "User";
+                document.getElementById('userInitial').textContent = (user.full_name || "U").charAt(0);
+                document.getElementById('userType').textContent = user.roles ? user.roles[user.roles.length - 1] : "Member";
+
+                const regBusiness = document.getElementById('registerBusinessItem');
+                if (regBusiness && user.roles && !user.roles.some(r => ['Retailer', 'Wholesaler', 'Restaurant', 'Industry'].includes(r))) {
+                    regBusiness.style.display = 'flex';
+                }
+            }
+        }
+
+        function toggleVegMode() {
+            let vegMode = localStorage.getItem("vegMode") === "true";
+            localStorage.setItem("vegMode", !vegMode);
+            location.reload();
+        }
+
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("user");
+            window.location.href = 'index.html';
+        }
+
+        function openAIBot() {
+            alert("Yasai AI Help Bot coming soon!");
+        }
+
+        // Toggle User Menu
+        const userMenuBtn = document.querySelector('.user-menu-btn');
+        const userMenuDropdown = document.querySelector('.user-menu-dropdown');
+
+        if (userMenuBtn && userMenuDropdown) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userMenuDropdown.classList.toggle('active');
+            });
+
+            document.addEventListener('click', () => {
+                userMenuDropdown.classList.remove('active');
+            });
+
+            userMenuDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            renderWishlist();
+
+            const vegMode = localStorage.getItem("vegMode") === "true";
+            const vegStatus = document.getElementById('vegModeStatus');
+            if (vegStatus) {
+                vegStatus.innerText = vegMode ? "ON" : "OFF";
+                vegStatus.style.color = vegMode ? "#28a745" : "#ef4f5f";
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --secondary-color: #1c1c1c;
+            --text-muted: #718096;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #f1f3f5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 10px;
+            display: block;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1c1c1c 0%, #333 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #cbd5e0;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+        }
+
+        /* Sidebar Nav */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: block;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Content */
+        .content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .content section {
+            margin-bottom: 60px;
+        }
+
+        .content h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content h2 i {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content ul {
+            margin: 20px 0 30px 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+        }
+
+        /* Badges */
+        .role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .badge-restaurant {
+            background: #fff9eb;
+            color: #b7791f;
+        }
+
+        .badge-wholesaler {
+            background: #f0fff4;
+            color: #2f855a;
+        }
+
+        .badge-industry {
+            background: #ebf8ff;
+            color: #3182ce;
+        }
+
+        /* Important Alert */
+        .alert {
+            background: #fff5f5;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .alert strong {
+            color: #c53030;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #fff;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Yasai<span>to farmers</span></a>
+        <div style="display:flex; gap:20px;">
+            <a href="authentication.html"
+                style="text-decoration:none; color:var(--text-muted); font-weight:600; font-size:14px;">Log In</a>
+            <a href="buypage.html"
+                style="text-decoration:none; color:var(--primary-color); font-weight:700; font-size:14px;">Marketplace</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Terms of Service</h1>
+        <p>Last Updated: February 24, 2026. Defining a fair, direct, and transparent digital marketplace for Indian
+            Agriculture.</p>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h4>Table of Contents</h4>
+            <ul class="nav-links">
+                <li><a href="#general" class="active">1. General Terms</a></li>
+                <li><a href="#restaurants">2. Restaurants</a></li>
+                <li><a href="#wholesalers">3. Wholesalers</a></li>
+                <li><a href="#industry">4. Industries</a></li>
+                <li><a href="#legal">5. Legal Clauses</a></li>
+                <li><a href="#privacy">6. Data Privacy</a></li>
+                <li><a href="#termination">7. Termination</a></li>
+                <li><a href="#contact">8. Contact Us</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section id="general">
+                <h2><i class="fas fa-handshake"></i> 1. General Terms</h2>
+                <p>Welcome to Yasai. These Terms & Conditions govern the use of our platform for all business buyers
+                    including Restaurants, Wholesalers, and Industries. By registering, you agree to comply with these
+                    legally binding terms.</p>
+
+                <h3>1.1 Platform Nature</h3>
+                <p>Yasai is a direct-to-farmer digital marketplace. We provide the technology to facilitate direct
+                    commerce; transactions are inherently between the farmer and the buyer. Yasai does not act as a
+                    commission-based intermediary.</p>
+
+                <h3>1.2 Account Responsibility</h3>
+                <p>Accuracy is paramount. You must provide truthful business identity and credentials. Maintaining the
+                    confidentiality of your account access is your sole responsibility.</p>
+
+                <h3>1.3 Pricing & Payments</h3>
+                <p>Prices are dynamically determined by farmers based on buyer classification. Yasai ensures
+                    transparency but is not liable for individual pricing disputes. Payments must follow the agreed
+                    procurement cycle to maintain platform standing.</p>
+            </section>
+
+            <section id="restaurants">
+                <span class="role-badge badge-restaurant">Restaurant Partners</span>
+                <h2><i class="fas fa-utensils"></i> 2. Restaurant Terms</h2>
+                <p>Customized terms for fresh culinary supply chains.</p>
+                <ul>
+                    <li><strong>Minimum Commitment:</strong> 4kg+ daily purchase for at least 7 consecutive days.</li>
+                    <li><strong>Lead Time:</strong> Orders must be placed 24 hours prior to delivery.</li>
+                    <li><strong>Quality Check:</strong> Goods must be inspected at delivery. Report issues within 24
+                        hours.</li>
+                    <li><strong>FSSAI Compliance:</strong> Valid FSSAI registration is mandatory for all restaurant
+                        accounts.</li>
+                </ul>
+                <div class="alert">
+                    <strong>Cancellation Policy</strong>
+                    Cancellations made within 12 hours of dispatch attract a penalty fee calculated against the order
+                    value.
+                </div>
+            </section>
+
+            <section id="wholesalers">
+                <span class="role-badge badge-wholesaler">Wholesale Partners</span>
+                <h2><i class="fas fa-warehouse"></i> 3. Wholesaler Terms</h2>
+                <p>High-volume procurement guidelines.</p>
+                <ul>
+                    <li><strong>Volume Requirements:</strong> Minimum 50kg+ per single item; 100kg+ combined per farmer.
+                    </li>
+                    <li><strong>Confirmation:</strong> All bulk dispatches require secondary confirmation via the Yasai
+                        portal.</li>
+                    <li><strong>Post-Delivery Liability:</strong> Storage and handling responsibility shifts to the
+                        wholesaler immediately upon delivery.</li>
+                    <li><strong>Credit Terms:</strong> Payments must be settled within a 7-day credit cycle unless
+                        otherwise contracted.</li>
+                </ul>
+            </section>
+
+            <section id="industry">
+                <span class="role-badge badge-industry">Industrial Units</span>
+                <h2><i class="fas fa-industry"></i> 4. Industry Terms</h2>
+                <p>Raw material procurement for food processing and large-scale manufacturing.</p>
+                <ul>
+                    <li><strong>Minimum Procurement:</strong> 100kg+ per single item per order.</li>
+                    <li><strong>Supply Contracts:</strong> Large volumes require signed procurement agreements and
+                        milestone schedules.</li>
+                    <li><strong>Stability Acknowledgment:</strong> Industries acknowledge agricultural seasonal
+                        fluctuations and harvest cycles.</li>
+                    <li><strong>Quality Evidence:</strong> All industrial claims must include high-resolution
+                        photographic evidence within the 24-hour window.</li>
+                </ul>
+            </section>
+
+            <section id="legal">
+                <h2><i class="fas fa-gavel"></i> 5. Advanced Legal Clauses</h2>
+
+                <h3>5.1 Intellectual Property</h3>
+                <p>All content on the Yasai platform, including text, graphics, logos, and software, is the property of
+                    Yasai or its content suppliers and is protected by international copyright laws.</p>
+
+                <h3>5.2 Force Majeure</h3>
+                <p>Yasai and our farmers shall not be liable for any failure to perform duties due to "Acts of God,"
+                    including but not limited to: Crop failures, unexpected floods, pests, strikes, or government
+                    lockdowns. We aim for stability but respect nature's unpredictability.</p>
+
+                <h3>5.3 Liability Limitation</h3>
+                <p>Yasai acts as a technology platform. Our total liability is limited strictly to the value of the
+                    disputed order. We are not responsible for indirect losses, data loss, or business interruptions.
+                </p>
+
+                <h3>5.4 Governing Law</h3>
+                <p>These terms are governed by and construed in accordance with the laws of India. Any disputes shall be
+                    subject to the exclusive jurisdiction of the courts of [Your Major City/State].</p>
+            </section>
+
+            <section id="privacy">
+                <h2><i class="fas fa-user-shield"></i> 6. Data Privacy</h2>
+                <p>We treat your business data with enterprise-grade security. Data is used exclusively for order
+                    fulfillment, fraud prevention, and platform optimization. <strong>Yasai never sells user data to
+                        third parties.</strong></p>
+            </section>
+
+            <section id="termination">
+                <h2><i class="fas fa-ban"></i> 7. Account Termination</h2>
+                <p>Yasai reserves the right to suspend or terminate accounts in cases of fraudulent activity, repeated
+                    payment defaults, or any form of abuse towards our farming partners.</p>
+            </section>
+
+            <section id="contact">
+                <h2><i class="fas fa-envelope-open-text"></i> 8. Contact Information</h2>
+                <p>For legal queries or clarifications regarding these terms:</p>
+                <p><strong>Email:</strong> legal@yasai.in</p>
+                <p><strong>Phone:</strong> +91 99000 00000</p>
+                <p><strong>Address:</strong> Yasai Headquarters, Agri-Tech Park, Sector 45, India.</p>
+            </section>
+
+            <div style="text-align: center; border-top: 1px solid var(--border-color); padding-top: 40px;">
+                <p style="font-weight: 700;">By continuing to use Yasai, you accept these terms in full.</p>
+                <a href="buypage.html" class="btn btn-primary"
+                    style="display:inline-block; margin-top:20px; text-decoration:none;">I Understand & Accept</a>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <a href="index.html" class="footer-logo">Yasai</a>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="buypage.html">Marketplace</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Yasai Marketplace. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Simple scroll spy logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

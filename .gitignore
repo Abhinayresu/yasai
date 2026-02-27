@@ -1,0 +1,10 @@
+.env*
+__pycache__/
+.venv/
+*.log
+backend_startup_error.txt
+file_list.txt
+uploads/
+test_serve/
+.FullName
+mock_db.json

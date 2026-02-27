@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --secondary-color: #1c1c1c;
+            --text-muted: #718096;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #f1f3f5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 10px;
+            display: block;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1c1c1c 0%, #333 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #cbd5e0;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: block;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .content section {
+            margin-bottom: 60px;
+        }
+
+        .content h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content h2 i {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content ul {
+            margin: 20px 0 30px 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #fff;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Yasai<span>to farmers</span></a>
+        <div style="display:flex; gap:20px;">
+            <a href="authentication.html"
+                style="text-decoration:none; color:var(--text-muted); font-weight:600; font-size:14px;">Log In</a>
+            <a href="buypage.html"
+                style="text-decoration:none; color:var(--primary-color); font-weight:700; font-size:14px;">Marketplace</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Privacy Policy</h1>
+        <p>Your data privacy is our priority. Learn how we handle your business information.</p>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h4>Sections</h4>
+            <ul class="nav-links">
+                <li><a href="#intro" class="active">1. Introduction</a></li>
+                <li><a href="#collection">2. Data Collection</a></li>
+                <li><a href="#purpose">3. Purpose of Collection</a></li>
+                <li><a href="#sharing">4. Data Sharing</a></li>
+                <li><a href="#cookies">5. Cookies & Tracking</a></li>
+                <li><a href="#retention">6. Data Retention</a></li>
+                <li><a href="#rights">7. User Rights</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section id="intro">
+                <h2><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+                <p>Yasai is committed to protecting user privacy and ensuring transparency in data usage. This policy
+                    explains how personal information is collected, used, stored, and protected within our digital
+                    agricultural marketplace.</p>
+            </section>
+
+            <section id="collection">
+                <h2><i class="fas fa-database"></i> 2. Information We Collect</h2>
+
+                <h3>2.1 Personal Information</h3>
+                <p>During registration and profile setup, we collect:</p>
+                <ul>
+                    <li>Full Name</li>
+                    <li>Email Address & Mobile Number</li>
+                    <li>Business Details (Name, Type, Address)</li>
+                    <li>GST, FSSAI, and other regulatory identification numbers</li>
+                </ul>
+
+                <h3>2.2 Transaction Information</h3>
+                <ul>
+                    <li>Order history and procurement patterns</li>
+                    <li>Payment method details (Processed securely via PCI-DSS compliant gateways)</li>
+                    <li>Delivery addresses and frequency</li>
+                </ul>
+
+                <h3>2.3 Technical Data</h3>
+                <ul>
+                    <li>IP address and device information</li>
+                    <li>Browser type and version</li>
+                    <li>On-platform behavior and usage metrics</li>
+                </ul>
+            </section>
+
+            <section id="purpose">
+                <h2><i class="fas fa-bullseye"></i> 3. Purpose of Data Collection</h2>
+                <p>We use the collected data for the following essential functions:</p>
+                <ul>
+                    <li>Processing orders and verifying business accounts</li>
+                    <li>Facilitating direct farmer-to-buyer communication</li>
+                    <li>Improving platform performance and personalization</li>
+                    <li>Fraud prevention and security monitoring</li>
+                    <li>Sending transactional notifications (SMS/Email)</li>
+                    <li>Marketing communications (Only if explicit consent is provided)</li>
+                </ul>
+            </section>
+
+            <section id="sharing">
+                <h2><i class="fas fa-share-alt"></i> 4. Data Sharing Policy</h2>
+                <p><strong>We DO NOT sell user data.</strong> We only share information with partners necessary for our
+                    ecosystem to function:</p>
+                <ul>
+                    <li><strong>Farmers:</strong> Basic order-related data to fulfill procurement.</li>
+                    <li><strong>Logistics Providers:</strong> Delivery address and contact info for transportation.</li>
+                    <li><strong>Payment Gateways:</strong> Encrypted transaction data.</li>
+                    <li><strong>Legal Authorities:</strong> Only when required by law or to protect company rights.</li>
+                </ul>
+            </section>
+
+            <section id="cookies">
+                <h2><i class="fas fa-cookie-bite"></i> 5. Cookies & Tracking</h2>
+                <p>Yasai uses cookies to enhance your experience, maintain login sessions, and analyze website
+                    performance. You can choose to disable cookies in your browser settings, though some platform
+                    features may become unavailable.</p>
+            </section>
+
+            <section id="retention">
+                <h2><i class="fas fa-hdd"></i> 6. Data Retention</h2>
+                <p>We retain your data for as long as your account is active or as required to fulfill legal and tax
+                    obligations. Upon account deletion request, data is purged after auditing for any pending commercial
+                    liabilities.</p>
+            </section>
+
+            <section id="rights">
+                <h2><i class="fas fa-user-shield"></i> 7. User Rights</h2>
+                <p>As a Yasai user, you have the right to:</p>
+                <ul>
+                    <li>Request access to the personal data we hold about you.</li>
+                    <li>Request correction of inaccurate or incomplete information.</li>
+                    <li>Request account deletion (subject to legal retention rules).</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="buypage.html">Marketplace</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="payment-terms.html">Payment Terms</a></li>
+                    <li><a href="privacy-policy.html" style="font-weight:700; color:var(--primary-color);">Privacy
+                            Policy</a></li>
+                    <li><a href="refund-policy.html">Refund & Cancellation</a></li>
+                    <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
+                    <li><a href="data-protection.html">Data Protection</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>For Farmers</h4>
+                <ul class="footer-links">
+                    <li><a href="farmerpage.html">Sell on Yasai</a></li>
+                    <li><a href="vendor-agreement.html">Vendor Agreement</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Yasai Marketplace. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

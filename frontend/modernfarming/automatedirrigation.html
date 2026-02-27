@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated Irrigation Farming | Yasai</title>
+  <style>
+    /* Import Inter font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #1c1c1c;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ef4f5f;
+      color: white;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-primary:hover {
+      background-color: #d63d4d;
+      border-color: #d63d4d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #1c1c1c;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Header Styles */
+    .custom-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 40px;
+        background: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        height: 80px;
+        width: 100%;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .logo-container {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .logo-main {
+        font-size: 24px;
+        font-weight: 800;
+        color: #1c1c1c;
+        letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+        font-size: 10px;
+        color: #828282;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .profile-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .language-selector {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }
+
+    .language-selector:hover {
+        background-color: #f5f5f5;
+    }
+
+    .language-selector span {
+        font-weight: 500;
+    }
+
+    .btn-start-selling {
+        background-color: #ef4f5f;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background-color 0.2s;
+    }
+
+    .btn-start-selling:hover {
+        background-color: #d63d4d;
+    }
+
+    .btn-back {
+        background-color: transparent;
+        color: #1c1c1c;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid #e0e0e0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+
+    .btn-back:hover {
+        background-color: #f5f5f5;
+    }
+
+    /* Technique Hero Section */
+    .technique-hero {
+        background: linear-gradient(135deg, #0c1a2c 0%, #1a3a5f 100%);
+        color: white;
+        padding: 60px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .technique-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://images.unsplash.com/photo-1620744219728-9a5437341061?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        opacity: 0.2;
+    }
+
+    .breadcrumb {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        opacity: 0.8;
+    }
+
+    .breadcrumb a {
+        color: white;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+    .breadcrumb a:hover {
+        text-decoration: underline;
+        color: #ef4f5f;
+    }
+
+    .breadcrumb span {
+        color: #ef4f5f;
+    }
+
+    .technique-title {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .technique-subtitle {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+        line-height: 1.5;
+        max-width: 800px;
+    }
+
+    .technique-image {
+        margin-top: 40px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        height: 400px;
+        background: #1a2a3a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        background-size: cover;
+        background-position: center;
+    }
+
+    /* Content Sections */
+    .content-section {
+        padding: 50px 0;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #1c1c1c;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title::before {
+        content: '';
+        display: block;
+        width: 5px;
+        height: 30px;
+        background: #ef4f5f;
+        border-radius: 2px;
+    }
+
+    .section-content {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #444;
+    }
+
+    .section-content p {
+        margin-bottom: 15px;
+    }
+
+    .bullet-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .bullet-list li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+    }
+
+    .bullet-list li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .comparison-table th {
+        background-color: #f8f9fa;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .comparison-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .comparison-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .equipment-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .equipment-table th {
+        background-color: #f8f9fa;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .equipment-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .equipment-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .price-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .price-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid #eaeaea;
+        transition: transform 0.3s ease;
+    }
+
+    .price-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .price-card h4 {
+        margin-bottom: 10px;
+        color: #1c1c1c;
+    }
+
+    .price-card .price {
+        font-size: 24px;
+        font-weight: 700;
+        color: #ef4f5f;
+        margin-bottom: 5px;
+    }
+
+    .price-card .description {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .subsidy-table, .loan-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .subsidy-table th, .loan-table th {
+        background-color: #f8f9fa;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .subsidy-table td, .loan-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .subsidy-table tr:last-child td, .loan-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        margin: 20px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .step-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        border-left: 4px solid #ef4f5f;
+        transition: transform 0.3s ease;
+    }
+
+    .step-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .step-number {
+        display: inline-block;
+        background: #ef4f5f;
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 30px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .step-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1c1c1c;
+    }
+
+    .crops-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .crops-table th {
+        background-color: #f8f9fa;
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .crops-table td {
+        padding: 15px;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .crops-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .conditions-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .condition-item {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 15px;
+        border-left: 4px solid #28a745;
+        transition: transform 0.3s ease;
+    }
+
+    .condition-item:hover {
+        transform: translateY(-3px);
+    }
+
+    .condition-title {
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #1c1c1c;
+    }
+
+    .risk-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .risk-list li {
+        position: relative;
+        padding-left: 25px;
+        margin-bottom: 10px;
+    }
+
+    .risk-list li::before {
+        content: '⚠️';
+        position: absolute;
+        left: 0;
+    }
+
+    .suitability-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .suitability-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        border: 1px solid #eaeaea;
+        transition: all 0.3s ease;
+    }
+
+    .suitability-card.active {
+        border-color: #28a745;
+        background: #f0fff4;
+    }
+
+    .suitability-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .suitability-card h4 {
+        margin-bottom: 10px;
+        color: #1c1c1c;
+    }
+
+    .tips-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .tip-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        border-top: 4px solid #ef4f5f;
+        transition: transform 0.3s ease;
+    }
+
+    .tip-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .tip-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1c1c1c;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 30px 0;
+    }
+
+    .similar-techniques {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+
+    .technique-mini-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 20px;
+        border: 1px solid #eaeaea;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .technique-mini-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        border-color: #ef4f5f;
+    }
+
+    .technique-mini-card h4 {
+        margin-bottom: 10px;
+        color: #1c1c1c;
+    }
+
+    .technique-mini-card p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+        background: #f4f6fb;
+        padding: 60px 0 30px;
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .footer-links {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        color: #555;
+        transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+        color: #e23744;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .social-link {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #eaeaea;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.3s;
+    }
+
+    .social-link:hover {
+        background: #e23744;
+        color: white;
+    }
+
+    .footer-bottom {
+        border-top: 1px solid #ebebeb;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer-bottom p {
+        color: #777;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+        .technique-title {
+            font-size: 36px;
+        }
+        
+        .technique-subtitle {
+            font-size: 18px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .custom-header {
+            padding: 15px 20px;
+        }
+        
+        .technique-title {
+            font-size: 32px;
+        }
+        
+        .technique-subtitle {
+            font-size: 16px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+        
+        .action-buttons .btn {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .section {
+            padding: 40px 0;
+        }
+        
+        .technique-hero {
+            padding: 40px 0;
+        }
+        
+        .technique-title {
+            font-size: 28px;
+        }
+        
+        .price-cards, .steps-container, .conditions-list, .suitability-cards, .tips-container, .similar-techniques {
+            grid-template-columns: 1fr;
+        }
+        
+        .comparison-table, .equipment-table, .subsidy-table, .loan-table, .crops-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="custom-header">
+    <div class="header-left">
+      <div class="logo-container">
+        <span class="logo-main">Yasai</span>
+        <span class="logo-sub">to farmers</span>
+      </div>
+      <button class="btn-back" onclick="window.history.back()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Techniques
+      </button>
+    </div>
+
+    <div class="header-right">
+      <div class="profile-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#1c1c1c"/>
+        </svg>
+      </div>
+      <div class="language-selector">
+        <span>EN</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 9L12 15L18 9" stroke="#1c1c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <button class="btn-start-selling">Start Selling</button>
+    </div>
+  </header>
+
+  <!-- Technique Hero Section -->
+  <section class="technique-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#">Home</a> > 
+        <a href="#">Water Management</a> > 
+        <span>Automated Irrigation Farming</span>
+      </div>
+      
+      <h1 class="technique-title">Automated Irrigation Farming</h1>
+      <p class="technique-subtitle">Smart technology-driven irrigation systems that optimize water usage and reduce labor requirements.</p>
+      
+      <div class="technique-image" style="background-image: url('https://images.unsplash.com/photo-1620744219728-9a5437341061?q=80&w=2070&auto=format&fit=crop')">
+        <!-- Background image set via inline style -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">What is Automated Irrigation Farming?</h2>
+      <div class="section-content">
+        <p>Automated Irrigation Farming uses smart controllers, sensors, and scheduling systems to deliver water to crops precisely when and where it's needed. This technology eliminates manual irrigation tasks and ensures optimal water usage based on real-time soil moisture, weather conditions, and crop requirements.</p>
+        <p>These systems can be programmed to operate at specific times, respond to sensor data, or be controlled remotely via mobile apps, making irrigation more efficient, consistent, and water-conscious.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Used Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Why It Is Used</h2>
+      <div class="section-content">
+        <ul class="bullet-list">
+          <li>Saves 30-50% water compared to manual irrigation methods</li>
+          <li>Reduces labor costs by 60-80% for irrigation operations</li>
+          <li>Improves crop yield and quality through consistent watering</li>
+          <li>Enables precise fertilizer application through fertigation</li>
+          <li>Works 24/7 without human intervention</li>
+          <li>Ideal for large farms and difficult-to-access areas</li>
+        </ul>
+        <p><strong>Best for:</strong> All farmers, commercial growers, water-scarce regions, large-scale farming operations</p>
+        <p><strong>Suitable crops:</strong> All field crops, vegetables, fruits, flowers, nurseries</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profit / Economic Benefit Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Profit / Economic Benefit</h2>
+      <div class="section-content">
+        <ul class="bullet-list">
+          <li><strong>Water Saving:</strong> 30-50% reduction in water consumption</li>
+          <li><strong>Labor Cost Reduction:</strong> 60-80% savings on irrigation labor</li>
+          <li><strong>Yield Improvement:</strong> 15-25% higher yields through optimal watering</li>
+          <li><strong>ROI Period:</strong> 1-3 years depending on system scale</li>
+          <li><strong>Success Example:</strong> Farmers in Gujarat reporting 40% water saving and ₹50,000 annual labor cost reduction per 10 acres</li>
+          <li><strong>Input Efficiency:</strong> 20-30% better fertilizer utilization through fertigation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speciality / Key Features Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Speciality / Key Features</h2>
+      <div class="section-content">
+        <ul class="bullet-list">
+          <li><strong>Unique Advantage:</strong> Completely automated operation with remote monitoring and control</li>
+          <li><strong>Best Suited Region:</strong> Water-scarce areas, large farms, regions with labor shortages</li>
+          <li><strong>Suitable Crops:</strong> All crops, particularly water-sensitive and high-value crops</li>
+          <li><strong>Climate Responsiveness:</strong> Can be integrated with weather stations for smart adjustments</li>
+          <li><strong>Scalability:</strong> Can be implemented from small gardens to thousand-acre farms</li>
+          <li><strong>Integration:</strong> Compatible with drip, sprinkler, and other irrigation methods</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Difference from Traditional Farming Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Difference From Traditional Irrigation</h2>
+      <div class="section-content">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Traditional Irrigation</th>
+              <th>Automated Irrigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Manual operation requiring daily labor</td>
+              <td>Fully automated with minimal human intervention</td>
+            </tr>
+            <tr>
+              <td>Fixed schedules regardless of actual needs</td>
+              <td>Dynamic scheduling based on soil moisture and weather</td>
+            </tr>
+            <tr>
+              <td>High water wastage through over-irrigation</td>
+              <td>Precise water application with 30-50% savings</td>
+            </tr>
+            <tr>
+              <td>Inconsistent watering affecting crop quality</td>
+              <td>Consistent optimal moisture levels</td>
+            </tr>
+            <tr>
+              <td>Limited to working hours and availability</td>
+              <td>24/7 operation including nights and weekends</td>
+            </tr>
+            <tr>
+              <td>No remote monitoring or control</td>
+              <td>Remote access via smartphones and computers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipment / Resources Required Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Equipment / Resources Required</h2>
+      <div class="section-content">
+        <table class="equipment-table">
+          <thead>
+            <tr>
+              <th>Equipment</th>
+              <th>Purpose</th>
+              <th>Estimated Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Automated Controller</td>
+              <td>Brain of the system - schedules and controls irrigation</td>
+              <td>₹15,000 - ₹50,000</td>
+            </tr>
+            <tr>
+              <td>Soil Moisture Sensors</td>
+              <td>Measures soil water content for smart watering</td>
+              <td>₹8,000 - ₹25,000</td>
+            </tr>
+            <tr>
+              <td>Solenoid Valves</td>
+              <td>Electrically controlled valves for each zone</td>
+              <td>₹2,000 - ₹8,000 per valve</td>
+            </tr>
+            <tr>
+              <td>Weather Station</td>
+              <td>Optional - provides weather data for smart adjustments</td>
+              <td>₹20,000 - ₹60,000</td>
+            </tr>
+            <tr>
+              <td>Pump Controller</td>
+              <td>Automates pump operation based on system demand</td>
+              <td>₹10,000 - ₹30,000</td>
+            </tr>
+            <tr>
+              <td>Mobile App/Software</td>
+              <td>Remote monitoring and control interface</td>
+              <td>₹5,000 - ₹15,000/year</td>
+            </tr>
+            <tr>
+              <td>Installation & Wiring</td>
+              <td>Professional installation and electrical work</td>
+              <td>₹20,000 - ₹60,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Range Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Price Range (Total Setup Cost)</h2>
+      <div class="section-content">
+        <div class="price-cards">
+          <div class="price-card">
+            <h4>Small Scale (1-5 acres)</h4>
+            <div class="price">₹50,000 - ₹1,50,000</div>
+            <div class="description">Basic controller + sensors<br>Maintenance: ₹5,000-10,000/year</div>
+          </div>
+          <div class="price-card">
+            <h4>Medium Scale (5-20 acres)</h4>
+            <div class="price">₹1,50,000 - ₹4,00,000</div>
+            <div class="description">Advanced system + weather integration<br>Maintenance: ₹15,000-30,000/year</div>
+          </div>
+          <div class="price-card">
+            <h4>Large Scale (20+ acres)</h4>
+            <div class="price">₹4,00,000 - ₹10,00,000+</div>
+            <div class="description">Complete automation with remote management<br>Maintenance: ₹40,000+/year</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Government Subsidies Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Government Subsidies</h2>
+      <div class="section-content">
+        <table class="subsidy-table">
+          <thead>
+            <tr>
+              <th>Scheme Name</th>
+              <th>Eligibility</th>
+              <th>Subsidy % / Amount</th>
+              <th>Department</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Per Drop More Crop</td>
+              <td>All farmers</td>
+              <td>55% (Small farmers: 90%)</td>
+              <td>Ministry of Agriculture</td>
+            </tr>
+            <tr>
+              <td>Pradhan Mantri Krishi Sinchayee Yojana</td>
+              <td>Small & marginal farmers</td>
+              <td>Up to 60%</td>
+              <td>State Agriculture Dept</td>
+            </tr>
+            <tr>
+              <td>National Mission on Micro Irrigation</td>
+              <td>All farmers</td>
+              <td>50-70%</td>
+              <td>NABARD</td>
+            </tr>
+            <tr>
+              <td>Rashtriya Krishi Vikas Yojana</td>
+              <td>Farmers & FPOs</td>
+              <td>Up to ₹5 lakhs</td>
+              <td>National Bank for Agriculture</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loan Options Section -->
+  <section class="content-section">
+    <div class="container">
+      <h2 class="section-title">Loan Options</h2>
+      <div class="section-content">
+        <table class="loan-table">
+          <thead>
+            <tr>
+              <th>Bank / Institution</th>
+              <th>Max Loan</th>
+              <th>Interest Rate</th>
+              <th>Repayment Period</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>NABARD</td>
+              <td>₹10 Lakhs</td>
+              <td>4-7%</td>
+              <td>4-7 years</td>
+            </tr>
+            <tr>
+              <td>State Bank of India</td>
+              <td>₹15 Lakhs</td>
+              <td>7-9%</td>
+              <td>5-8 years</td>
+            </tr>
+            <tr>
+              <td>Regional Rural Banks</td>
+              <td>₹5 Lakhs</td>
+              <td>6-8%</td>
+              <td>3-5 years</td>
+            </tr>
+            <tr>
+              <td>Cooperative Banks</td>
+              <td>₹8 Lakhs</td>
+              <td>5-7%</td>
+              <td>4-6 years</td>

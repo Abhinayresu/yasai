@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasai - Farm to Restaurant Supply</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f6fb;
+      color: #1c1c1c;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 80px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #828282;
+      margin-top: 2px;
+    }
+
+    .location {
+      border-left: 1px solid #e0e0e0;
+      padding-left: 20px;
+    }
+
+    .location-label {
+      font-size: 11px;
+      color: #9e9e9e;
+    }
+
+    .location-select {
+      font-size: 15px;
+      color: #363636;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav a {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: #ef4f5f;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: -12px;
+      right: -15px;
+      background: #ef4f5f;
+      color: white;
+      font-size: 8px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .btn-login {
+      background: #ef4f5f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-login:hover {
+      background: #d63d4d;
+    }
+
+    /* User Menu Styles */
+    .user-profile-container {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .user-info-brief {
+      text-align: right;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .user-info-brief {
+        display: block;
+      }
+    }
+
+    .user-info-brief h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c1c1c;
+      margin: 0;
+    }
+
+    .user-info-brief p {
+      font-size: 11px;
+      color: #828282;
+      margin: 0;
+    }
+
+    .user-avatar-btn {
+      width: 44px;
+      height: 44px;
+      background: #ef4f5f;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      position: relative;
+      border: 2px solid white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-menu-dropdown {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: white;
+      width: 240px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid #f2f2f2;
+      padding: 10px;
+      z-index: 1000;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+
+    .user-menu-dropdown.active {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: #f2f2f2;
+      margin: 8px 0;
+    }
+
+    .menu-item.logout {
+      color: #e23744;
+    }
+
+    /* Categories Carousel */
+    .categories-carousel {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #ebebeb;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06);
+      margin: 20px auto;
+      max-width: 1200px;
+      height: 71px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-content {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 50px;
+      overflow-x: auto;
+      gap: 30px;
+      scroll-behavior: smooth;
+    }
+
+    .carousel-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-chip {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: #f5f5f5;
+      color: #696969;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .category-chip:hover,
+    .category-chip.active {
+      background: #ffedef;
+      color: #e23744;
+      font-weight: 500;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .carousel-btn.left {
+      left: 10px;
+    }
+
+    .carousel-btn.right {
+      right: 10px;
+    }
+
+    /* Main Content */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      position: relative;
+    }
+
+    /* Sidebar Categories */
+    .sidebar {
+      width: 23%;
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #ebebeb;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06);
+      padding: 20px;
+      height: fit-content;
+      max-height: 810px;
+      overflow-y: auto;
+      position: sticky;
+      top: 100px;
+      align-self: flex-start;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #ddd;
+      border-radius: 10px;
+    }
+
+    .category {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .category:hover {
+      background: #f5f5f5;
+    }
+
+    .category.active {
+      background: #ffedef;
+      border-left: 3px solid #e23744;
+    }
+
+    .category-icon {
+      width: 40px;
+      height: 40px;
+      background: #f5f5f5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #666;
+    }
+
+    .category-name {
+      font-size: 14px;
+      color: #696969;
+    }
+
+    /* Products Container */
+    .products-container {
+      width: 77%;
+      padding-left: 20px;
+    }
+
+    /* Filters */
+    .filters {
+      background: #f4f6fb;
+      padding: 10px 0 20px;
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .filter-tag {
+      background: white;
+      border: 1px solid #ebebeb;
+      border-radius: 40px;
+      padding: 8px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06);
+      transition: all 0.3s;
+    }
+
+    .filter-tag:hover,
+    .filter-tag.active {
+      background: #ffedef;
+      border-color: #e23744;
+      color: #e23744;
+    }
+
+    .filter-tag i {
+      font-size: 12px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid #ebebeb;
+      box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06);
+      padding: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      background: #f5f5f5;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #ffb400;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #000;
+      margin-bottom: 5px;
+      line-height: 1.3;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .product-size {
+      font-size: 14px;
+      color: #828282;
+      margin-bottom: 10px;
+    }
+
+    .product-price-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-size: 17px;
+      font-weight: 600;
+      color: #363636;
+    }
+
+    .product-original-price {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+      margin-right: 5px;
+    }
+
+    .add-btn {
+      background: #fff5f6;
+      color: #ef4f5f;
+      border: 1px solid #ff7e8b;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .add-btn:hover {
+      background: #ef4f5f;
+      color: white;
+    }
+
+    /* Content Sections */
+    .content-section {
+      clear: both;
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-top: 40px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .section-text {
+      font-size: 14px;
+      color: #596378;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    /* Price List */
+    .price-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #e6e9ef;
+      font-size: 14px;
+      color: #596378;
+    }
+
+    /* Explore Section */
+    .explore-tabs {
+      display: flex;
+      gap: 20px;
+      border-bottom: 1px solid #e6e9ef;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .explore-tabs::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .explore-tab {
+      padding: 10px 0;
+      font-size: 14px;
+      color: #000;
+      position: relative;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .explore-tab.active {
+      font-weight: 600;
+    }
+
+    .explore-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #ff7e8b;
+      border-radius: 7px;
+    }
+
+    .explore-links {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .explore-link {
+      font-size: 14px;
+      color: #596378;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    .explore-link:hover {
+      background: #f5f5f5;
+      color: #e23744;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f4f6fb;
+      padding: 60px 20px 30px;
+      margin-top: 40px;
+      clear: both;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-column h4 {
+      font-size: 14px;
+      margin-bottom: 15px;
+      color: #293142;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #293142;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #e03546;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid #ebebeb;
+      display: flex;
+      justify-content: space-between;
+      color: #2c3875;
+      opacity: 0.4;
+      font-size: 14px;
+    }
+
+    /* Clearfix */
+    .clearfix::after {
+      content: "";
+      clear: both;
+      display: table;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      width: 30px;
+      height: 3px;
+      background: #1c1c1c;
+      border-radius: 10px;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-size: 16px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .main-content {
+        max-width: 100%;
+        padding: 15px;
+      }
+
+      .sidebar {
+        width: 25%;
+      }
+
+      .products-container {
+        width: 75%;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .explore-links {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .sidebar {
+        width: 30%;
+      }
+
+      .products-container {
+        width: 70%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        padding: 15px 20px;
+      }
+
+      .nav,
+      .location {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .main-content {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .products-container {
+        width: 100%;
+        padding: 0;
+      }
+
+      .sidebar {
+        position: static;
+        margin-bottom: 20px;
+        max-height: 300px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .price-list {
+        grid-template-columns: 1fr;
+      }
+
+      .explore-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+
+      .categories-carousel {
+        margin: 20px 15px;
+        height: 60px;
+      }
+
+      .carousel-content {
+        padding: 0 40px;
+        gap: 15px;
+      }
+
+      .category-chip {
+        font-size: 14px;
+        padding: 6px 12px;
+      }
+
+      .carousel-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .explore-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .filter-tags {
+        justify-content: center;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-tags {
+        justify-content: center;
+      }
+
+      .filter-tag {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .explore-links {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .header-right {
+        gap: 15px;
+      }
+
+      .btn-login {
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      .section-title {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header {
+        padding: 10px 15px;
+        height: 60px;
+      }
+
+      .logo-main {
+        font-size: 20px;
+      }
+
+      .product-card {
+        padding: 15px;
+      }
+
+      .product-image {
+        height: 150px;
+      }
+
+      .content-section {
+        padding: 20px;
+      }
+
+      .carousel-content {
+        padding: 0 20px;
+        gap: 10px;
+      }
+
+      .category-chip {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .header {
+        padding: 8px 12px;
+      }
+
+      .btn-login {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .product-name {
+        font-size: 14px;
+      }
+
+      .product-price {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <div class="logo-main">Yasai</div>
+        <div class="logo-sub">to farmers</div>
+      </div>
+      <div class="location">
+        <div class="location-label">Delivery in</div>
+        <div class="location-select" id="locationSelect">Select Location ↓</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="authButtons">
+        <a href="authentication.html" class="btn-login">Login / Signup</a>
+      </div>
+
+      <div class="user-profile-container" id="userProfile">
+        <div class="user-info-brief">
+          <h4 id="headerUserName">User Name</h4>
+          <p id="headerUserRole">Member</p>
+        </div>
+        <div class="user-avatar-btn" id="userAvatarBtn">U</div>
+
+        <div class="user-menu-dropdown" id="userMenu">
+          <div class="menu-item" onclick="goToDashboard()">
+            <i class="fas fa-th-large"></i> Dashboard
+          </div>
+          <div class="menu-item" onclick="window.location.href='orders.html'">
+            <i class="fas fa-shopping-bag"></i> My Orders
+          </div>
+          <div class="menu-item" onclick="window.location.href='wallet.html'">
+            <i class="fas fa-wallet"></i> Yasai Wallet
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-item logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </div>
+        </div>
+      </div>
+      <div class="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Carousel -->
+  <div class="categories-carousel">
+    <div class="carousel-btn left">‹</div>
+    <div class="carousel-content" id="categoriesCarousel">
+      <!-- Categories will be populated by JavaScript -->
+    </div>
+    <div class="carousel-btn right">›</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Sidebar Categories -->
+    <div class="sidebar" id="sidebar">
+      <!-- Sidebar categories will be populated by JavaScript -->
+    </div>
+
+    <!-- Products Container -->
+    <div class="products-container">
+      <!-- Filters -->
+      <div class="filters">
+        <div class="filter-tags" id="filterTags">
+          <div class="filter-tag active" data-filter="all">All Products</div>
+          <div class="filter-tag" data-filter="rated-farmer">
+            <i>★</i> Rated 4.0+ Farmer
+          </div>
+          <div class="filter-tag" data-filter="recently-added">
+            <i>🆕</i> Recently Added
+          </div>
+          <div class="filter-tag" data-filter="rated-product">
+            <i>⭐</i> Rated 4.0+ Product
+          </div>
+          <div class="filter-tag" data-filter="price-low-high">
+            <i>↗</i> Price Low to High
+          </div>
+          <div class="filter-tag" data-filter="price-high-low">
+            <i>↘</i> Price High to Low
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="productGrid">
+        <!-- Products will be populated by JavaScript -->
+      </div>
+
+      <!-- Content Section -->
+      <div class="content-section clearfix">
+        <div class="section-title" id="categoryTitle">Buy Your fruits and vegetables at wholesale price online</div>
+        <div class="section-text" id="categoryDescription">
+          Welcome to Yasai, your top choice for premium Fruits & Vegetables in Delhi,
+          Gurugram(Gurgaon), Mumbai(Bombay), Noida, Bengaluru, Hyderabad,
+          Ghaziabad, Faridabad, Jaipur, Kolkata, Ahemedabad, Pune, Chennai.
+        </div>
+        <div class="section-text">
+          Explore our extensive catalog featuring the freshest produce sourced directly from local
+          farmers. As your go-to wholesale seller of fruits and vegetables, Yasai caters
+          to businesses, restaurants, and hotels, ensuring top-notch quality and freshness.
+        </div>
+        <div class="section-text">
+          Discover a diverse range of in-season delights, from the finest onions to the
+          juiciest tomatoes. Yasai is committed to excellence and convenience,
+          providing a seamless platform for individuals and bulk buyers alike.
+        </div>
+
+        <div class="price-list">
+          <div>
+            <div class="section-title" id="priceListTitle">Your fruits and vegetables price list</div>
+            <div id="priceListItems">
+              <!-- Price items will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore Section -->
+      <div class="content-section">
+        <div class="section-title">Explore more on Yasai</div>
+        <div class="explore-tabs" id="exploreTabs">
+          <!-- Explore tabs will be populated by JavaScript -->
+        </div>
+        <div class="explore-links" id="exploreLinks">
+          <!-- Explore links will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">Yasai Private Limited</a></li>
+          <li><a href="#">Ground Floor</a></li>
+          <li><a href="#">CIN: U70000DL2005PTC200008</a></li>
+          <li><a href="tel:987456310">9874563210</a></li>
+          <li><a href="mailto:help@Yasai.com">help@Yasai.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Know More</h4>
+        <ul class="footer-links">
+          <li><a href="#">Corporate Announcements</a></li>
+          <li><a href="#">Governance</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Supplier Code of Conduct</a></li>
+          <li><a href="#">Weather Union</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Follow us on</h4>
+        <div style="display: flex; gap: 15px; margin-top: 10px;">
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>App Links</h4>
+        <div style="margin-top: 10px;">
+          <div style="margin-bottom: 10px;">Available on</div>
+          <div style="display: flex; gap: 10px;">
+            <a href="#">App Store</a>
+            <a href="#">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>Copyright © Yasai All Rights Reserved</div>
+      <div>License No. 10020064002537</div>
+    </div>
+  </footer>
+
+  <script>
+
+    // Function to get URL parameters
+    function getUrlParameter(name) {
+      name = name.replace(/[\[\]]/g, '\\$&');
+      const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+      const results = regex.exec(window.location.search);
+      if (!results) return null;
+      if (!results[2]) return '';
+      return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+
+    // Function to handle category from URL
+    function handleUrlCategory() {
+      const categoryFromUrl = getUrlParameter('category');
+      if (categoryFromUrl) {
+        // Find the category in our data
+        const category = productsData.categories.find(c => c.id === categoryFromUrl);
+        if (category) {
+          // Set current category and update everything
+          currentCategory = category.id;
+
+          // Update carousel active chip
+          document.querySelectorAll('.category-chip').forEach(chip => {
+            chip.classList.remove('active');
+            if (chip.dataset.category === categoryFromUrl) {
+              chip.classList.add('active');
+            }
+          });
+
+          // Update category content
+          updateCategoryContent(categoryFromUrl);
+          updateProducts();
+
+          // Scroll to products section for better UX
+          setTimeout(() => {
+            document.querySelector('.product-grid').scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }, 500);
+        }
+      }
+    }
+
+    // JSON Data for Products - Comprehensive Database
+    const productsData = {
+      categories: [
+        {
+          id: "fruits-vegetables",
+          name: "Fruits & Vegetables",
+          description: "Fresh fruits and vegetables sourced directly from farmers",
+          sidebarCategories: [
+            "All Menu", "Indian Vegetables", "Tomato", "Onion", "Potato",
+            "Leafy Vegetables", "Exotic Vegetables", "Fruits", "Frozen Vegetables",
+            "Imported Fruits & Vegetables", "Fried & Dehydrated Vegetables",
+            "Hydroponic Vegetables", "Bulk Buy", "Root Vegetables", "Seasonal Fruits"
+          ],
+          exploreLinks: [
+            "Tomatoes near me", "Onions near me", "Potatoes near me", "Apples near me",
+            "Bananas near me", "Oranges near me", "Spinach near me", "Carrots near me",
+            "Broccoli near me", "Capsicum near me", "Cauliflower near me", "Lettuce near me",
+            "Mushrooms near me", "Peas near me", "Cabbage near me", "Cucumber near me",
+            "Grapes near me", "Mangoes near me", "Pomegranate near me", "Strawberries near me"
+          ]
+        },
+        {
+          id: "dairy",
+          name: "Dairy",
+          description: "Fresh dairy products including milk, cheese, butter and more",
+          sidebarCategories: [
+            "All Dairy", "Milk", "Cheese", "Butter", "Paneer", "Curd/Yogurt",
+            "Cream", "Ghee", "Buttermilk", "Flavored Milk", "Ice Cream", "Condensed Milk",
+            "Milk Powder", "Sour Cream", "Whipped Cream", "Desserts"
+          ],
+          exploreLinks: [
+            "Milk near me", "Cheese near me", "Butter near me", "Paneer near me",
+            "Curd near me", "Ghee near me", "Cream near me", "Ice Cream near me",
+            "Yogurt near me", "Buttermilk near me", "Mozzarella near me", "Cheddar near me",
+            "Cottage Cheese near me", "Condensed Milk near me", "Milk Powder near me"
+          ]
+        },
+        {
+          id: "masala-salt-sugar",
+          name: "Masala, Salt & Sugar",
+          description: "Essential spices, salts, and sugars for your kitchen",
+          sidebarCategories: [
+            "All Spices", "Salt", "Sugar", "Turmeric", "Cumin", "Coriander",
+            "Red Chili", "Garam Masala", "Black Pepper", "Cardamom", "Cinnamon",
+            "Cloves", "Nutmeg", "Mixed Spices", "Specialty Salts", "Vanilla",
+            "Saffron", "Mustard Seeds", "Fenugreek", "Asafoetida"
+          ],
+          exploreLinks: [
+            "Salt near me", "Sugar near me", "Turmeric near me", "Cumin near me",
+            "Coriander near me", "Red Chili near me", "Black Pepper near me",
+            "Cardamom near me", "Cinnamon near me", "Cloves near me", "Garam Masala near me",
+            "Mustard Seeds near me", "Fenugreek near me", "Saffron near me", "Vanilla near me"
+          ]
+        },
+        {
+          id: "chicken-eggs",
+          name: "Chicken & Eggs",
+          description: "Fresh chicken and eggs from farm to your kitchen",
+          sidebarCategories: [
+            "All Poultry", "Chicken Breast", "Chicken Legs", "Chicken Wings",
+            "Chicken Mince", "Whole Chicken", "Eggs", "Quail Eggs", "Duck Eggs",
+            "Turkey", "Marinated Chicken", "Frozen Chicken", "Chicken Liver",
+            "Chicken Sausages", "Smoked Chicken", "Free Range Eggs"
+          ],
+          exploreLinks: [
+            "Chicken near me", "Eggs near me", "Chicken Breast near me",
+            "Chicken Legs near me", "Chicken Wings near me", "Egg Whites near me",
+            "Quail Eggs near me", "Turkey near me", "Duck near me", "Chicken Mince near me",
+            "Whole Chicken near me", "Marinated Chicken near me", "Free Range Eggs near me"
+          ]
+        },
+        {
+          id: "edible-oils",
+          name: "Edible Oils",
+          description: "Pure and healthy cooking oils for all your needs",
+          sidebarCategories: [
+            "All Oils", "Sunflower Oil", "Olive Oil", "Mustard Oil", "Coconut Oil",
+            "Soybean Oil", "Rice Bran Oil", "Groundnut Oil", "Sesame Oil",
+            "Avocado Oil", "Blended Oils", "Cold Pressed Oils", "Vegetable Oil",
+            "Palm Oil", "Flaxseed Oil", "Walnut Oil"
+          ],
+          exploreLinks: [
+            "Oil near me", "Sunflower Oil near me", "Olive Oil near me",
+            "Mustard Oil near me", "Coconut Oil near me", "Soybean Oil near me",
+            "Rice Bran Oil near me", "Groundnut Oil near me", "Sesame Oil near me",
+            "Avocado Oil near me", "Vegetable Oil near me", "Cold Pressed Oil near me"
+          ]
+        },
+        {
+          id: "flours",
+          name: "Flours",
+          description: "Various types of flours for baking and cooking",
+          sidebarCategories: [
+            "All Flours", "Wheat Flour", "Rice Flour", "Besan", "Maida",
+            "Sooji/Rava", "Ragi Flour", "Corn Flour", "Multigrain Flour",
+            "Buckwheat Flour", "Almond Flour", "Coconut Flour", "Semolina",
+            "Baking Powder", "Yeast", "Cornstarch"
+          ],
+          exploreLinks: [
+            "Wheat Flour near me", "Rice Flour near me", "Besan near me",
+            "Maida near me", "Sooji near me", "Ragi Flour near me", "Corn Flour near me",
+            "Multigrain Flour near me", "Baking Powder near me", "Yeast near me"
+          ]
+        },
+        {
+          id: "pulses",
+          name: "Pulses",
+          description: "Nutritious pulses and lentils for healthy meals",
+          sidebarCategories: [
+            "All Pulses", "Toor Dal", "Moong Dal", "Chana Dal", "Masoor Dal",
+            "Urad Dal", "Rajma", "Chickpeas", "Black Eyed Peas", "Green Peas",
+            "Soybeans", "Kidney Beans", "Whole Pulses", "Split Pulses",
+            "Organic Pulses", "Mixed Dal"
+          ],
+          exploreLinks: [
+            "Toor Dal near me", "Moong Dal near me", "Chana Dal near me",
+            "Masoor Dal near me", "Rajma near me", "Chickpeas near me",
+            "Urad Dal near me", "Kidney Beans near me", "Green Peas near me",
+            "Black Eyed Peas near me", "Soybeans near me"
+          ]
+        },
+        {
+          id: "dry-fruits-nuts",
+          name: "Dry Fruits & Nuts",
+          description: "Premium quality dry fruits and nuts",
+          sidebarCategories: [
+            "All Dry Fruits", "Almonds", "Cashews", "Walnuts", "Pistachios",
+            "Raisins", "Dates", "Figs", "Apricots", "Prunes", "Hazelnuts",
+            "Macadamia", "Pecans", "Pine Nuts", "Melon Seeds", "Sunflower Seeds"
+          ],
+          exploreLinks: [
+            "Almonds near me", "Cashews near me", "Walnuts near me", "Pistachios near me",
+            "Raisins near me", "Dates near me", "Figs near me", "Apricots near me",
+            "Hazelnuts near me", "Macadamia near me", "Melon Seeds near me"
+          ]
+        },
+        {
+          id: "rice-products",
+          name: "Rice & Rice Products",
+          description: "Various types of rice and rice-based products",
+          sidebarCategories: [
+            "All Rice", "Basmati Rice", "Brown Rice", "Jasmine Rice", "Sona Masoori",
+            "Poha", "Murmura", "Rice Flour", "Rice Bran", "Rice Flakes",
+            "Wild Rice", "Red Rice", "Black Rice", "Parboiled Rice", "Organic Rice"
+          ],
+          exploreLinks: [
+            "Basmati Rice near me", "Brown Rice near me", "Sona Masoori near me",
+            "Poha near me", "Murmura near me", "Rice Flour near me", "Wild Rice near me",
+            "Red Rice near me", "Black Rice near me", "Parboiled Rice near me"
+          ]
+        },
+        {
+          id: "fish-seafood",
+          name: "Fish, Prawns & Seafood",
+          description: "Fresh seafood and fish products",
+          sidebarCategories: [
+            "All Seafood", "Fresh Fish", "Prawns", "Shrimp", "Crabs", "Lobster",
+            "Squid", "Octopus", "Mussels", "Oysters", "Clams", "Fish Fillets",
+            "Smoked Fish", "Frozen Seafood", "Marinated Seafood"
+          ],
+          exploreLinks: [
+            "Fish near me", "Prawns near me", "Shrimp near me", "Crabs near me",
+            "Lobster near me", "Squid near me", "Octopus near me", "Mussels near me",
+            "Oysters near me", "Fish Fillets near me", "Smoked Fish near me"
+          ]
+        },
+        {
+          id: "mutton-duck-lamb",
+          name: "Mutton, Duck & Lamb",
+          description: "Premium quality meat products",
+          sidebarCategories: [
+            "All Meat", "Mutton", "Lamb", "Duck", "Goat Meat", "Veal",
+            "Pork", "Bacon", "Sausages", "Ham", "Mince Meat", "Ribs",
+            "Steaks", "Organ Meats", "Marinated Meat", "Smoked Meat"
+          ],
+          exploreLinks: [
+            "Mutton near me", "Lamb near me", "Duck near me", "Goat Meat near me",
+            "Pork near me", "Bacon near me", "Sausages near me", "Ham near me",
+            "Mince Meat near me", "Steaks near me", "Ribs near me"
+          ]
+        },
+        {
+          id: "tea-coffee",
+          name: "Tea & Coffee",
+          description: "Premium tea leaves and coffee beans",
+          sidebarCategories: [
+            "All Beverages", "Green Tea", "Black Tea", "Herbal Tea", "Coffee Beans",
+            "Instant Coffee", "Tea Bags", "Masala Chai", "Decaf Coffee", "Earl Grey",
+            "Chamomile Tea", "Oolong Tea", "White Tea", "Coffee Powder", "Specialty Coffee"
+          ],
+          exploreLinks: [
+            "Green Tea near me", "Black Tea near me", "Coffee Beans near me",
+            "Instant Coffee near me", "Tea Bags near me", "Masala Chai near me",
+            "Decaf Coffee near me", "Herbal Tea near me", "Coffee Powder near me"
+          ]
+        }
+      ],
+      products: [
+        // Fruits & Vegetables (30 products)
+        {
+          id: 1,
+          name: "Fresh Organic Tomatoes",
+          category: "fruits-vegetables",
+          subcategory: "Tomato",
+          price: 45,
+          originalPrice: 55,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400",
+          rating: 4.2,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-01",
+          description: "Fresh organic tomatoes from local farms"
+        },
+        {
+          id: 2,
+          name: "Premium Red Onions",
+          category: "fruits-vegetables",
+          subcategory: "Onion",
+          price: 30,
+          originalPrice: 35,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=400",
+          rating: 4.0,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-05",
+          description: "Premium quality onions"
+        },
+        {
+          id: 3,
+          name: "Fresh Potatoes",
+          category: "fruits-vegetables",
+          subcategory: "Potato",
+          price: 25,
+          originalPrice: 30,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400",
+          rating: 4.3,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-03",
+          description: "Fresh farm potatoes"
+        },
+        {
+          id: 4,
+          name: "Fresh Spinach Leaves",
+          category: "fruits-vegetables",
+          subcategory: "Leafy Vegetables",
+          price: 20,
+          originalPrice: 25,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-10",
+          description: "Organic fresh spinach leaves"
+        },
+        {
+          id: 5,
+          name: "Kashmiri Apples",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 120,
+          originalPrice: 140,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-08",
+          description: "Premium Kashmiri apples"
+        },
+        {
+          id: 6,
+          name: "Fresh Bananas",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 40,
+          originalPrice: 45,
+          size: "1 dozen",
+          image: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400",
+          rating: 4.0,
+          farmerRating: 4.2,
+          dateAdded: "2024-03-15",
+          description: "Fresh ripe bananas"
+        },
+        {
+          id: 7,
+          name: "Broccoli Florets",
+          category: "fruits-vegetables",
+          subcategory: "Exotic Vegetables",
+          price: 80,
+          originalPrice: 90,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1518568407275-d0fbf2f3d234?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-12",
+          description: "Fresh broccoli florets"
+        },
+        {
+          id: 8,
+          name: "Fresh Carrots",
+          category: "fruits-vegetables",
+          subcategory: "Root Vegetables",
+          price: 35,
+          originalPrice: 40,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598170845058-78131a90f4bf?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-07",
+          description: "Fresh organic carrots"
+        },
+        {
+          id: 9,
+          name: "Capsicum Mix",
+          category: "fruits-vegetables",
+          subcategory: "Exotic Vegetables",
+          price: 70,
+          originalPrice: 80,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-09",
+          description: "Mixed color capsicum"
+        },
+        {
+          id: 10,
+          name: "Fresh Lemons",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 25,
+          originalPrice: 30,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400",
+          rating: 4.1,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-14",
+          description: "Fresh juicy lemons"
+        },
+
+        // Dairy Products (15 products)
+        {
+          id: 11,
+          name: "Fresh Cow Milk",
+          category: "dairy",
+          subcategory: "Milk",
+          price: 60,
+          originalPrice: 65,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-12",
+          description: "Fresh pasteurized milk"
+        },
+        {
+          id: 12,
+          name: "Fresh Paneer",
+          category: "dairy",
+          subcategory: "Paneer",
+          price: 280,
+          originalPrice: 300,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924888289-1c6c5864813f?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-11",
+          description: "Fresh homemade paneer"
+        },
+        {
+          id: 13,
+          name: "Amul Butter",
+          category: "dairy",
+          subcategory: "Butter",
+          price: 550,
+          originalPrice: 600,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-09",
+          description: "Pure white butter"
+        },
+        {
+          id: 14,
+          name: "Greek Yogurt",
+          category: "dairy",
+          subcategory: "Curd/Yogurt",
+          price: 180,
+          originalPrice: 200,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1567306301408-9b74779a11af?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-13",
+          description: "Premium Greek yogurt"
+        },
+        {
+          id: 15,
+          name: "Fresh Cream",
+          category: "dairy",
+          subcategory: "Cream",
+          price: 120,
+          originalPrice: 140,
+          size: "500 ml",
+          image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Fresh dairy cream"
+        },
+        {
+          id: 16,
+          name: "Desi Ghee",
+          category: "dairy",
+          subcategory: "Ghee",
+          price: 650,
+          originalPrice: 700,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1565700096057-b0936ac9c0eb?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-06",
+          description: "Pure desi ghee"
+        },
+        {
+          id: 17,
+          name: "Mozzarella Cheese",
+          category: "dairy",
+          subcategory: "Cheese",
+          price: 320,
+          originalPrice: 350,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-10",
+          description: "Fresh mozzarella cheese"
+        },
+
+        // Masala, Salt & Sugar (10 products)
+        {
+          id: 18,
+          name: "Turmeric Powder",
+          category: "masala-salt-sugar",
+          subcategory: "Turmeric",
+          price: 150,
+          originalPrice: 170,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-07",
+          description: "Pure turmeric powder"
+        },
+        {
+          id: 19,
+          name: "Cane Sugar",
+          category: "masala-salt-sugar",
+          subcategory: "Sugar",
+          price: 45,
+          originalPrice: 50,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1629380526489-9cd964b9c3f7?w=400",
+          rating: 4.1,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-06",
+          description: "Pure cane sugar"
+        },
+        {
+          id: 20,
+          name: "Rock Salt",
+          category: "masala-salt-sugar",
+          subcategory: "Salt",
+          price: 40,
+          originalPrice: 45,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1584735175315-9d7f8f8f9c8b?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-05",
+          description: "Natural rock salt"
+        },
+        {
+          id: 21,
+          name: "Cumin Seeds",
+          category: "masala-salt-sugar",
+          subcategory: "Cumin",
+          price: 120,
+          originalPrice: 135,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1596040033221-a3822d5c43e1?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Premium cumin seeds"
+        },
+        {
+          id: 22,
+          name: "Coriander Powder",
+          category: "masala-salt-sugar",
+          subcategory: "Coriander",
+          price: 110,
+          originalPrice: 125,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1596040033221-a3822d5c43e1?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-04",
+          description: "Fresh coriander powder"
+        },
+
+        // Chicken & Eggs (10 products)
+        {
+          id: 23,
+          name: "Farm Fresh Eggs",
+          category: "chicken-eggs",
+          subcategory: "Eggs",
+          price: 90,
+          originalPrice: 100,
+          size: "12 pieces",
+          image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-13",
+          description: "Farm fresh eggs"
+        },
+        {
+          id: 24,
+          name: "Chicken Breast",
+          category: "chicken-eggs",
+          subcategory: "Chicken Breast",
+          price: 350,
+          originalPrice: 380,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-14",
+          description: "Boneless chicken breast"
+        },
+        {
+          id: 25,
+          name: "Chicken Legs",
+          category: "chicken-eggs",
+          subcategory: "Chicken Legs",
+          price: 280,
+          originalPrice: 300,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-11",
+          description: "Fresh chicken legs"
+        },
+        {
+          id: 26,
+          name: "Chicken Wings",
+          category: "chicken-eggs",
+          subcategory: "Chicken Wings",
+          price: 240,
+          originalPrice: 260,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-09",
+          description: "Fresh chicken wings"
+        },
+        {
+          id: 27,
+          name: "Chicken Mince",
+          category: "chicken-eggs",
+          subcategory: "Chicken Mince",
+          price: 320,
+          originalPrice: 350,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-10",
+          description: "Fresh chicken mince"
+        },
+
+        // Edible Oils (8 products)
+        {
+          id: 28,
+          name: "Sunflower Oil",
+          category: "edible-oils",
+          subcategory: "Sunflower Oil",
+          price: 180,
+          originalPrice: 200,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-04",
+          description: "Refined sunflower oil"
+        },
+        {
+          id: 29,
+          name: "Extra Virgin Olive Oil",
+          category: "edible-oils",
+          subcategory: "Olive Oil",
+          price: 450,
+          originalPrice: 500,
+          size: "500 ml",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-02",
+          description: "Extra virgin olive oil"
+        },
+        {
+          id: 30,
+          name: "Coconut Oil",
+          category: "edible-oils",
+          subcategory: "Coconut Oil",
+          price: 250,
+          originalPrice: 280,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-07",
+          description: "Cold pressed coconut oil"
+        },
+        {
+          id: 31,
+          name: "Mustard Oil",
+          category: "edible-oils",
+          subcategory: "Mustard Oil",
+          price: 160,
+          originalPrice: 180,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-05",
+          description: "Pure mustard oil"
+        },
+
+        // Flours (8 products)
+        {
+          id: 32,
+          name: "Whole Wheat Flour",
+          category: "flours",
+          subcategory: "Wheat Flour",
+          price: 50,
+          originalPrice: 55,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-06",
+          description: "Fresh whole wheat flour"
+        },
+        {
+          id: 33,
+          name: "Besan (Gram Flour)",
+          category: "flours",
+          subcategory: "Besan",
+          price: 70,
+          originalPrice: 80,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Pure gram flour"
+        },
+        {
+          id: 34,
+          name: "Maida (All Purpose Flour)",
+          category: "flours",
+          subcategory: "Maida",
+          price: 45,
+          originalPrice: 50,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-07",
+          description: "Fine all purpose flour"
+        },
+
+        // Pulses (8 products)
+        {
+          id: 35,
+          name: "Toor Dal",
+          category: "pulses",
+          subcategory: "Toor Dal",
+          price: 120,
+          originalPrice: 135,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-05",
+          description: "Premium quality toor dal"
+        },
+        {
+          id: 36,
+          name: "Moong Dal",
+          category: "pulses",
+          subcategory: "Moong Dal",
+          price: 110,
+          originalPrice: 125,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-06",
+          description: "Yellow moong dal"
+        },
+        {
+          id: 37,
+          name: "Rajma (Kidney Beans)",
+          category: "pulses",
+          subcategory: "Rajma",
+          price: 130,
+          originalPrice: 145,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-08",
+          description: "Premium kidney beans"
+        },
+
+        // Dry Fruits & Nuts (10 products)
+        {
+          id: 38,
+          name: "California Almonds",
+          category: "dry-fruits-nuts",
+          subcategory: "Almonds",
+          price: 850,
+          originalPrice: 900,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1555950631-6092c3c91ec8?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-03",
+          description: "Premium California almonds"
+        },
+        {
+          id: 39,
+          name: "Kaju (Cashews)",
+          category: "dry-fruits-nuts",
+          subcategory: "Cashews",
+          price: 950,
+          originalPrice: 1000,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-04",
+          description: "Premium quality cashews"
+        },
+        {
+          id: 40,
+          name: "Walnuts",
+          category: "dry-fruits-nuts",
+          subcategory: "Walnuts",
+          price: 750,
+          originalPrice: 800,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-05",
+          description: "Fresh walnuts"
+        },
+        {
+          id: 41,
+          name: "Pistachios",
+          category: "dry-fruits-nuts",
+          subcategory: "Pistachios",
+          price: 900,
+          originalPrice: 950,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1590958657326-3c8d6d69e5c9?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-02",
+          description: "Premium pistachios"
+        },
+
+        // Rice & Rice Products (8 products)
+        {
+          id: 42,
+          name: "Basmati Rice",
+          category: "rice-products",
+          subcategory: "Basmati Rice",
+          price: 120,
+          originalPrice: 135,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-04",
+          description: "Premium basmati rice"
+        },
+        {
+          id: 43,
+          name: "Brown Rice",
+          category: "rice-products",
+          subcategory: "Brown Rice",
+          price: 100,
+          originalPrice: 115,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-05",
+          description: "Healthy brown rice"
+        },
+
+        // Fish & Seafood (8 products)
+        {
+          id: 44,
+          name: "Fresh Pomfret",
+          category: "fish-seafood",
+          subcategory: "Fresh Fish",
+          price: 450,
+          originalPrice: 500,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-10",
+          description: "Fresh pomfret fish"
+        },
+        {
+          id: 45,
+          name: "Fresh Prawns",
+          category: "fish-seafood",
+          subcategory: "Prawns",
+          price: 550,
+          originalPrice: 600,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-11",
+          description: "Fresh jumbo prawns"
+        },
+
+        // Mutton, Duck & Lamb (8 products)
+        {
+          id: 46,
+          name: "Fresh Mutton",
+          category: "mutton-duck-lamb",
+          subcategory: "Mutton",
+          price: 700,
+          originalPrice: 750,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-09",
+          description: "Fresh mutton"
+        },
+        {
+          id: 47,
+          name: "Fresh Duck",
+          category: "mutton-duck-lamb",
+          subcategory: "Duck",
+          price: 650,
+          originalPrice: 700,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-08",
+          description: "Fresh duck meat"
+        },
+
+        // Tea & Coffee (8 products)
+        {
+          id: 48,
+          name: "Darjeeling Tea",
+          category: "tea-coffee",
+          subcategory: "Black Tea",
+          price: 350,
+          originalPrice: 400,
+          size: "250 gm",
+          image: "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-04",
+          description: "Premium Darjeeling tea"
+        },
+        {
+          id: 49,
+          name: "Arabica Coffee Beans",
+          category: "tea-coffee",
+          subcategory: "Coffee Beans",
+          price: 850,
+          originalPrice: 900,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-03",
+          description: "Premium Arabica coffee beans"
+        },
+        {
+          id: 50,
+          name: "Green Tea",
+          category: "tea-coffee",
+          subcategory: "Green Tea",
+          price: 280,
+          originalPrice: 320,
+          size: "250 gm",
+          image: "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-06",
+          description: "Premium green tea leaves"
+        }
+      ]
+    };
+
+
+    // Global variables
+    let currentCategory = "fruits-vegetables";
+    let currentSubcategory = "all";
+    let currentFilter = "all";
+    let currentExploreTab = "popular";
+    let currentSearch = "";
+
+    // Initialize the application
+    function init() {
+      populateCategoriesCarousel();
+      populateExploreTabs();
+      updateExploreContent(currentExploreTab);
+      setupEventListeners();
+
+      // Check for URL parameters FIRST
+      handleUrlParams();
+
+      // If no URL parameter, use default
+      if (!getUrlParameter('category')) {
+        updateCategoryContent(currentCategory);
+        updateProducts();
+      }
+
+      // Add back to home navigation
+      document.querySelector('.logo').addEventListener('click', function () {
+        window.location.href = 'index.html'; // Change to your homepage filename
+      });
+    }
+
+    // Helper to get URL parameters
+    function getUrlParameter(name) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(name);
+    }
+
+    // Handle initial params from URL
+    function handleUrlParams() {
+      const category = getUrlParameter('category');
+      const search = getUrlParameter('search');
+
+      if (search) {
+        currentSearch = search;
+        currentCategory = "all";
+        document.getElementById('categoryTitle').textContent = `Search results for "${search}"`;
+        updateProducts();
+      } else if (category) {
+        // Find if this category exists
+        const exists = productsData.categories.find(c => c.id === category);
+        if (exists) {
+          handleCategoryChange(category);
+        }
+      }
+    }
+
+    // Populate categories carousel
+    function populateCategoriesCarousel() {
+      const carousel = document.getElementById('categoriesCarousel');
+      carousel.innerHTML = '';
+
+      productsData.categories.forEach((category, index) => {
+        const chip = document.createElement('div');
+        chip.className = `category-chip ${index === 0 ? 'active' : ''}`;
+        chip.dataset.category = category.id;
+        chip.textContent = category.name;
+        chip.addEventListener('click', () => handleCategoryChange(category.id));
+        carousel.appendChild(chip);
+      });
+    }
+
+    // Handle category change
+    function handleCategoryChange(categoryId) {
+      // Check if logged in
+      let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      if (!isLoggedIn) {
+        window.location.href = "authentication.html";
+        return;
+      }
+
+      // Update active chip
+      document.querySelectorAll('.category-chip').forEach(chip => {
+        chip.classList.remove('active');
+        if (chip.dataset.category === categoryId) {
+          chip.classList.add('active');
+        }
+      });
+
+      currentCategory = categoryId;
+      currentSubcategory = "all";
+      updateCategoryContent(categoryId);
+      updateProducts();
+    }
+
+    // Update category content
+    function updateCategoryContent(categoryId) {
+      const category = productsData.categories.find(c => c.id === categoryId);
+      if (!category) return;
+
+      // Update title and description
+      document.getElementById('categoryTitle').textContent =
+        `Buy Your ${category.name.toLowerCase()} at wholesale price online`;
+      document.getElementById('categoryDescription').textContent =
+        `Welcome to Yasai, your top choice for premium ${category.name} in Delhi, Gurugram, Mumbai, Noida, Bengaluru, Hyderabad, Ghaziabad, Faridabad, Jaipur, Kolkata, Ahemedabad, Pune, Chennai.`;
+      document.getElementById('priceListTitle').textContent =
+        `Your ${category.name.toLowerCase()} price list`;
+
+      // Update sidebar
+      updateSidebar(category.sidebarCategories);
+
+      // Update price list
+      updatePriceList(categoryId);
+
+      // Update explore section if needed
+      if (currentExploreTab === category.name.toLowerCase().split(' ')[0]) {
+        updateExploreContent(currentExploreTab);
+      }
+    }
+
+    // Update sidebar
+    function updateSidebar(categories) {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.innerHTML = '';
+
+      // Add "All" option
+      const allDiv = document.createElement('div');
+      allDiv.className = `category active`;
+      allDiv.dataset.subcategory = "all";
+      allDiv.innerHTML = `
+        <div class="category-icon">A</div>
+        <div class="category-name">All ${categories[0]?.split(' ')[0] || 'Products'}</div>
+      `;
+      allDiv.addEventListener('click', () => handleSubcategoryChange("all"));
+      sidebar.appendChild(allDiv);
+
+      // Add other categories
+      categories.forEach((cat, index) => {
+        if (index === 0) return; // Skip first if it's "All Menu"
+
+        const categoryDiv = document.createElement('div');
+        categoryDiv.className = `category`;
+        categoryDiv.dataset.subcategory = cat.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        categoryDiv.innerHTML = `
+          <div class="category-icon">${cat.charAt(0)}</div>
+          <div class="category-name">${cat}</div>
+        `;
+        categoryDiv.addEventListener('click', () => handleSubcategoryChange(cat));
+        sidebar.appendChild(categoryDiv);
+      });
+    }
+
+    // Handle subcategory change
+    function handleSubcategoryChange(subcategory) {
+      // Update active category in sidebar
+      document.querySelectorAll('.category').forEach(cat => {
+        cat.classList.remove('active');
+        if (subcategory === "all" && cat.dataset.subcategory === "all") {
+          cat.classList.add('active');
+        } else if (cat.textContent.includes(subcategory)) {
+          cat.classList.add('active');
+        }
+      });
+
+      currentSubcategory = subcategory === "all" ? "all" : subcategory.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      updateProducts();
+    }
+
+    // Update products based on current filters
+    function updateProducts() {
+      const productGrid = document.getElementById('productGrid');
+      productGrid.innerHTML = '';
+
+      // Filter products
+      let filteredProducts = productsData.products.filter(product => {
+        if (currentCategory !== "all" && product.category !== currentCategory) return false;
+        if (currentSubcategory !== "all" && currentSubcategory !== "all-menu") {
+          const productSubcategory = product.subcategory.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          if (productSubcategory !== currentSubcategory) return false;
+        }
+        if (currentSearch && !product.name.toLowerCase().includes(currentSearch.toLowerCase())) return false;
+        return true;
+      });
+
+      // Apply sorting based on current filter
+      filteredProducts = sortProducts(filteredProducts, currentFilter);
+
+      // Display products
+      if (filteredProducts.length === 0) {
+        productGrid.innerHTML = '<div class="loading">No products found for this category.</div>';
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+        const productCard = createProductCard(product);
+        productGrid.appendChild(productCard);
+      });
+    }
+
+    // Sort products based on filter
+    function sortProducts(products, filter) {
+      let sorted = [...products];
+
+      switch (filter) {
+        case 'rated-farmer':
+          sorted = sorted.filter(p => p.farmerRating >= 4.0)
+            .sort((a, b) => b.farmerRating - a.farmerRating);
+          break;
+        case 'rated-product':
+          sorted = sorted.filter(p => p.rating >= 4.0)
+            .sort((a, b) => b.rating - a.rating);
+          break;
+        case 'recently-added':
+          sorted.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded));
+          break;
+        case 'price-low-high':
+          sorted.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high-low':
+          sorted.sort((a, b) => b.price - a.price);
+          break;
+        default:
+          // Default sort by rating
+          sorted.sort((a, b) => b.rating - a.rating);
+      }
+
+      return sorted;
+    }
+
+    // Create product card
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'">
+        </div>
+        <div class="product-rating">
+          ${'★'.repeat(Math.floor(product.rating))}${product.rating % 1 >= 0.5 ? '½' : ''}
+          <span style="color: #666; margin-left: 5px;">(${product.rating})</span>
+          <span style="color: #888; font-size: 11px; margin-left: auto;">Farmer: ${product.farmerRating}★</span>
+        </div>
+        <div class="product-name">${product.name}</div>
+        <div class="product-size">${product.size}</div>
+        <div class="product-price-info">
+          <div>
+            <span class="product-price">₹${product.price}</span>
+            ${product.originalPrice ? `<span class="product-original-price">₹${product.originalPrice}</span>` : ''}
+          </div>
+          <button class="add-btn" onclick="addToCart(${product.id})">ADD +</button>
+        </div>
+      `;
+      return card;
+    }
+
+    // Update price list
+    function updatePriceList(categoryId) {
+      const priceListItems = document.getElementById('priceListItems');
+      priceListItems.innerHTML = '';
+
+      // Get products for this category
+      const categoryProducts = productsData.products.filter(p => p.category === categoryId);
+
+      if (categoryProducts.length === 0) {
+        priceListItems.innerHTML = '<div class="price-item"><span>No products available</span><span>-</span></div>';
+        return;
+      }
+
+      // Get top 5 lowest priced products
+      const lowestProducts = [...categoryProducts]
+        .sort((a, b) => a.price - b.price)
+        .slice(0, 5);
+
+      lowestProducts.forEach(product => {
+        const priceItem = document.createElement('div');
+        priceItem.className = 'price-item';
+        priceItem.innerHTML = `
+          <span>${product.name}, ${product.size}</span>
+          <span>₹${product.price}</span>
+        `;
+        priceListItems.appendChild(priceItem);
+      });
+    }
+
+    // Populate explore tabs
+    function populateExploreTabs() {
+      const exploreTabs = document.getElementById('exploreTabs');
+      const tabs = ['Popular Searches', ...productsData.categories.map(c => c.name)];
+
+      tabs.forEach((tab, index) => {
+        const tabDiv = document.createElement('div');
+        tabDiv.className = `explore-tab ${index === 0 ? 'active' : ''}`;
+        tabDiv.dataset.tab = tab.toLowerCase().split(' ')[0];
+        tabDiv.textContent = tab;
+        tabDiv.addEventListener('click', () => handleExploreTabChange(tab.toLowerCase().split(' ')[0]));
+        exploreTabs.appendChild(tabDiv);
+      });
+    }
+
+    // Handle explore tab change
+    function handleExploreTabChange(tab) {
+      // Update active tab
+      document.querySelectorAll('.explore-tab').forEach(t => {
+        t.classList.remove('active');
+        if (t.dataset.tab === tab) {
+          t.classList.add('active');
+        }
+      });
+
+      currentExploreTab = tab;
+      updateExploreContent(tab);
+    }
+
+    // Update explore content
+    function updateExploreContent(tab) {
+      const exploreLinks = document.getElementById('exploreLinks');
+      exploreLinks.innerHTML = '';
+
+      let links = [];
+
+      if (tab === 'popular') {
+        // Combine popular links from all categories
+        productsData.categories.forEach(category => {
+          links = links.concat(category.exploreLinks.slice(0, 3));
+        });
+        // Shuffle and take 20
+        links = links.sort(() => Math.random() - 0.5).slice(0, 20);
+      } else {
+        // Find category by tab name
+        const category = productsData.categories.find(c =>
+          c.name.toLowerCase().includes(tab) ||
+          c.id.toLowerCase().includes(tab)
+        );
+        if (category) {
+          links = category.exploreLinks;
+        }
+      }
+
+      links.forEach(link => {
+        const linkElement = document.createElement('a');
+        linkElement.href = '#';
+        linkElement.className = 'explore-link';
+        linkElement.textContent = link;
+        linkElement.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Find and select the corresponding category
+          const category = productsData.categories.find(c =>
+            c.exploreLinks.includes(link)
+          );
+          if (category) {
+            handleCategoryChange(category.id);
+          }
+        });
+        exploreLinks.appendChild(linkElement);
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Filter tags
+      document.querySelectorAll('.filter-tag').forEach(tag => {
+        tag.addEventListener('click', function () {
+          document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          currentFilter = this.dataset.filter;
+          updateProducts();
+        });
+      });
+
+      // Carousel buttons
+      const carouselContent = document.querySelector('.carousel-content');
+      const leftBtn = document.querySelector('.carousel-btn.left');
+      const rightBtn = document.querySelector('.carousel-btn.right');
+
+      leftBtn?.addEventListener('click', () => {
+        carouselContent.scrollLeft -= 200;
+      });
+
+      rightBtn?.addEventListener('click', () => {
+        carouselContent.scrollLeft += 200;
+      });
+
+      // Mobile menu
+      document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+        const headerRight = document.querySelector('.header-right');
+        const isVisible = headerRight.style.display === 'flex';
+        headerRight.style.display = isVisible ? 'none' : 'flex';
+        if (!isVisible) {
+          headerRight.style.flexDirection = 'column';
+          headerRight.style.position = 'absolute';
+          headerRight.style.top = '80px';
+          headerRight.style.right = '0';
+          headerRight.style.background = 'white';
+          headerRight.style.padding = '20px';
+          headerRight.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+          headerRight.style.width = '200px';
+        }
+      });
+
+      // Location select
+      document.getElementById('locationSelect').addEventListener('click', function () {
+        const cities = ['Delhi', 'Mumbai', 'Bangalore', 'Hyderabad', 'Chennai', 'Kolkata', 'Pune'];
+        const city = cities[Math.floor(Math.random() * cities.length)];
+        this.textContent = `${city} ↓`;
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        const headerRight = document.querySelector('.header-right');
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        if (headerRight.style.display === 'flex' &&
+          !headerRight.contains(e.target) &&
+          !menuBtn.contains(e.target)) {
+          headerRight.style.display = 'none';
+        }
+      });
+    }
+
+    // Add to cart function
+    function addToCart(productId) {
+      // Check if logged in
+      let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+      if (!isLoggedIn) {
+        window.location.href = "authentication.html";
+        return;
+      }
+
+      const product = productsData.products.find(p => p.id === productId);
+      if (product) {
+        // Add animation effect
+        const button = event.target;
+        button.innerHTML = '✓ ADDED';
+        button.style.background = '#28a745';
+        button.style.borderColor = '#28a745';
+        button.style.color = 'white';
+
+        setTimeout(() => {
+          button.innerHTML = 'ADD +';
+          button.style.background = '#fff5f6';
+          button.style.borderColor = '#ff7e8b';
+          button.style.color = '#ef4f5f';
+        }, 1500);
+
+        // In a real app, you would update cart state here
+        console.log(`Added ${product.name} to cart!`);
+      }
+    }
+
+    // Auth Helper Functions
+    function checkAuth() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const authButtons = document.getElementById('authButtons');
+      const userProfile = document.getElementById('userProfile');
+
+      if (isLoggedIn) {
+        if (authButtons) authButtons.style.display = 'none';
+        if (userProfile) userProfile.style.display = 'flex';
+
+        const userData = localStorage.getItem('user') || localStorage.getItem('currentUser');
+        if (userData) {
+          const user = JSON.parse(userData);
+          document.getElementById('headerUserName').textContent = user.full_name || 'User';
+          document.getElementById('headerUserRole').textContent = (user.roles && user.roles.length > 0) ? user.roles[0] : 'Member';
+          document.getElementById('userAvatarBtn').textContent = (user.full_name || 'U').charAt(0).toUpperCase();
+        }
+      } else {
+        if (authButtons) authButtons.style.display = 'block';
+        if (userProfile) userProfile.style.display = 'none';
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      localStorage.setItem('isLoggedIn', 'false');
+      window.location.href = 'index.html';
+    }
+
+    function goToDashboard() {
+      const userData = localStorage.getItem('user') || localStorage.getItem('currentUser');
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.roles && user.roles.includes('farmer')) {
+          window.location.href = 'farmerpage.html';
+        } else {
+          window.location.href = 'buypage.html';
+        }
+      } else {
+        window.location.href = 'buypage.html';
+      }
+    }
+
+    // Toggle user menu
+    const userAvatarBtn = document.getElementById('userAvatarBtn');
+    const userMenu = document.getElementById('userMenu');
+    if (userAvatarBtn) {
+      userAvatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu.classList.toggle('active');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      if (userMenu) userMenu.classList.remove('active');
+    });
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      init();
+    });
+  </script>
+</body>
+
+</html>

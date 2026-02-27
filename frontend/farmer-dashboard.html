@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Yasai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --primary-hover: #d63d4d;
+            --secondary-color: #1c1c1c;
+            --text-color: #333;
+            --text-muted: #666;
+            --bg-color: #f8f9fa;
+            --sidebar-width: 260px;
+            --header-height: 80px;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            height: var(--header-height);
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .logo-main {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--secondary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: #828282;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .farmer-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 15px;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #eee;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #fff;
+            height: calc(100vh - var(--header-height));
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .menu-item {
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            background-color: #fff5f6;
+            color: var(--primary-color);
+        }
+
+        .menu-item.active {
+            background-color: #fff5f6;
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Main Content area */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 40px;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        /* Bento Grid & Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .stat-trend {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-up {
+            color: #10b981;
+        }
+
+        .trend-down {
+            color: #ef4444;
+        }
+
+        .dashboard-row-large {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .content-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        /* Common Elements */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        td {
+            padding: 15px;
+            font-size: 14px;
+            color: var(--text-color);
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #eee;
+            background: #fff;
+        }
+
+        .btn-action:hover {
+            background: #f9f9f9;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / span 2;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(239, 79, 95, 0.1);
+        }
+
+        /* New Enhancement Styles */
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 8px 20px;
+            border-radius: 30px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-chip:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .filter-chip.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .pricing-grid-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .pricing-value {
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #fff5f6;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .food-service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-main">Yasai</span>
+            <span class="logo-sub">Direct From Farm</span>
+        </div>
+        <div class="header-profile">
+            <span class="farmer-name">John Doe (Farmer)</span>
+            <div class="avatar">
+                <img src="images/farmer-avatar.png" alt="Farmer Profile"
+                    onerror="this.src='https://ui-avatars.com/api/?name=John+Doe&background=ef4f5f&color=fff'">
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar">
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-section="dashboard">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Dashboard
+            </li>
+            <li class="menu-item" data-section="orders">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 01-8 0"></path>
+                </svg>
+                Orders
+            </li>
+            <li class="menu-item" data-section="delivery">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+                Delivery Tracking
+            </li>
+            <li class="menu-item" data-section="inventory">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z">
+                    </path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Inventory
+            </li>
+            <li class="menu-item" data-section="catalog">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Product Catalog
+            </li>
+            <li class="menu-item" data-section="add-product">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add Product
+            </li>
+            <li class="menu-item" data-section="bulk">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                Bulk Contributions
+            </li>
+            <li class="menu-item" data-section="reports">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Reports & Analysis
+            </li>
+            <li class="menu-item" data-section="payments">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                </svg>
+                Payments
+            </li>
+            <li class="menu-item" data-section="support">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Support
+            </li>
+            <li class="menu-item" data-section="notifications">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                Notifications
+            </li>
+            <li class="menu-item" data-section="farm-visits">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Farm Visit Requests
+            </li>
+            <li class="menu-item" data-section="learn">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Learn
+            </li>
+            <li class="menu-item" data-section="settings">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                    </path>
+                </svg>
+                Settings
+            </li>
+            <li class="menu-item" style="color: #ef4f5f; margin-top: 20px;" onclick="logout()">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <h1 class="page-title">Dashboard Overview</h1>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Earnings</span>
+                    <span class="stat-value">₹45,280</span>
+                    <span class="stat-trend trend-up">↑ 12% from last month</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Active Orders</span>
+                    <span class="stat-value">12</span>
+                    <span class="stat-trend trend-up">↑ 2 new today</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Inventory Items</span>
+                    <span class="stat-value">48</span>
+                    <span class="stat-trend">8 low in stock</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Customer Rating</span>
+                    <span class="stat-value">4.9/5</span>
+                    <span class="stat-trend trend-up">✦ 120 reviews</span>
+                </div>
+            </div>
+
+            <div class="dashboard-row-large">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Orders</h2>
+                        <button class="btn-action">View All</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-8921</td>
+                                <td>Organic Delights Retail</td>
+                                <td>Tomatoes, Carrots</td>
+                                <td>₹2,450</td>
+                                <td><span class="status-badge status-pending">Processing</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-8920</td>
+                                <td>Green Valley Industry</td>
+                                <td>Potatoes (100kg)</td>
+                                <td>₹12,000</td>
+                                <td><span class="status-badge status-success">Shipped</span></td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-8919</td>
+                                <td>Priya's Home Kitchen</td>
+                                <td>Spinach, Onions</td>
+                                <td>₹450</td>
+                                <td><span class="status-badge status-success">Delivered</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Low Stock Alert</h2>
+                    </div>
+                    <!-- Mini list for low stock -->
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 14px;">Red Onions</div>
+                                <div style="color: #888; font-size: 12px;">5 kg remaining</div>
+                            </div>
+                            <span class="status-badge status-danger">Low</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 14px;">Green Chili</div>
+                                <div style="color: #888; font-size: 12px;">2 kg remaining</div>
+                            </div>
+                            <span class="status-badge status-danger">Low</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="content-section">
+            <h1 class="page-title">Order Management</h1>
+            <div class="content-card">
+                <div class="card-header">
+                    <div class="filter-bar" id="orderFilters">
+                        <button class="filter-chip active" data-status="all">All Orders</button>
+                        <button class="filter-chip" data-status="pending">Pending</button>
+                        <button class="filter-chip" data-status="packed">Packed</button>
+                        <button class="filter-chip" data-status="out-for-delivery">Out for Delivery</button>
+                        <button class="filter-chip" data-status="delivered">Delivered</button>
+                        <button class="filter-chip" data-status="cancelled">Cancelled</button>
+                    </div>
+                    <button class="btn-action" onclick="downloadOrders()">📥 Download List</button>
+                </div>
+                <table id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Order ID</th>
+                            <th>Buyer Type</th>
+                            <th>Buyer Name</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-status="pending">
+                            <td>23 Feb 2026</td>
+                            <td>#ORD-9021</td>
+                            <td>Restaurant</td>
+                            <td>Spice Root Bistro</td>
+                            <td>₹1,800</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td><button class="btn-action">Manage</button></td>
+                        </tr>
+                        <tr data-status="confirmed">
+                            <td>22 Feb 2026</td>
+                            <td>#ORD-9018</td>
+                            <td>Retailer</td>
+                            <td>FreshMart Super</td>
+                            <td>₹5,200</td>
+                            <td><span class="status-badge status-success">Confirmed</span></td>
+                            <td><button class="btn-action">Manage</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory" class="content-section">
+            <h1 class="page-title">Inventory Management</h1>
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Stock Levels</h2>
+                    <button class="btn-action btn-primary">+ Update Stock</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Available Qty</th>
+                            <th>Cultivated</th>
+                            <th>Harvested</th>
+                            <th>Stock Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Premium Tomatoes</td>
+                            <td>Vegetables</td>
+                            <td>250 kg</td>
+                            <td>10 Jan 2026</td>
+                            <td>20 Feb 2026</td>
+                            <td><span class="status-badge status-success">In Stock</span></td>
+                            <td>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn-action" style="font-size: 11px;">Update Qty</button>
+                                    <button class="btn-action" style="font-size: 11px;">Update Price</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Organic Carrots</td>
+                            <td>Vegetables</td>
+                            <td>15 kg</td>
+                            <td>15 Jan 2026</td>
+                            <td>22 Feb 2026</td>
+                            <td><span class="status-badge status-danger">Low Stock</span></td>
+                            <td>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="btn-action" style="font-size: 11px;">Update Qty</button>
+                                    <button class="btn-action" style="font-size: 11px;">Update Price</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Add Product Section -->
+        <section id="add-product" class="content-section">
+            <h1 class="page-title">Add New Product</h1>
+            <div class="content-card">
+                <form id="add-product-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" class="form-input" placeholder="e.g. Organic Red Tomatoes">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-select">
+                                <option>Vegetables</option>
+                                <option>Fruits</option>
+                                <option>Grains & Cereals</option>
+                                <option>Spices & Herbs</option>
+                                <option>Dairy & Eggs</option>
+                                <option>Oils & Ghee</option>
+                                <option>Organic Fertilizers</option>
+                                <option>Seeds & Saplings</option>
+                                <option>Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" rows="4" placeholder="Describe your product..."></textarea>
+                        </div>
+                        <!-- Tiered Pricing Fields -->
+                        <div class="form-group">
+                            <label class="form-label">Retailer Price (₹/kg)</label>
+                            <input type="number" class="form-input" placeholder="Retail price">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Wholesaler Price (₹/kg)</label>
+                            <input type="number" class="form-input" placeholder="Bulk price">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Restaurant Price (₹/kg)</label>
+                            <input type="number" class="form-input" placeholder="B2B price">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Industrial Price (₹/kg)</label>
+                            <input type="number" class="form-input" placeholder="Mass quantity price">
+                        </div>
+                        <!-- Date Fields -->
+                        <div class="form-group">
+                            <label class="form-label">Cultivated Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Expected Harvest Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stock Quantity</label>
+                            <input type="number" class="form-input" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Unit</label>
+                            <select class="form-select">
+                                <option>kg</option>
+                                <option>Bunch</option>
+                                <option>Dozen</option>
+                                <option>Litre</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Product Images</label>
+                            <div
+                                style="border: 2px dashed #e0e0e0; padding: 40px; border-radius: 8px; text-align: center; color: #888;">
+                                Click to upload or drag and drop images here
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px; display: flex; justify-content: flex-end; gap: 15px;">
+                        <button type="button" class="btn-action">Cancel</button>
+                        <button type="submit" class="btn-action btn-primary">List Product</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Delivery Tracking Section -->
+        <section id="delivery" class="content-section">
+            <h1 class="page-title">Delivery Tracking</h1>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <span class="stat-label">In Transit</span>
+                    <span class="stat-value">5</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Delivered Today</span>
+                    <span class="stat-value">8</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending Pickup</span>
+                    <span class="stat-value">3</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">On-time Rate</span>
+                    <span class="stat-value">98.5%</span>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Active Deliveries</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Tracking ID</th>
+                            <th>Recipient</th>
+                            <th>Location</th>
+                            <th>ETA</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>23 Feb 2026</td>
+                            <td>#TRK-5521</td>
+                            <td>Spice Root Bistro</td>
+                            <td>Downtown, Mumbai</td>
+                            <td>2:00 PM</td>
+                            <td><span class="status-badge status-pending">In Transit</span></td>
+                            <td><button class="btn-action">Track</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="catalog" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1 class="page-title" style="margin-bottom: 0;">Product Catalog</h1>
+                <button class="btn-action btn-primary"
+                    onclick="document.querySelector('[data-section=\'add-product\']').click();">+ Add New</button>
+            </div>
+            <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <!-- Sample Product Card -->
+                <div class="content-card" style="padding: 0; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1592924357228-91a4daaafd39?auto=format&fit=crop&q=80&w=400"
+                        alt="Product" style="width: 100%; height: 180px; object-fit: cover;">
+                    <div style="padding: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <h3 class="card-title">Organic Red Tomatoes</h3>
+                            <span class="status-badge status-success" style="font-size: 10px;">Published</span>
+                        </div>
+                        <p style="font-size: 13px; color: #666; margin: 10px 0;">Premium quality, harvested fresh daily
+                            from our greenhouse.</p>
+
+                        <!-- Tiered Pricing Grid -->
+                        <div class="pricing-grid-card">
+                            <div class="pricing-item"><span>Retailer:</span> <span class="pricing-value">₹45/kg</span>
+                            </div>
+                            <div class="pricing-item"><span>Wholesale:</span> <span class="pricing-value">₹38/kg</span>
+                            </div>
+                            <div class="pricing-item"><span>Restaurant:</span> <span class="pricing-value">₹40/kg</span>
+                            </div>
+                            <div class="pricing-item"><span>Industry:</span> <span class="pricing-value">₹35/kg</span>
+                            </div>
+                        </div>
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                            <div style="display: flex; gap: 5px; width: 100%;">
+                                <button class="btn-action" style="flex: 1; padding: 5px 10px;">Edit</button>
+                                <button class="btn-action" style="padding: 5px 10px;">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk Contributions Section -->
+        <section id="bulk" class="content-section">
+            <h1 class="page-title">Bulk Contributions Hub</h1>
+            <div class="content-card"
+                style="background: linear-gradient(135deg, #fff5f6 0%, #ffffff 100%); border: 1px solid #fee2e2;">
+                <div style="display: flex; gap: 30px; align-items: center;">
+                    <div style="flex: 1;">
+                        <h2 style="color: var(--primary-color); margin-bottom: 15px;">Collaborate & Earn More</h2>
+                        <p style="color: #666; margin-bottom: 20px;">Join forces with other farmers in your region to
+                            fulfill massive industrial orders. Bulk contributions offer guaranteed pricing and stable
+                            demand.</p>
+                        <button class="btn-action btn-primary"
+                            onclick="window.location.href='bulk-requests.html'">Browse Bulk Requests</button>
+                    </div>
+                    <div
+                        style="width: 200px; height: 150px; background: #eee; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+                        🏢</div>
+                </div>
+            </div>
+            <div class="content-card" style="margin-top: 24px;">
+                <h3 class="card-title" style="margin-bottom: 20px;">Active Partnerships</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Project Name</th>
+                            <th>Leading Hub</th>
+                            <th>Target Qty</th>
+                            <th>My Contribution</th>
+                            <th>Deadline</th>
+                            <th>Potential Payout</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tomato Paste Industry Q1</td>
+                            <td>Nashik Central Hub</td>
+                            <td>5000 kg</td>
+                            <td>400 kg</td>
+                            <td>15 March</td>
+                            <td>₹18,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports & Analysis Section -->
+        <section id="reports" class="content-section">
+            <h1 class="page-title">Reports & Analysis</h1>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Sales Revenue</span>
+                    <span class="stat-value">₹1.2L</span>
+                    <span class="stat-trend trend-up">↑ 15% vs last month</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Avg. Order Value</span>
+                    <span class="stat-value">₹850</span>
+                    <span class="stat-trend trend-down">↓ 2% vs last month</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Top Selling Category</span>
+                    <span class="stat-value">Tuber Items</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Customer Retention</span>
+                    <span class="stat-value">84%</span>
+                </div>
+            </div>
+            <div class="dashboard-row-large">
+                <div class="content-card">
+                    <h3 class="card-title">Sales Trend</h3>
+                    <div
+                        style="height: 250px; background: #f9f9f9; border-radius: 8px; margin-top: 20px; display: flex; align-items: center; justify-content: center; color: #888;">
+                        [Interactive Sales Chart Visualization]
+                    </div>
+                </div>
+                <div class="content-card">
+                    <h3 class="card-title">Sales by Buyer Type</h3>
+                    <div
+                        style="height: 250px; background: #f9f9f9; border-radius: 8px; margin-top: 20px; display: flex; align-items: center; justify-content: center; color: #888;">
+                        [Buyer Distribution Pie Chart]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payments Section -->
+        <section id="payments" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1 class="page-title" style="margin-bottom: 0;">Earnings & Payments</h1>
+                <button class="btn-action btn-primary">Withdraw Funds</button>
+            </div>
+            <div class="dashboard-grid">
+                <div class="stat-card" style="background: var(--primary-color); color: #fff;">
+                    <span class="stat-label" style="color: rgba(255,255,255,0.8);">Available Balance</span>
+                    <span class="stat-value">₹12,450.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pending Settlements</span>
+                    <span class="stat-value">₹4,200.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Withdrawn</span>
+                    <span class="stat-value">₹1,45,000.00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Next Payment Date</span>
+                    <span class="stat-value">25 Feb</span>
+                </div>
+            </div>
+            <div class="content-card">
+                <h3 class="card-title">Transaction History</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Receipt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>20 Feb 2026</td>
+                            <td>Order #ORD-8822 Settlement</td>
+                            <td>Credit</td>
+                            <td>+ ₹2,100.00</td>
+                            <td><span class="status-badge status-success">Success</span></td>
+                            <td><button class="btn-action">PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td>15 Feb 2026</td>
+                            <td>Weekly Withdrawal</td>
+                            <td>Debit</td>
+                            <td>- ₹8,000.00</td>
+                            <td><span class="status-badge status-success">Completed</span></td>
+                            <td><button class="btn-action">PDF</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <section id="support" class="content-section">
+            <h1 class="page-title">Support & Communication</h1>
+            <div class="dashboard-row-large">
+                <div class="content-card">
+                    <h3 class="card-title">Raise a Support Ticket</h3>
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label">Issue Category</label>
+                            <select class="form-select">
+                                <option>Payment Issue</option>
+                                <option>Order Dispute</option>
+                                <option>App Technical Problem</option>
+                                <option>Logistics Support</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-input" placeholder="Brief summary of the issue">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" rows="4"
+                                placeholder="Describe your issue in detail..."></textarea>
+                        </div>
+                        <button type="button" class="btn-action btn-primary">Submit Ticket</button>
+                    </form>
+                </div>
+                <div class="content-card">
+                    <h3 class="card-title">Direct Contact</h3>
+                    <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 24px;">💬</span>
+                            <div>
+                                <div style="font-weight: 700;">Live Chat</div>
+                                <div style="font-size: 13px; color: #666;">Online (9 AM - 6 PM)</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-size: 24px;">📞</span>
+                            <div>
+                                <div style="font-weight: 700;">Helpdesk Call</div>
+                                <div style="font-size: 13px; color: #666;">+91 1800-YASAI-FARM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications Section -->
+        <section id="notifications" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h1 class="page-title" style="margin-bottom: 0;">Notifications</h1>
+                <button class="btn-action">Mark all as read</button>
+            </div>
+            <div class="content-card" style="padding: 0; overflow: hidden;">
+                <div
+                    style="padding: 20px; border-bottom: 1px solid #f0f0f0; display: flex; gap: 15px; background: #fff5f6;">
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background: #fee2e2; display: flex; align-items: center; justify-content: center;">
+                        📦</div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="font-weight: 700; font-size: 14px;">New Order Received!</span>
+                            <span style="font-size: 11px; color: #888;">10 mins ago</span>
+                        </div>
+                        <p style="font-size: 13px; color: #555; margin-top: 5px;">You have received a new bulk order
+                            request for Tomatoes from FreshMart.</p>
+                    </div>
+                </div>
+                <div style="padding: 20px; border-bottom: 1px solid #f0f0f0; display: flex; gap: 15px;">
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background: #f0fdf4; display: flex; align-items: center; justify-content: center;">
+                        💰</div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="font-weight: 700; font-size: 14px;">Payment Credited</span>
+                            <span style="font-size: 11px; color: #888;">2 hours ago</span>
+                        </div>
+                        <p style="font-size: 13px; color: #555; margin-top: 5px;">₹2,450.00 has been credited to your
+                            wallet for Order #ORD-8711.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Farm Visit Requests Section -->
+        <section id="farm-visits" class="content-section">
+            <h1 class="page-title">Farm Visit Requests</h1>
+            <div class="content-card">
+                <h3 class="card-title" style="margin-bottom: 20px;">Pending Requests</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Visitor Name</th>
+                            <th>Type</th>
+                            <th>Requested Date</th>
+                            <th>Group Size</th>
+                            <th>Purpose</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dr. Sarah Wilson</td>
+                            <td>Educational</td>
+                            <td>28 Feb 2026</td>
+                            <td>5 Persons</td>
+                            <td>Study Organic Mulching</td>
+                            <td>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn-action"
+                                        style="background: #d1fae5; color: #065f46; border: none;">Approve</button>
+                                    <button class="btn-action"
+                                        style="background: #fee2e2; color: #991b1b; border: none;">Decline</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Learn Section -->
+        <section id="learn" class="content-section">
+            <h1 class="page-title">Educational Resource Center</h1>
+            <div class="dashboard-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="content-card" style="display: flex; gap: 20px;">
+                    <div
+                        style="width: 100px; height: 100px; background: #e0e7ff; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0;">
+                        🌱</div>
+                    <div>
+                        <h3 class="card-title">Modern Farming Techniques</h3>
+                        <p style="font-size: 13px; color: #666; margin: 10px 0;">Learn about hydroponics, IoT
+                            integration, and soil-less farming methods to increase yield.</p>
+                        <button class="btn-action">Start Learning</button>
+                    </div>
+                </div>
+                <div class="content-card" style="display: flex; gap: 20px;">
+                    <div
+                        style="width: 100px; height: 100px; background: #dcfce7; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0;">
+                        📜</div>
+                    <div>
+                        <h3 class="card-title">Government Schemes 2026</h3>
+                        <p style="font-size: 13px; color: #666; margin: 10px 0;">Comprehensive guide on the latest
+                            subsidies, insurance plans, and low-interest loans for farmers.</p>
+                        <button class="btn-action">View Schemes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="content-section">
+            <h1 class="page-title">Settings & Profile</h1>
+            <div class="dashboard-row-large">
+                <div class="content-card">
+                    <h3 class="card-title" style="margin-bottom: 20px;">Personal & Farm Information</h3>
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" value="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" value="john.farmer@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Farm Name</label>
+                                <input type="text" class="form-input" value="Green Meadows Farm">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Primary Mobile</label>
+                                <input type="text" class="form-input" value="+91 98765-43210">
+                            </div>
+                            <!-- New Profile Fields -->
+                            <div class="form-group">
+                                <label class="form-label">Years of Experience</label>
+                                <input type="number" class="form-input" value="12">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nearest City</label>
+                                <select class="form-select" id="nearCitySelect">
+                                    <option value="">Select City</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Total Farm Area (Acres)</label>
+                                <input type="number" class="form-input" value="5.5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Distance from Nearest City (km)</label>
+                                <input type="number" class="form-input" value="18">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Alternate Mobile</label>
+                                <input type="text" class="form-input" placeholder="Optional backup number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Alternate Email</label>
+                                <input type="email" class="form-input" placeholder="Optional backup email">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Farm Address</label>
+                                <textarea class="form-textarea"
+                                    rows="2">Village Khed, District Pune, Maharashtra - 410505</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Farm Visit Implementation -->
+                        <div class="toggle-container" style="margin-top: 20px;">
+                            <div>
+                                <h4 style="font-size: 15px; margin-bottom: 4px;">Enable Farm Visit Requests</h4>
+                                <p style="font-size: 12px; color: var(--text-muted);">Allow researchers and students to
+                                    visit your farm</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="farmVisitToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div id="farmVisitForm"
+                            style="display: none; padding: 20px; background: #fff; border: 1px solid #fee2e2; border-radius: 8px; margin-bottom: 25px;">
+                            <div class="form-group full-width">
+                                <label class="form-label">Farm Entry Images (Cover & Gallery)</label>
+                                <div
+                                    style="border: 2px dashed #e0e0e0; padding: 20px; border-radius: 8px; text-align: center; color: #888; font-size: 13px;">
+                                    Click to upload farm gallery
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">Food Services Provided</label>
+                                <div class="food-service-grid">
+                                    <label class="checkbox-item"><input type="checkbox" name="food" value="breakfast">
+                                        Breakfast</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="food" value="lunch">
+                                        Lunch</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="food" value="snacks">
+                                        Evening Snacks</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="food" value="dinner">
+                                        Dinner</label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label class="form-label">Stay Option Available?</label>
+                                <div style="display: flex; gap: 30px; margin-top: 10px;">
+                                    <label class="checkbox-item"><input type="radio" name="stay" value="yes"> Yes,
+                                        Overnight stay</label>
+                                    <label class="checkbox-item"><input type="radio" name="stay" value="no" checked> Day
+                                        visit only</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-action btn-primary">Update Profile</button>
+                    </form>
+                </div>
+                <div class="content-card">
+                    <h3 class="card-title" style="margin-bottom: 20px;">Farmer Photo</h3>
+                    <div style="text-align: center;">
+                        <div class="avatar" style="width: 120px; height: 120px; margin: 0 auto 20px;">
+                            <img src="https://ui-avatars.com/api/?name=John+Doe&background=ef4f5f&color=fff&size=128"
+                                alt="Profile">
+                        </div>
+                        <button class="btn-action">Upload New Photo</button>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+                    <h3 class="card-title" style="margin-bottom: 20px;">Security</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="btn-action">Change Password</button>
+                        <button class="btn-action">Two-Factor Authentication</button>
+                        <hr style="border: 0; border-top: 1px solid #eee; margin: 10px 0;">
+                        <button class="btn-action" style="color: #ef4444; border-color: #fee2e2;">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Sidebar Navigation Logic
+        const menuItems = document.querySelectorAll('.menu-item');
+        const sections = document.querySelectorAll('.content-section');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const sectionId = item.getAttribute('data-section');
+
+                // Update menu active state
+                menuItems.forEach(mi => mi.classList.remove('active'));
+                item.classList.add('active');
+
+                // Update section visibility
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === sectionId) {
+                        section.classList.add('active');
+                    }
+                });
+
+                // Scroll to top of content
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Orders Filtering Logic
+        const orderFilters = document.querySelectorAll('#orderFilters .filter-chip');
+        const ordersRows = document.querySelectorAll('#ordersTable tbody tr');
+
+        orderFilters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const status = btn.getAttribute('data-status');
+
+                // Active state
+                orderFilters.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Filter logic
+                ordersRows.forEach(row => {
+                    if (status === 'all') {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = row.getAttribute('data-status') === status ? '' : 'none';
+                    }
+                });
+            });
+        });
+
+        function downloadOrders() {
+            alert('Structuring order data for CSV export... (Generating structure for Record-keeping)');
+            // Mock CSV structure
+            const data = "Date,Order ID,Buyer,Amount,Status\n23 Feb 2026,#ORD-9021,Spice Root Bistro,₹1800,Pending";
+            const blob = new Blob([data], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'orders_report.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // City List Population
+        const indianCities = [
+            "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur",
+            "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara",
+            "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Kalyan-Dombivli", "Vasai-Virar", "Varanasi",
+            "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Allahabad", "Ranchi", "Howrah", "Coimbatore", "Jabalpur",
+            "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli-Dharwad"
+        ];
+
+        const citySelect = document.getElementById('nearCitySelect');
+        indianCities.forEach(city => {
+            const opt = document.createElement('option');
+            opt.value = city.toLowerCase();
+            opt.textContent = city;
+            citySelect.appendChild(opt);
+        });
+
+        // Farm Visit Toggle Persistence
+        const visitToggle = document.getElementById('farmVisitToggle');
+        const visitForm = document.getElementById('farmVisitForm');
+
+        // Initial Load
+        if (localStorage.getItem('farmVisitEnabled') === 'true') {
+            visitToggle.checked = true;
+            visitForm.style.display = 'block';
+        }
+
+        visitToggle.addEventListener('change', () => {
+            if (visitToggle.checked) {
+                visitForm.style.display = 'block';
+                localStorage.setItem('farmVisitEnabled', 'true');
+            } else {
+                visitForm.style.display = 'none';
+                localStorage.setItem('farmVisitEnabled', 'false');
+            }
+        });
+
+        // Form submission prevent default for demo
+        document.getElementById('add-product-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Product listed successfully! (Demo)');
+        });
+        function logout() {
+            localStorage.setItem('isLoggedIn', 'false');
+            localStorage.removeItem('user');
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('accessToken');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>

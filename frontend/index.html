@@ -1,0 +1,3864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasai - Farm to Restaurant Supply</title>
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #1c1c1c;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ef4f5f;
+      color: white;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-primary:hover {
+      background-color: #d63d4d;
+      border-color: #d63d4d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #1c1c1c;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Location Popup Styles */
+    .location-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .location-popup.active {
+      display: flex;
+    }
+
+    .location-popup-content {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .location-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .location-popup-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .location-popup-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .location-popup-close:hover {
+      color: #333;
+    }
+
+    .location-search {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .location-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .location-item {
+      padding: 12px 15px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .location-item:hover {
+      background: #f8f9fa;
+      border-color: #ef4f5f;
+    }
+
+    /* New Header */
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 80px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #828282;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .location-box {
+      border-left: 1px solid #e0e0e0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-label {
+      font-size: 11px;
+      color: #9e9e9e;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .location-select {
+      font-size: 15px;
+      color: #363636;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .chevron-down {
+      width: 16px;
+      height: 16px;
+      stroke: #ef4f5f;
+      stroke-width: 2.5;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: #ef4f5f;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: -12px;
+      right: -15px;
+      background-color: #ef4f5f;
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-login {
+      background-color: #ef4f5f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: #d63d4d;
+    }
+
+    /* User Menu Styles */
+    .user-profile-container {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .user-info-brief {
+      text-align: right;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .user-info-brief {
+        display: block;
+      }
+    }
+
+    .user-info-brief h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1c1c1c;
+      margin: 0;
+    }
+
+    .user-info-brief p {
+      font-size: 12px;
+      color: #828282;
+      margin: 0;
+    }
+
+    .user-avatar-btn {
+      width: 44px;
+      height: 44px;
+      background: #ef4f5f;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      position: relative;
+      border: 2px solid white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-menu-dropdown {
+      position: absolute;
+      top: 120%;
+      right: 0;
+      background: white;
+      width: 240px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid #f2f2f2;
+      padding: 10px;
+      z-index: 1000;
+      display: none;
+      animation: slideDown 0.3s ease;
+    }
+
+    .user-menu-dropdown.active {
+      display: block;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .menu-item i {
+      width: 20px;
+      font-size: 16px;
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: #f2f2f2;
+      margin: 8px 0;
+    }
+
+    .menu-item.logout {
+      color: #e23744;
+    }
+
+    .menu-item.logout:hover {
+      background: #fff2f2;
+    }
+
+    /* Header Search */
+    .header-search {
+      flex: 1;
+      max-width: 500px;
+      margin: 0 40px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-search input {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 1px solid #f2f2f2;
+      border-radius: 12px;
+      background-color: #f9f9f9;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .header-search input:focus {
+      background-color: #ffffff;
+      border-color: #ef4f5f;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      color: #ef4f5f;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* New Hero */
+    .custom-hero {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      transition: background-image 1s ease;
+    }
+
+    .hero-restaurant {
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)),
+        url('images/hero3.png');
+    }
+
+    .hero-retail {
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)),
+        url('images/hero1.png');
+    }
+
+    .hero-supply {
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)),
+        url('images/hero2.png');
+    }
+
+    /* Hero Tabs (Pills) */
+    .hero-tabs-container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      padding: 5px;
+      border-radius: 50px;
+      display: inline-flex;
+      gap: 5px;
+      margin-bottom: 25px;
+    }
+
+    .hero-tab {
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4a4a4a;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero-tab.active {
+      background-color: #dbe0e6;
+      color: #1c1c1c;
+    }
+
+    .hero-heading {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subheading {
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 35px;
+      opacity: 0.95;
+    }
+
+    .btn-shop-now {
+      background-color: #ef4f5f;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(239, 79, 95, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-shop-now:hover {
+      transform: translateY(-2px);
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      transition: 0.2s;
+    }
+
+    .arrow-left {
+      left: 40px;
+    }
+
+    .arrow-right {
+      right: 40px;
+    }
+
+    .slider-arrow:hover {
+      background: #f2f2f2;
+    }
+
+    /* Stats Section */
+    .stats {
+      background: #f8f9fa;
+      padding: 40px 0;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #e23744;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* Quality Section Enhancements */
+    .quality-section {
+      background: #fff;
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .quality-header {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .quality-header h2 {
+      font-size: 3rem;
+      color: #df4451;
+      font-weight: 800;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .quality-header h2::before,
+    .quality-header h2::after {
+      content: '✦';
+      position: absolute;
+      font-size: 1.2rem;
+      color: #df4451;
+    }
+
+    .quality-header h2::before {
+      top: 0;
+      left: -30px;
+    }
+
+    .quality-header h2::after {
+      top: 0;
+      right: -30px;
+    }
+
+    .quality-header .sub-header {
+      font-size: 1.5rem;
+      color: #1a1a1b;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .quality-header .sub-header::before,
+    .quality-header .sub-header::after {
+      content: '';
+      height: 2px;
+      width: 40px;
+      background: #1a1a1b;
+    }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    .quality-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 2px solid #f0f0f0;
+    }
+
+    .quality-tab {
+      padding: 25px 30px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: 1px solid #f9f9f9;
+    }
+
+    .quality-tab::before {
+      content: '';
+      position: absolute;
+      left: -2px;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: #df4451;
+      transform: scaleY(0);
+      transition: 0.3s;
+      transform-origin: top;
+    }
+
+    .quality-tab.active {
+      background: #fff;
+    }
+
+    .quality-tab.active::before {
+      transform: scaleY(1);
+    }
+
+    .tab-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .tab-icon {
+      width: 24px;
+      height: 24px;
+      color: #828282;
+      transition: 0.3s;
+    }
+
+    .quality-tab.active .tab-icon {
+      color: #df4451;
+    }
+
+    .quality-tab h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #828282;
+      transition: 0.3s;
+    }
+
+    .quality-tab.active h3 {
+      color: #1a1a1b;
+    }
+
+    .tab-description {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.5;
+      max-height: 0;
+      overflow: hidden;
+      transition: 0.4s;
+      padding-left: 39px;
+      opacity: 0;
+    }
+
+    .quality-tab.active .tab-description {
+      max-height: 100px;
+      margin-top: 5px;
+      opacity: 1;
+    }
+
+    /* Display Area Styles */
+    .quality-display {
+      position: relative;
+    }
+
+    .display-image-container {
+      width: 100%;
+      height: 480px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .quality-display-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.6s ease;
+    }
+
+    .benefit-card {
+      position: absolute;
+      bottom: -30px;
+      left: -40px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      z-index: 2;
+    }
+
+    .benefit-card::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: #df4451;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .benefit-num {
+      font-family: 'Georgia', serif;
+      font-style: italic;
+      color: #df4451;
+      font-size: 1.1rem;
+    }
+
+    .dots-decoration {
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      grid-template-columns: repeat(3, 8px);
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #ffdce0;
+      border-radius: 50%;
+    }
+
+    /* Farmer & Customers Section */
+    .network-section {
+      background: #f8f9fa;
+    }
+
+    .network-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .network-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      padding: 30px;
+    }
+
+    .network-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .network-card.seller {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-top: 5px solid #28a745;
+    }
+
+    .network-card.customer {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-top: 5px solid #ef4f5f;
+    }
+
+    .network-card h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .network-card p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .network-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .seller-tag {
+      background: #28a745;
+      color: white;
+    }
+
+    .customer-tag {
+      background: #ef4f5f;
+      color: white;
+    }
+
+    /* Categories Section */
+    .categories {
+      background: #fff2f2;
+      border-radius: 20px;
+      padding: 60px 20px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .category-item {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .category-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .category-icon {
+      height: 80px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8f9fa;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .category-icon img {
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .category-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Products Section */
+    .products-section {
+      background: #fff;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .section-header h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .section-header span {
+      color: #e23744;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+      height: 180px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-name {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .product-size {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .add-to-cart {
+      background: #fff5f6;
+      color: #e23744;
+      border: 1px solid #ff7e8b;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .add-to-cart:hover {
+      background: #e23744;
+      color: white;
+    }
+
+    /* Delivery Models */
+    .delivery-models {
+      background: #f8f9fa;
+    }
+
+    .delivery-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .delivery-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+
+    .delivery-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .delivery-image {
+      height: 200px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+    }
+
+    .delivery-info {
+      padding: 20px;
+    }
+
+    .delivery-info h3 {
+      margin-bottom: 10px;
+    }
+
+    /* Sustainability Section */
+    .sustainability {
+      background: #91c842;
+      color: white;
+      border-radius: 20px;
+      padding: 60px 20px;
+    }
+
+    .sustainability-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .sustainability-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .sustainability-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .sustainability-carousel {
+      position: relative;
+    }
+
+    .carousel-container {
+      overflow: hidden;
+      border-radius: 10px;
+      height: 300px;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease;
+      height: 100%;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+    }
+
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: white;
+    }
+
+    /* Testimonials Redesign */
+    .testimonials-section {
+      background: #fff;
+      padding: 100px 0;
+      overflow: hidden;
+    }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .testimonials-header h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #1a1a1b;
+      margin-bottom: 40px;
+    }
+
+    /* Testimonials Redesign - Flip Cards */
+    /* Testimonials Redesign - Flat Cards */
+    .testimonial-slider-container {
+      position: relative;
+      width: 100%;
+      padding: 30px 0;
+    }
+
+    .testimonial-track-container {
+      overflow: hidden;
+      padding: 20px 0;
+    }
+
+    .testimonial-track {
+      display: flex;
+      gap: 25px;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .testimonial-card-v2 {
+      min-width: calc(33.333% - 17px);
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid #f0f0f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+
+    .testimonial-card-v2:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .testimonial-content {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .quote-mark {
+      color: #ef4f5f;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      font-family: serif;
+      opacity: 0.3;
+    }
+
+    .intro-quote {
+      font-size: 1.1rem;
+      color: #4a4a4a;
+      line-height: 1.6;
+      font-weight: 500;
+      margin-top: 0;
+    }
+
+    .card-footer-v2 {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-top: 1px solid #f8f8f8;
+      padding-top: 20px;
+    }
+
+    .portrait-circle-wrapper {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .user-info-v2 h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a1b;
+      margin: 0;
+    }
+
+    .user-info-v2 p {
+      font-size: 0.85rem;
+      color: #767c8f;
+      margin: 2px 0 0 0;
+    }
+
+    .brand-logo-mini {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      opacity: 0.2;
+    }
+
+    .slider-arrow-v2 {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      z-index: 10;
+      border: 1px solid #eee;
+      color: #1a1a1b;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slider-arrow-v2:hover {
+      background: #ef4f5f;
+      color: white;
+      border-color: #ef4f5f;
+    }
+
+    .arrow-left-v2 {
+      left: -22px;
+    }
+
+    .arrow-right-v2 {
+      right: -22px;
+    }
+
+    @media (max-width: 1024px) {
+      .testimonial-card-v2 {
+        min-width: calc(50% - 13px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .testimonial-card-v2 {
+        min-width: 100%;
+      }
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: white;
+    }
+
+    .faq-categories {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .faq-category {
+      background: white;
+      border: 1px solid #eaeaeb;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .faq-category.active {
+      background: #ffedef;
+      border-color: #ff7e8b;
+    }
+
+    .faq-items {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .faq-question {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 20px 20px;
+      max-height: 500px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f4f6fb;
+      padding: 60px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #e23744;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #eaeaea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .social-link:hover {
+      background: #e23744;
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ebebeb;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-bottom p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      height: 3px;
+      width: 100%;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+
+      .quality-content,
+      .sustainability-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .hero-heading {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+
+      .nav-links,
+      .location-box {
+        display: none;
+      }
+
+      .custom-header {
+        padding: 15px 20px;
+      }
+
+      .hero-heading {
+        font-size: 28px;
+        padding: 0 20px;
+      }
+
+      .hero-tabs-container {
+        transform: scale(0.9);
+      }
+
+      .slider-arrow {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        margin-top: 20px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .location-selector {
+        margin-right: 0;
+        margin-left: auto;
+      }
+
+      .hero-heading {
+        font-size: 2rem;
+      }
+
+      .hero-subheading {
+        font-size: 1rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .network-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .container {
+        padding: 0 10px;
+      }
+
+      .section {
+        padding: 40px 0;
+      }
+
+      .custom-hero {
+        height: 500px;
+      }
+
+      .hero-heading {
+        font-size: 1.8rem;
+      }
+
+      .stats-container {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .delivery-cards,
+      .testimonial-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="custom-header">
+    <div class="header-left">
+      <div class="logo-container" onclick="goToCatalog()">
+        <span class="logo-main">Yasai</span>
+        <span class="logo-sub">to farmers</span>
+      </div>
+
+      <div class="location-box">
+        <span class="location-label">Delivery in</span>
+        <div class="location-select" id="locationSelect">
+          Select Location
+          <svg class="chevron-down" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <span class="search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input type="text" placeholder="Search items or categories">
+    </div>
+
+    <div class="header-right">
+      <div class="nav-links">
+        <a class="nav-link" onclick="goToCatalog()">
+          Browse catalogue
+          <span class="badge-new">NEW</span>
+        </a>
+        <a class="nav-link">Quality</a>
+        <a class="nav-link">Sustainability</a>
+        <a class="nav-link">Blogs</a>
+      </div>
+      <div id="authButtons">
+        <a href="authentication.html" class="btn-login">Login / Signup</a>
+      </div>
+
+      <div class="user-profile-container" id="userProfile">
+        <div class="user-info-brief">
+          <h4 id="headerUserName">User Name</h4>
+          <p id="headerUserRole">Member</p>
+        </div>
+        <div class="user-avatar-btn" id="userAvatarBtn">U</div>
+
+        <div class="user-menu-dropdown" id="userMenu">
+          <div class="menu-item" onclick="goToDashboard()">
+            <i class="fas fa-th-large"></i> Dashboard
+          </div>
+          <div class="menu-item" onclick="window.location.href='orders.html'">
+            <i class="fas fa-shopping-bag"></i> My Orders
+          </div>
+          <div class="menu-item" onclick="window.location.href='wallet.html'">
+            <i class="fas fa-wallet"></i> Yasai Wallet
+          </div>
+          <div class="menu-divider"></div>
+          <div class="menu-item logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </div>
+        </div>
+      </div>
+      <div class="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Location Popup -->
+  <div class="location-popup" id="locationPopup">
+    <div class="location-popup-content">
+      <div class="location-popup-header">
+        <h2 class="location-popup-title">Select Your Location</h2>
+        <button class="location-popup-close" id="locationPopupClose">&times;</button>
+      </div>
+      <input type="text" class="location-search" placeholder="Search for your city...">
+      <div class="location-list" id="locationList">
+        <!-- Cities will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <section class="custom-hero hero-restaurant" id="heroSection">
+    <div class="slider-arrow arrow-left">&lt;</div>
+
+    <div class="hero-content">
+      <div class="hero-tabs-container">
+        <div class="hero-tab active" data-tab="restaurant">Restaurant Supplies</div>
+        <div class="hero-tab" data-tab="retail">Retail Supplies</div>
+        <div class="hero-tab" data-tab="supply">Supply Chain Solutions</div>
+      </div>
+
+      <h1 class="hero-heading" id="heroHeading">All your restaurant needs<br>delivered instantly</h1>
+      <p class="hero-subheading" id="heroSubheading">20+ categories • 4000+ products</p>
+
+      <button class="btn-shop-now" onclick="goToCatalog()">Shop now</button>
+    </div>
+
+    <div class="slider-arrow arrow-right">&gt;</div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats section">
+    <div class="container">
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">115+</div>
+          <div class="stat-label">Cities we're active in</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1 Lakh+</div>
+          <div class="stat-label">Partners trust us</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1.1 Crore+</div>
+          <div class="stat-label">Orders delivered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">60000+</div>
+          <div class="stat-label">Farmers listed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Section Redesign -->
+  <section class="quality-section section">
+    <div class="container">
+      <div class="quality-header">
+        <h2>Quality at every step</h2>
+        <div class="sub-header">Built on trust</div>
+      </div>
+
+      <div class="quality-grid">
+        <div class="quality-tabs" id="qualityTabs">
+          <!-- Tab 1: Farm collection centres -->
+          <div class="quality-tab active" data-step="farm">
+            <div class="tab-title-wrapper">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+              <h3>Farm collection centres</h3>
+            </div>
+            <div class="tab-description">
+              We source directly from farmers, select the best produce at our collection centres, and deliver it fresh
+              to your doorstep.
+            </div>
+          </div>
+
+          <!-- Tab 2: State-of-the-art food park -->
+          <div class="quality-tab" data-step="food-park">
+            <div class="tab-title-wrapper">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 11-7.6-11.3v2" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              <h3>State-of-the-art food park</h3>
+            </div>
+            <div class="tab-description">
+              We co-create and innovate recipe solutions and then bring them to life through our high-tech Food Park.
+            </div>
+          </div>
+
+          <!-- Tab 3: Food safety compliant warehouse -->
+          <div class="quality-tab" data-step="warehouse">
+            <div class="tab-title-wrapper">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0110 0v4" />
+              </svg>
+              <h3>Food safety compliant warehouse</h3>
+            </div>
+            <div class="tab-description">
+              We have a network of hygienic and sanitised warehouses that guarantee your supplies stay fresh and safe
+              from start to finish.
+            </div>
+          </div>
+
+          <!-- Tab 4: Frozen supply chain -->
+          <div class="quality-tab" data-step="frozen">
+            <div class="tab-title-wrapper">
+              <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93" />
+              </svg>
+              <h3>Frozen supply chain</h3>
+            </div>
+            <div class="tab-description">
+              Our temperature-controlled rooms and smart fleet ensure uninterrupted cooling at every step.
+            </div>
+          </div>
+        </div>
+
+        <div class="quality-display">
+          <div class="display-image-container">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932&auto=format&fit=crop"
+              class="quality-display-img" id="qualityDisplayImg">
+          </div>
+
+          <!-- Sticky Note -->
+          <div class="benefit-card" id="benefitCard">
+            <ul class="benefit-list" id="benefitList">
+              <li class="benefit-item"><span class="benefit-num">01</span> Pan India farm network</li>
+              <li class="benefit-item"><span class="benefit-num">02</span> No middleman</li>
+              <li class="benefit-item"><span class="benefit-num">03</span> Sorted & graded produce</li>
+            </ul>
+          </div>
+
+          <!-- Decorative Dots -->
+          <div class="dots-decoration">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmer & Customers Section -->
+  <section class="network-section section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Farmer & Customers</h2>
+        <p>Building a wide network of</p>
+      </div>
+
+      <div class="network-cards">
+        <div class="network-card seller">
+          <div class="network-tag seller-tag">For Farmers</div>
+          <h3>Sell to restaurants, retailers, Wholesalers now</h3>
+          <p>Join 60000+ Farmers now</p>
+          <button class="btn btn-primary" style="margin-top: 15px;"
+            onclick="window.location.href='authentication.html?role=farmer&mode=signup'">Register as a seller</button>
+        </div>
+
+        <div class="network-card customer">
+          <div class="network-tag customer-tag">For Restaurants & Retailers</div>
+          <h3>Smarter sourcing, better serving</h3>
+          <p>Trusted by 1 lakh+ restaurants</p>
+          <button class="btn btn-primary" style="margin-top: 15px;"
+            onclick="window.location.href='authentication.html?role=buyer&mode=signup'">Signup now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Categories</h2>
+      </div>
+
+      <div class="categories-grid">
+        <div class="category-item" onclick="goToCategory('fruits-vegetables')">
+          <div class="category-icon">
+            <img src="images/fruitsvegetables.png" alt="Fruits & Vegetables">
+          </div>
+          <div class="category-name">Fruits & Vegetables</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('dairy')">
+          <div class="category-icon">
+            <img src="images/dairy.png" alt="Dairy">
+          </div>
+          <div class="category-name">Dairy</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('masala-salt-sugar')">
+          <div class="category-icon">
+            <img src="images/masalasalt.png" alt="Masala, Salt & Sugar">
+          </div>
+          <div class="category-name">Masala, Salt & Sugar</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('chicken-eggs')">
+          <div class="category-icon">
+            <img src="images/chickeneggs.png" alt="Chicken & Eggs">
+          </div>
+          <div class="category-name">Chicken & Eggs</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('edible-oils')">
+          <div class="category-icon">
+            <img src="images/edibleoils.png" alt="Edible Oils">
+          </div>
+          <div class="category-name">Edible Oils</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('flours')">
+          <div class="category-icon">
+            <img src="images/flours.png" alt="Flours">
+          </div>
+          <div class="category-name">Flours</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('pulses')">
+          <div class="category-icon">
+            <img src="images/pulses.png" alt="Pulses">
+          </div>
+          <div class="category-name">Pulses</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('dry-fruits-nuts')">
+          <div class="category-icon">
+            <img src="images/dryfruits.png" alt="Dry Fruits & Nuts">
+          </div>
+          <div class="category-name">Dry Fruits & Nuts</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('rice-products')">
+          <div class="category-icon">
+            <img src="images/riceproducts.png" alt="Rice & Rice Products">
+          </div>
+          <div class="category-name">Rice & Rice Products</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('fish-seafood')">
+          <div class="category-icon">
+            <img src="images/fishprawns.png" alt="Fish, Prawns & Seafood">
+          </div>
+          <div class="category-name">Fish, Prawns & Seafood</div>
+        </div>
+
+        <div class="category-item" onclick="goToCategory('mutton-duck-lamb')">
+          <div class="category-icon">
+            <img src="images/muttonduck.png" alt="Mutton, Duck & Lamb">
+          </div>
+          <div class="category-name">Mutton, Duck & Lamb</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- vegetables and fruits -->
+  <section class="products-section section">
+    <div class="container">
+      <div class="section-header">
+        <h3>vegetables and fruits</h3>
+        <span onclick="goToCategory('fruits-vegetables')">See all</span>
+      </div>
+
+      <div class="products-grid" id="fruitsVegetablesGrid">
+        <!-- Products will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Dairy -->
+  <section class="products-section section">
+    <div class="container">
+      <div class="section-header">
+        <h3>Dairy products</h3>
+        <span onclick="goToCategory('dairy')">See all</span>
+      </div>
+
+      <div class="products-grid" id="dairyGrid">
+        <!-- Products will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- chicken and eggs -->
+  <section class="products-section section">
+    <div class="container">
+      <div class="section-header">
+        <h3>Chicken and eggs</h3>
+        <span onclick="goToCategory('chicken-eggs')">See all</span>
+      </div>
+
+      <div class="products-grid" id="chickenEggsGrid">
+        <!-- Products will be populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery Models -->
+  <section class="delivery-models section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our delivery models</h2>
+        <p>We offer flexible delivery options tailored to your needs—whether it's next-day restocking, urgent same-day
+          supplies, or specialty products.</p>
+      </div>
+
+      <div class="delivery-cards">
+        <div class="delivery-card">
+          <div class="delivery-image">
+            Wholesale Delivery
+          </div>
+          <div class="delivery-info">
+            <h3>Wholesale Delivery</h3>
+            <p>Bulk orders for restaurants and businesses</p>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="delivery-image">
+            Express Delivery
+          </div>
+          <div class="delivery-info">
+            <h3>Express Delivery</h3>
+            <p>Quick delivery for urgent requirements</p>
+          </div>
+        </div>
+
+        <div class="delivery-card">
+          <div class="delivery-image">
+            Scheduled Delivery
+          </div>
+          <div class="delivery-info">
+            <h3>Scheduled Delivery</h3>
+            <p>Regular deliveries on your preferred schedule</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability Section -->
+  <section class="sustainability section">
+    <div class="container">
+      <div class="sustainability-content">
+        <div class="sustainability-text">
+          <h2>Sustainability goes beyond the environment</h2>
+          <p>For Yasai—it's at the core of our operations, shaping every decision we make, every day</p>
+        </div>
+
+        <div class="sustainability-carousel">
+          <div class="carousel-container">
+            <div class="carousel-track">
+              <div class="carousel-slide">
+                Sustainability Image 1
+              </div>
+              <div class="carousel-slide">
+                Sustainability Image 2
+              </div>
+              <div class="carousel-slide">
+                Sustainability Image 3
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-nav">
+            <div class="carousel-dot active"></div>
+            <div class="carousel-dot"></div>
+            <div class="carousel-dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Redesign: Farmers -->
+  <section class="testimonials-section section">
+    <div class="container">
+      <div class="testimonials-header">
+        <h2>What our farmers say about us</h2>
+      </div>
+
+      <div class="testimonial-slider-container" onmouseenter="pauseSlider('farmer')"
+        onmouseleave="resumeSlider('farmer')">
+        <div class="slider-arrow-v2 arrow-left-v2" onclick="scrollTestimonials('farmer', -1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </div>
+
+        <div class="testimonial-track-container">
+          <div class="testimonial-track" id="farmerTrack">
+            <!-- Farmer Card 1 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">Yasai has given me direct access to market rates. No more haggling with
+                  middle-men who take most of the profit.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?q=80&w=2080&auto=format&fit=crop"
+                    class="portrait-img" alt="Rajesh Kumar">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Rajesh Kumar</h4>
+                  <p>Apple Farmer, Shimla</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Farmer Card 2 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">The transparency in payment is what I like best. I get my money within 24 hours
+                  of delivery directly to my bank account.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop"
+                    class="portrait-img" alt="Suresh Patil">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Suresh Patil</h4>
+                  <p>Organic Farmer, Nasik</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Farmer Card 3 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">The feedback on my crop quality helps me improve my yield every season. Truly a
+                  partner in growth, Yasai provides me with data.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=1974&auto=format&fit=crop"
+                    class="portrait-img" alt="Anita Devi">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Anita Devi</h4>
+                  <p>Vegetable Grower, Punjab</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Farmer Card 4 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">Joining Yasai was the best decision for my farm. The predictable demand helps
+                  me plan my sowing schedule without fear.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1974&auto=format&fit=crop"
+                    class="portrait-img" alt="Vikram Singh">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Vikram Singh</h4>
+                  <p>Wheat Farmer, Haryana</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-arrow-v2 arrow-right-v2" onclick="scrollTestimonials('farmer', 1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Redesign: Buyers -->
+  <section class="testimonials-section section" style="background: #fcfcfc; border-top: 1px solid #f0f0f0;">
+    <div class="container">
+      <div class="testimonials-header">
+        <h2>What our buyers say about us</h2>
+      </div>
+
+      <div class="testimonial-slider-container" onmouseenter="pauseSlider('buyer')"
+        onmouseleave="resumeSlider('buyer')">
+        <div class="slider-arrow-v2 arrow-left-v2" onclick="scrollTestimonials('buyer', -1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </div>
+
+        <div class="testimonial-track-container">
+          <div class="testimonial-track" id="buyerTrack">
+            <!-- Buyer Card 1 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">We achieved a 15% reduction in purchasing costs through their transparent
+                  bidding system. Yasai has revolutionized our raw materials.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop"
+                    class="portrait-img" alt="Vivek Jiddewar">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Vivek Jiddewar</h4>
+                  <p>Founder & CEO, Mad Momos</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Buyer Card 2 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">Their reliable ingredient supply across multiple cities ensures consistent
+                  quality in every branch. Scaling has never been easier.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop"
+                    class="portrait-img" alt="Vikesh Shah">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Vikesh Shah</h4>
+                  <p>Owner, 99 Pancakes</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Buyer Card 3 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">Their ability to meet our heightened demands without compromise during peak
+                  festival seasons is unmatched. Truly elite.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop"
+                    class="portrait-img" alt="Mohd Abdul">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Mohd Abdul</h4>
+                  <p>Founder, Pista House</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+
+            <!-- Buyer Card 4 -->
+            <div class="testimonial-card-v2">
+              <div class="testimonial-content">
+                <div class="quote-mark">"</div>
+                <div class="intro-quote">An invaluable partner for our expansion across multiple cities with zero supply
+                  chain headaches. Their technology is ahead.</div>
+              </div>
+              <div class="card-footer-v2">
+                <div class="portrait-circle-wrapper">
+                  <img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop"
+                    class="portrait-img" alt="Suresh Naik">
+                </div>
+                <div class="user-info-v2">
+                  <h4>Suresh Naik</h4>
+                  <p>CEO, Harley's</p>
+                </div>
+                <div class="brand-logo-mini">
+                  <img src="https://via.placeholder.com/24" alt="Yasai">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-arrow-v2 arrow-right-v2" onclick="scrollTestimonials('buyer', 1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Frequently asked questions</h2>
+      </div>
+
+      <div class="faq-categories">
+        <div class="faq-category active">About us</div>
+        <div class="faq-category">Order related</div>
+        <div class="faq-category">Refund related</div>
+        <div class="faq-category">Account related</div>
+        <div class="faq-category">Payment related</div>
+      </div>
+
+      <div class="faq-items">
+        <div class="faq-item active">
+          <div class="faq-question">
+            What is Yasai?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="faq-answer">
+            <p>Yasai is a farm-to-restaurant supply platform that connects farmers directly with restaurants, ensuring
+              fresh, high-quality ingredients with transparent pricing.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            How does Yasai ensure quality?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="faq-answer">
+            <p>We maintain quality through farm collection centers, state-of-the-art food parks, food safety compliant
+              warehouses, and a frozen supply chain to ensure freshness from farm to table.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            What areas do you serve?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="faq-answer">
+            <p>We currently serve 115+ cities across India with plans to expand to more locations. You can check if we
+              deliver to your area by entering your location on our website.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            How can farmers partner with Yasai?
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="faq-answer">
+            <p>Farmers can register on our platform through the "Register as a seller" option. Our team will contact you
+              to verify details and guide you through the onboarding process.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Team</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="payment-terms.html">Payment Terms</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="refund-policy.html">Refund & Cancellation</a></li>
+            <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
+            <li><a href="data-protection.html">Data Protection</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>For Farmers</h4>
+          <ul class="footer-links">
+            <li><a href="vendor-agreement.html">Vendor Agreement</a></li>
+            <li><a href="authentication.html?role=farmer&mode=signup">Register as Seller</a></li>
+            <li><a href="#">Farmer Support</a></li>
+            <li><a href="#">Farming Tips</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><a href="mailto:info@Yasai.com">info@Yasai.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Follow us on</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 12C22 6.477 17.523 2 12 2S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10 0-5.523-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" />
+                <path
+                  d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" />
+                <circle cx="18" cy="6" r="1" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Yasai All Rights Reserved</p>
+        <p>License No. 10020064002537</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    // JSON Data for Products - Comprehensive Database
+    const productsData = {
+      categories: [
+        {
+          id: "fruits-vegetables",
+          name: "Fruits & Vegetables",
+          description: "Fresh fruits and vegetables sourced directly from farmers",
+          sidebarCategories: [
+            "All Menu", "Indian Vegetables", "Tomato", "Onion", "Potato",
+            "Leafy Vegetables", "Exotic Vegetables", "Fruits", "Frozen Vegetables",
+            "Imported Fruits & Vegetables", "Fried & Dehydrated Vegetables",
+            "Hydroponic Vegetables", "Bulk Buy", "Root Vegetables", "Seasonal Fruits"
+          ],
+          exploreLinks: [
+            "Tomatoes near me", "Onions near me", "Potatoes near me", "Apples near me",
+            "Bananas near me", "Oranges near me", "Spinach near me", "Carrots near me",
+            "Broccoli near me", "Capsicum near me", "Cauliflower near me", "Lettuce near me",
+            "Mushrooms near me", "Peas near me", "Cabbage near me", "Cucumber near me",
+            "Grapes near me", "Mangoes near me", "Pomegranate near me", "Strawberries near me"
+          ]
+        },
+        {
+          id: "dairy",
+          name: "Dairy",
+          description: "Fresh dairy products including milk, cheese, butter and more",
+          sidebarCategories: [
+            "All Dairy", "Milk", "Cheese", "Butter", "Paneer", "Curd/Yogurt",
+            "Cream", "Ghee", "Buttermilk", "Flavored Milk", "Ice Cream", "Condensed Milk",
+            "Milk Powder", "Sour Cream", "Whipped Cream", "Desserts"
+          ],
+          exploreLinks: [
+            "Milk near me", "Cheese near me", "Butter near me", "Paneer near me",
+            "Curd near me", "Ghee near me", "Cream near me", "Ice Cream near me",
+            "Yogurt near me", "Buttermilk near me", "Mozzarella near me", "Cheddar near me",
+            "Cottage Cheese near me", "Condensed Milk near me", "Milk Powder near me"
+          ]
+        },
+        {
+          id: "masala-salt-sugar",
+          name: "Masala, Salt & Sugar",
+          description: "Essential spices, salts, and sugars for your kitchen",
+          sidebarCategories: [
+            "All Spices", "Salt", "Sugar", "Turmeric", "Cumin", "Coriander",
+            "Red Chili", "Garam Masala", "Black Pepper", "Cardamom", "Cinnamon",
+            "Cloves", "Nutmeg", "Mixed Spices", "Specialty Salts", "Vanilla",
+            "Saffron", "Mustard Seeds", "Fenugreek", "Asafoetida"
+          ],
+          exploreLinks: [
+            "Salt near me", "Sugar near me", "Turmeric near me", "Cumin near me",
+            "Coriander near me", "Red Chili near me", "Black Pepper near me",
+            "Cardamom near me", "Cinnamon near me", "Cloves near me", "Garam Masala near me",
+            "Mustard Seeds near me", "Fenugreek near me", "Saffron near me", "Vanilla near me"
+          ]
+        },
+        {
+          id: "chicken-eggs",
+          name: "Chicken & Eggs",
+          description: "Fresh chicken and eggs from farm to your kitchen",
+          sidebarCategories: [
+            "All Poultry", "Chicken Breast", "Chicken Legs", "Chicken Wings",
+            "Chicken Mince", "Whole Chicken", "Eggs", "Quail Eggs", "Duck Eggs",
+            "Turkey", "Marinated Chicken", "Frozen Chicken", "Chicken Liver",
+            "Chicken Sausages", "Smoked Chicken", "Free Range Eggs"
+          ],
+          exploreLinks: [
+            "Chicken near me", "Eggs near me", "Chicken Breast near me",
+            "Chicken Legs near me", "Chicken Wings near me", "Egg Whites near me",
+            "Quail Eggs near me", "Turkey near me", "Duck near me", "Chicken Mince near me",
+            "Whole Chicken near me", "Marinated Chicken near me", "Free Range Eggs near me"
+          ]
+        },
+        {
+          id: "edible-oils",
+          name: "Edible Oils",
+          description: "Pure and healthy cooking oils for all your needs",
+          sidebarCategories: [
+            "All Oils", "Sunflower Oil", "Olive Oil", "Mustard Oil", "Coconut Oil",
+            "Soybean Oil", "Rice Bran Oil", "Groundnut Oil", "Sesame Oil",
+            "Avocado Oil", "Blended Oils", "Cold Pressed Oils", "Vegetable Oil",
+            "Palm Oil", "Flaxseed Oil", "Walnut Oil"
+          ],
+          exploreLinks: [
+            "Oil near me", "Sunflower Oil near me", "Olive Oil near me",
+            "Mustard Oil near me", "Coconut Oil near me", "Soybean Oil near me",
+            "Rice Bran Oil near me", "Groundnut Oil near me", "Sesame Oil near me",
+            "Avocado Oil near me", "Vegetable Oil near me", "Cold Pressed Oil near me"
+          ]
+        },
+        {
+          id: "flours",
+          name: "Flours",
+          description: "Various types of flours for baking and cooking",
+          sidebarCategories: [
+            "All Flours", "Wheat Flour", "Rice Flour", "Besan", "Maida",
+            "Sooji/Rava", "Ragi Flour", "Corn Flour", "Multigrain Flour",
+            "Buckwheat Flour", "Almond Flour", "Coconut Flour", "Semolina",
+            "Baking Powder", "Yeast", "Cornstarch"
+          ],
+          exploreLinks: [
+            "Wheat Flour near me", "Rice Flour near me", "Besan near me",
+            "Maida near me", "Sooji near me", "Ragi Flour near me", "Corn Flour near me",
+            "Multigrain Flour near me", "Baking Powder near me", "Yeast near me"
+          ]
+        },
+        {
+          id: "pulses",
+          name: "Pulses",
+          description: "Nutritious pulses and lentils for healthy meals",
+          sidebarCategories: [
+            "All Pulses", "Toor Dal", "Moong Dal", "Chana Dal", "Masoor Dal",
+            "Urad Dal", "Rajma", "Chickpeas", "Black Eyed Peas", "Green Peas",
+            "Soybeans", "Kidney Beans", "Whole Pulses", "Split Pulses",
+            "Organic Pulses", "Mixed Dal"
+          ],
+          exploreLinks: [
+            "Toor Dal near me", "Moong Dal near me", "Chana Dal near me",
+            "Masoor Dal near me", "Rajma near me", "Chickpeas near me",
+            "Urad Dal near me", "Kidney Beans near me", "Green Peas near me",
+            "Black Eyed Peas near me", "Soybeans near me"
+          ]
+        },
+        {
+          id: "dry-fruits-nuts",
+          name: "Dry Fruits & Nuts",
+          description: "Premium quality dry fruits and nuts",
+          sidebarCategories: [
+            "All Dry Fruits", "Almonds", "Cashews", "Walnuts", "Pistachios",
+            "Raisins", "Dates", "Figs", "Apricots", "Prunes", "Hazelnuts",
+            "Macadamia", "Pecans", "Pine Nuts", "Melon Seeds", "Sunflower Seeds"
+          ],
+          exploreLinks: [
+            "Almonds near me", "Cashews near me", "Walnuts near me", "Pistachios near me",
+            "Raisins near me", "Dates near me", "Figs near me", "Apricots near me",
+            "Hazelnuts near me", "Macadamia near me", "Melon Seeds near me"
+          ]
+        },
+        {
+          id: "rice-products",
+          name: "Rice & Rice Products",
+          description: "Various types of rice and rice-based products",
+          sidebarCategories: [
+            "All Rice", "Basmati Rice", "Brown Rice", "Jasmine Rice", "Sona Masoori",
+            "Poha", "Murmura", "Rice Flour", "Rice Bran", "Rice Flakes",
+            "Wild Rice", "Red Rice", "Black Rice", "Parboiled Rice", "Organic Rice"
+          ],
+          exploreLinks: [
+            "Basmati Rice near me", "Brown Rice near me", "Sona Masoori near me",
+            "Poha near me", "Murmura near me", "Rice Flour near me", "Wild Rice near me",
+            "Red Rice near me", "Black Rice near me", "Parboiled Rice near me"
+          ]
+        },
+        {
+          id: "fish-seafood",
+          name: "Fish, Prawns & Seafood",
+          description: "Fresh seafood and fish products",
+          sidebarCategories: [
+            "All Seafood", "Fresh Fish", "Prawns", "Shrimp", "Crabs", "Lobster",
+            "Squid", "Octopus", "Mussels", "Oysters", "Clams", "Fish Fillets",
+            "Smoked Fish", "Frozen Seafood", "Marinated Seafood"
+          ],
+          exploreLinks: [
+            "Fish near me", "Prawns near me", "Shrimp near me", "Crabs near me",
+            "Lobster near me", "Squid near me", "Octopus near me", "Mussels near me",
+            "Oysters near me", "Fish Fillets near me", "Smoked Fish near me"
+          ]
+        },
+        {
+          id: "mutton-duck-lamb",
+          name: "Mutton, Duck & Lamb",
+          description: "Premium quality meat products",
+          sidebarCategories: [
+            "All Meat", "Mutton", "Lamb", "Duck", "Goat Meat", "Veal",
+            "Pork", "Bacon", "Sausages", "Ham", "Mince Meat", "Ribs",
+            "Steaks", "Organ Meats", "Marinated Meat", "Smoked Meat"
+          ],
+          exploreLinks: [
+            "Mutton near me", "Lamb near me", "Duck near me", "Goat Meat near me",
+            "Pork near me", "Bacon near me", "Sausages near me", "Ham near me",
+            "Mince Meat near me", "Steaks near me", "Ribs near me"
+          ]
+        },
+        {
+          id: "tea-coffee",
+          name: "Tea & Coffee",
+          description: "Premium tea leaves and coffee beans",
+          sidebarCategories: [
+            "All Beverages", "Green Tea", "Black Tea", "Herbal Tea", "Coffee Beans",
+            "Instant Coffee", "Tea Bags", "Masala Chai", "Decaf Coffee", "Earl Grey",
+            "Chamomile Tea", "Oolong Tea", "White Tea", "Coffee Powder", "Specialty Coffee"
+          ],
+          exploreLinks: [
+            "Green Tea near me", "Black Tea near me", "Coffee Beans near me",
+            "Instant Coffee near me", "Tea Bags near me", "Masala Chai near me",
+            "Decaf Coffee near me", "Herbal Tea near me", "Coffee Powder near me"
+          ]
+        }
+      ],
+      products: [
+        // Fruits & Vegetables (30 products)
+        {
+          id: 1,
+          name: "Fresh Organic Tomatoes",
+          category: "fruits-vegetables",
+          subcategory: "Tomato",
+          price: 45,
+          originalPrice: 55,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=400",
+          rating: 4.2,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-01",
+          description: "Fresh organic tomatoes from local farms"
+        },
+        {
+          id: 2,
+          name: "Premium Red Onions",
+          category: "fruits-vegetables",
+          subcategory: "Onion",
+          price: 30,
+          originalPrice: 35,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?w=400",
+          rating: 4.0,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-05",
+          description: "Premium quality onions"
+        },
+        {
+          id: 3,
+          name: "Fresh Potatoes",
+          category: "fruits-vegetables",
+          subcategory: "Potato",
+          price: 25,
+          originalPrice: 30,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400",
+          rating: 4.3,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-03",
+          description: "Fresh farm potatoes"
+        },
+        {
+          id: 4,
+          name: "Fresh Spinach Leaves",
+          category: "fruits-vegetables",
+          subcategory: "Leafy Vegetables",
+          price: 20,
+          originalPrice: 25,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-10",
+          description: "Organic fresh spinach leaves"
+        },
+        {
+          id: 5,
+          name: "Kashmiri Apples",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 120,
+          originalPrice: 140,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-08",
+          description: "Premium Kashmiri apples"
+        },
+        {
+          id: 6,
+          name: "Fresh Bananas",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 40,
+          originalPrice: 45,
+          size: "1 dozen",
+          image: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400",
+          rating: 4.0,
+          farmerRating: 4.2,
+          dateAdded: "2024-03-15",
+          description: "Fresh ripe bananas"
+        },
+        {
+          id: 7,
+          name: "Broccoli Florets",
+          category: "fruits-vegetables",
+          subcategory: "Exotic Vegetables",
+          price: 80,
+          originalPrice: 90,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1518568407275-d0fbf2f3d234?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-12",
+          description: "Fresh broccoli florets"
+        },
+        {
+          id: 8,
+          name: "Fresh Carrots",
+          category: "fruits-vegetables",
+          subcategory: "Root Vegetables",
+          price: 35,
+          originalPrice: 40,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598170845058-78131a90f4bf?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-07",
+          description: "Fresh organic carrots"
+        },
+        {
+          id: 9,
+          name: "Capsicum Mix",
+          category: "fruits-vegetables",
+          subcategory: "Exotic Vegetables",
+          price: 70,
+          originalPrice: 80,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-09",
+          description: "Mixed color capsicum"
+        },
+        {
+          id: 10,
+          name: "Fresh Lemons",
+          category: "fruits-vegetables",
+          subcategory: "Fruits",
+          price: 25,
+          originalPrice: 30,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=400",
+          rating: 4.1,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-14",
+          description: "Fresh juicy lemons"
+        },
+
+        // Dairy Products (15 products)
+        {
+          id: 11,
+          name: "Fresh Cow Milk",
+          category: "dairy",
+          subcategory: "Milk",
+          price: 60,
+          originalPrice: 65,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-12",
+          description: "Fresh pasteurized milk"
+        },
+        {
+          id: 12,
+          name: "Fresh Paneer",
+          category: "dairy",
+          subcategory: "Paneer",
+          price: 280,
+          originalPrice: 300,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924888289-1c6c5864813f?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-11",
+          description: "Fresh homemade paneer"
+        },
+        {
+          id: 13,
+          name: "Amul Butter",
+          category: "dairy",
+          subcategory: "Butter",
+          price: 550,
+          originalPrice: 600,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-09",
+          description: "Pure white butter"
+        },
+        {
+          id: 14,
+          name: "Greek Yogurt",
+          category: "dairy",
+          subcategory: "Curd/Yogurt",
+          price: 180,
+          originalPrice: 200,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1567306301408-9b74779a11af?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-13",
+          description: "Premium Greek yogurt"
+        },
+        {
+          id: 15,
+          name: "Fresh Cream",
+          category: "dairy",
+          subcategory: "Cream",
+          price: 120,
+          originalPrice: 140,
+          size: "500 ml",
+          image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Fresh dairy cream"
+        },
+        {
+          id: 16,
+          name: "Desi Ghee",
+          category: "dairy",
+          subcategory: "Ghee",
+          price: 650,
+          originalPrice: 700,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1565700096057-b0936ac9c0eb?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-06",
+          description: "Pure desi ghee"
+        },
+        {
+          id: 17,
+          name: "Mozzarella Cheese",
+          category: "dairy",
+          subcategory: "Cheese",
+          price: 320,
+          originalPrice: 350,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-10",
+          description: "Fresh mozzarella cheese"
+        },
+
+        // Masala, Salt & Sugar (10 products)
+        {
+          id: 18,
+          name: "Turmeric Powder",
+          category: "masala-salt-sugar",
+          subcategory: "Turmeric",
+          price: 150,
+          originalPrice: 170,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-07",
+          description: "Pure turmeric powder"
+        },
+        {
+          id: 19,
+          name: "Cane Sugar",
+          category: "masala-salt-sugar",
+          subcategory: "Sugar",
+          price: 45,
+          originalPrice: 50,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1629380526489-9cd964b9c3f7?w=400",
+          rating: 4.1,
+          farmerRating: 4.3,
+          dateAdded: "2024-03-06",
+          description: "Pure cane sugar"
+        },
+        {
+          id: 20,
+          name: "Rock Salt",
+          category: "masala-salt-sugar",
+          subcategory: "Salt",
+          price: 40,
+          originalPrice: 45,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1584735175315-9d7f8f8f9c8b?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-05",
+          description: "Natural rock salt"
+        },
+        {
+          id: 21,
+          name: "Cumin Seeds",
+          category: "masala-salt-sugar",
+          subcategory: "Cumin",
+          price: 120,
+          originalPrice: 135,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1596040033221-a3822d5c43e1?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Premium cumin seeds"
+        },
+        {
+          id: 22,
+          name: "Coriander Powder",
+          category: "masala-salt-sugar",
+          subcategory: "Coriander",
+          price: 110,
+          originalPrice: 125,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1596040033221-a3822d5c43e1?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-04",
+          description: "Fresh coriander powder"
+        },
+
+        // Chicken & Eggs (10 products)
+        {
+          id: 23,
+          name: "Farm Fresh Eggs",
+          category: "chicken-eggs",
+          subcategory: "Eggs",
+          price: 90,
+          originalPrice: 100,
+          size: "12 pieces",
+          image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-13",
+          description: "Farm fresh eggs"
+        },
+        {
+          id: 24,
+          name: "Chicken Breast",
+          category: "chicken-eggs",
+          subcategory: "Chicken Breast",
+          price: 350,
+          originalPrice: 380,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-14",
+          description: "Boneless chicken breast"
+        },
+        {
+          id: 25,
+          name: "Chicken Legs",
+          category: "chicken-eggs",
+          subcategory: "Chicken Legs",
+          price: 280,
+          originalPrice: 300,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-11",
+          description: "Fresh chicken legs"
+        },
+        {
+          id: 26,
+          name: "Chicken Wings",
+          category: "chicken-eggs",
+          subcategory: "Chicken Wings",
+          price: 240,
+          originalPrice: 260,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-09",
+          description: "Fresh chicken wings"
+        },
+        {
+          id: 27,
+          name: "Chicken Mince",
+          category: "chicken-eggs",
+          subcategory: "Chicken Mince",
+          price: 320,
+          originalPrice: 350,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1604503468506-66f13e1f9c80?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-10",
+          description: "Fresh chicken mince"
+        },
+
+        // Edible Oils (8 products)
+        {
+          id: 28,
+          name: "Sunflower Oil",
+          category: "edible-oils",
+          subcategory: "Sunflower Oil",
+          price: 180,
+          originalPrice: 200,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-04",
+          description: "Refined sunflower oil"
+        },
+        {
+          id: 29,
+          name: "Extra Virgin Olive Oil",
+          category: "edible-oils",
+          subcategory: "Olive Oil",
+          price: 450,
+          originalPrice: 500,
+          size: "500 ml",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-02",
+          description: "Extra virgin olive oil"
+        },
+        {
+          id: 30,
+          name: "Coconut Oil",
+          category: "edible-oils",
+          subcategory: "Coconut Oil",
+          price: 250,
+          originalPrice: 280,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-07",
+          description: "Cold pressed coconut oil"
+        },
+        {
+          id: 31,
+          name: "Mustard Oil",
+          category: "edible-oils",
+          subcategory: "Mustard Oil",
+          price: 160,
+          originalPrice: 180,
+          size: "1 liter",
+          image: "https://images.unsplash.com/photo-1533050487297-09b450131914?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-05",
+          description: "Pure mustard oil"
+        },
+
+        // Flours (8 products)
+        {
+          id: 32,
+          name: "Whole Wheat Flour",
+          category: "flours",
+          subcategory: "Wheat Flour",
+          price: 50,
+          originalPrice: 55,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-06",
+          description: "Fresh whole wheat flour"
+        },
+        {
+          id: 33,
+          name: "Besan (Gram Flour)",
+          category: "flours",
+          subcategory: "Besan",
+          price: 70,
+          originalPrice: 80,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-08",
+          description: "Pure gram flour"
+        },
+        {
+          id: 34,
+          name: "Maida (All Purpose Flour)",
+          category: "flours",
+          subcategory: "Maida",
+          price: 45,
+          originalPrice: 50,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=400",
+          rating: 4.2,
+          farmerRating: 4.4,
+          dateAdded: "2024-03-07",
+          description: "Fine all purpose flour"
+        },
+
+        // Pulses (8 products)
+        {
+          id: 35,
+          name: "Toor Dal",
+          category: "pulses",
+          subcategory: "Toor Dal",
+          price: 120,
+          originalPrice: 135,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-05",
+          description: "Premium quality toor dal"
+        },
+        {
+          id: 36,
+          name: "Moong Dal",
+          category: "pulses",
+          subcategory: "Moong Dal",
+          price: 110,
+          originalPrice: 125,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.3,
+          farmerRating: 4.5,
+          dateAdded: "2024-03-06",
+          description: "Yellow moong dal"
+        },
+        {
+          id: 37,
+          name: "Rajma (Kidney Beans)",
+          category: "pulses",
+          subcategory: "Rajma",
+          price: 130,
+          originalPrice: 145,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-08",
+          description: "Premium kidney beans"
+        },
+
+        // Dry Fruits & Nuts (10 products)
+        {
+          id: 38,
+          name: "California Almonds",
+          category: "dry-fruits-nuts",
+          subcategory: "Almonds",
+          price: 850,
+          originalPrice: 900,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1555950631-6092c3c91ec8?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-03",
+          description: "Premium California almonds"
+        },
+        {
+          id: 39,
+          name: "Kaju (Cashews)",
+          category: "dry-fruits-nuts",
+          subcategory: "Cashews",
+          price: 950,
+          originalPrice: 1000,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-04",
+          description: "Premium quality cashews"
+        },
+        {
+          id: 40,
+          name: "Walnuts",
+          category: "dry-fruits-nuts",
+          subcategory: "Walnuts",
+          price: 750,
+          originalPrice: 800,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-05",
+          description: "Fresh walnuts"
+        },
+        {
+          id: 41,
+          name: "Pistachios",
+          category: "dry-fruits-nuts",
+          subcategory: "Pistachios",
+          price: 900,
+          originalPrice: 950,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1590958657326-3c8d6d69e5c9?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-02",
+          description: "Premium pistachios"
+        },
+
+        // Rice & Rice Products (8 products)
+        {
+          id: 42,
+          name: "Basmati Rice",
+          category: "rice-products",
+          subcategory: "Basmati Rice",
+          price: 120,
+          originalPrice: 135,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-04",
+          description: "Premium basmati rice"
+        },
+        {
+          id: 43,
+          name: "Brown Rice",
+          category: "rice-products",
+          subcategory: "Brown Rice",
+          price: 100,
+          originalPrice: 115,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-05",
+          description: "Healthy brown rice"
+        },
+
+        // Fish & Seafood (8 products)
+        {
+          id: 44,
+          name: "Fresh Pomfret",
+          category: "fish-seafood",
+          subcategory: "Fresh Fish",
+          price: 450,
+          originalPrice: 500,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-10",
+          description: "Fresh pomfret fish"
+        },
+        {
+          id: 45,
+          name: "Fresh Prawns",
+          category: "fish-seafood",
+          subcategory: "Prawns",
+          price: 550,
+          originalPrice: 600,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=400",
+          rating: 4.6,
+          farmerRating: 4.8,
+          dateAdded: "2024-03-11",
+          description: "Fresh jumbo prawns"
+        },
+
+        // Mutton, Duck & Lamb (8 products)
+        {
+          id: 46,
+          name: "Fresh Mutton",
+          category: "mutton-duck-lamb",
+          subcategory: "Mutton",
+          price: 700,
+          originalPrice: 750,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-09",
+          description: "Fresh mutton"
+        },
+        {
+          id: 47,
+          name: "Fresh Duck",
+          category: "mutton-duck-lamb",
+          subcategory: "Duck",
+          price: 650,
+          originalPrice: 700,
+          size: "1 kg",
+          image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400",
+          rating: 4.4,
+          farmerRating: 4.6,
+          dateAdded: "2024-03-08",
+          description: "Fresh duck meat"
+        },
+
+        // Tea & Coffee (8 products)
+        {
+          id: 48,
+          name: "Darjeeling Tea",
+          category: "tea-coffee",
+          subcategory: "Black Tea",
+          price: 350,
+          originalPrice: 400,
+          size: "250 gm",
+          image: "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=400",
+          rating: 4.7,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-04",
+          description: "Premium Darjeeling tea"
+        },
+        {
+          id: 49,
+          name: "Arabica Coffee Beans",
+          category: "tea-coffee",
+          subcategory: "Coffee Beans",
+          price: 850,
+          originalPrice: 900,
+          size: "500 gm",
+          image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400",
+          rating: 4.8,
+          farmerRating: 4.9,
+          dateAdded: "2024-03-03",
+          description: "Premium Arabica coffee beans"
+        },
+        {
+          id: 50,
+          name: "Green Tea",
+          category: "tea-coffee",
+          subcategory: "Green Tea",
+          price: 280,
+          originalPrice: 320,
+          size: "250 gm",
+          image: "https://images.unsplash.com/photo-1561047029-3000c68339ca?w=400",
+          rating: 4.5,
+          farmerRating: 4.7,
+          dateAdded: "2024-03-06",
+          description: "Premium green tea leaves"
+        }
+      ]
+    };
+
+    // Indian cities data
+    const indianCities = [
+      "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur",
+      "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara",
+      "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Kalyan-Dombivli", "Vasai-Virar", "Varanasi",
+      "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Allahabad", "Ranchi", "Howrah", "Coimbatore", "Jabalpur",
+      "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli-Dharwad"
+    ];
+
+    // Populate location list
+    const locationList = document.getElementById('locationList');
+    indianCities.forEach(city => {
+      const locationItem = document.createElement('div');
+      locationItem.className = 'location-item';
+      locationItem.textContent = city;
+      locationItem.addEventListener('click', () => {
+        document.querySelector('.location-select').innerHTML = `${city} <svg class="chevron-down" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        document.getElementById('locationPopup').classList.remove('active');
+      });
+      locationList.appendChild(locationItem);
+    });
+
+    // Location popup functionality
+    document.getElementById('locationSelect').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.add('active');
+    });
+
+    document.getElementById('locationPopupClose').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.remove('active');
+    });
+
+    // Close popup when clicking outside
+    document.getElementById('locationPopup').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('locationPopup')) {
+        document.getElementById('locationPopup').classList.remove('active');
+      }
+    });
+
+    // Hero section auto-change functionality
+    const heroTabs = document.querySelectorAll('.hero-tab');
+    const heroSection = document.getElementById('heroSection');
+    const heroHeading = document.getElementById('heroHeading');
+    const heroSubheading = document.getElementById('heroSubheading');
+
+    // Authentication state
+    let isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+
+    function requireAuth() {
+      if (!isLoggedIn) {
+        window.location.href = "authentication.html";
+        return false;
+      }
+      return true;
+    }
+
+    const heroData = {
+      restaurant: {
+        heading: "All your restaurant needs<br>delivered instantly",
+        subheading: "20+ categories • 4000+ products",
+        class: "hero-restaurant"
+      },
+      retail: {
+        heading: "Retail supplies for your business<br>with quality assurance",
+        subheading: "Fresh produce • Competitive prices • Reliable delivery",
+        class: "hero-retail"
+      },
+      supply: {
+        heading: "End-to-end supply chain solutions<br>for the food industry",
+        subheading: "From farm to fork • Technology-driven • Sustainable",
+        class: "hero-supply"
+      }
+    };
+
+    let currentHeroTab = 0;
+
+    function changeHeroTab(tabIndex) {
+      heroTabs.forEach(tab => tab.classList.remove('active'));
+      heroTabs[tabIndex].classList.add('active');
+
+      const tabData = heroData[heroTabs[tabIndex].dataset.tab];
+      heroHeading.innerHTML = tabData.heading;
+      heroSubheading.textContent = tabData.subheading;
+
+      // Remove all hero classes and add the current one
+      heroSection.classList.remove('hero-restaurant', 'hero-retail', 'hero-supply');
+      heroSection.classList.add(tabData.class);
+    }
+
+    // Auto-rotate hero tabs every 2 seconds
+    setInterval(() => {
+      currentHeroTab = (currentHeroTab + 1) % heroTabs.length;
+      changeHeroTab(currentHeroTab);
+    }, 4000);
+
+    // Manual tab selection
+    heroTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        currentHeroTab = index;
+        changeHeroTab(index);
+      });
+    });
+
+    // Quality section data
+    const qualityData = {
+      farm: {
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932&auto=format&fit=crop",
+        benefits: ["Pan India farm network", "No middleman", "Sorted & graded produce"]
+      },
+      "food-park": {
+        image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=2070&auto=format&fit=crop",
+        benefits: ["Data-backed menu innovation", "Automated facilities", "Uniform taste & quality"]
+      },
+      warehouse: {
+        image: "https://images.unsplash.com/photo-1586528116314-48b8905f9635?q=80&w=2070&auto=format&fit=crop",
+        benefits: ["Temperature-controlled storage", "Efficient inventory management", "Pest-free environment"]
+      },
+      frozen: {
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1974&auto=format&fit=crop",
+        benefits: ["End-to-end cold-chain integrity", "Multi-point quality inspections", "Temperature-sensitive alarms"]
+      }
+    };
+
+    const qualityTabs = document.querySelectorAll('.quality-tab');
+    const displayImg = document.getElementById('qualityDisplayImg');
+    const benefitList = document.getElementById('benefitList');
+    let currentQualityStep = 0;
+    let qualityInterval;
+
+    function updateQualitySection(stepId) {
+      const data = qualityData[stepId];
+
+      // Update image with fade effect
+      displayImg.style.opacity = '0';
+      setTimeout(() => {
+        displayImg.src = data.image;
+        displayImg.style.opacity = '1';
+      }, 300);
+
+      // Update benefits
+      benefitList.innerHTML = data.benefits.map((benefit, index) => `
+        <li class="benefit-item">
+          <span class="benefit-num">0${index + 1}</span> ${benefit}
+        </li>
+      `).join('');
+
+      // Update active state
+      qualityTabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.step === stepId);
+      });
+    }
+
+    function startQualityAutoPlay() {
+      qualityInterval = setInterval(() => {
+        currentQualityStep = (currentQualityStep + 1) % qualityTabs.length;
+        const stepId = qualityTabs[currentQualityStep].dataset.step;
+        updateQualitySection(stepId);
+      }, 5000);
+    }
+
+    qualityTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        clearInterval(qualityInterval);
+        currentQualityStep = index;
+        updateQualitySection(tab.dataset.step);
+        startQualityAutoPlay();
+      });
+    });
+
+    // Testimonial Slider Logic
+    const sliderPos = { farmer: 0, buyer: 0 };
+    const sliderIntervals = { farmer: null, buyer: null };
+
+    function scrollTestimonials(type, direction) {
+      const track = document.getElementById(`${type}Track`);
+      if (!track) return;
+
+      const cards = track.querySelectorAll('.testimonial-card-v2');
+      if (cards.length === 0) return;
+
+      const cardStyle = window.getComputedStyle(cards[0]);
+      const cardWidth = cards[0].offsetWidth + parseFloat(cardStyle.marginRight || 0) + 25; // 25 is gap from flex
+      const containerWidth = track.parentElement.offsetWidth;
+      const visibleCards = Math.max(1, Math.floor(containerWidth / (cards[0].offsetWidth + 25)));
+      const maxScroll = Math.max(0, cards.length - visibleCards);
+
+      sliderPos[type] += direction;
+
+      if (sliderPos[type] < 0) sliderPos[type] = maxScroll;
+      if (sliderPos[type] > maxScroll) sliderPos[type] = 0;
+
+      track.style.transform = `translateX(-${sliderPos[type] * cardWidth}px)`;
+    }
+
+    function startAutoSlider(type) {
+      if (sliderIntervals[type]) return;
+      sliderIntervals[type] = setInterval(() => {
+        scrollTestimonials(type, 1);
+      }, 4000); // Swaps every 4 seconds for better readability
+    }
+
+    function pauseSlider(type) {
+      clearInterval(sliderIntervals[type]);
+      sliderIntervals[type] = null;
+    }
+
+    function resumeSlider(type) {
+      startAutoSlider(type);
+    }
+
+    // Initialize auto-sliding
+    startAutoSlider('farmer');
+    startAutoSlider('buyer');
+
+    // Initialize sliders on resize
+    window.addEventListener('resize', () => {
+      scrollTestimonials('farmer', 0);
+      scrollTestimonials('buyer', 0);
+    });
+
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const item = question.parentNode;
+        item.classList.toggle('active');
+      });
+    });
+
+    // FAQ categories interaction
+    document.querySelectorAll('.faq-category').forEach(category => {
+      category.addEventListener('click', () => {
+        document.querySelectorAll('.faq-category').forEach(c => {
+          c.classList.remove('active');
+        });
+        category.classList.add('active');
+      });
+    });
+
+    // Carousel functionality
+    const carouselTrack = document.querySelector('.carousel-track');
+    const carouselDots = document.querySelectorAll('.carousel-dot');
+    let currentSlide = 0;
+
+    function updateCarousel() {
+      carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      carouselDots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    carouselDots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentSlide = index;
+        updateCarousel();
+      });
+    });
+
+    // Auto-advance carousel
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % carouselDots.length;
+      updateCarousel();
+    }, 5000);
+
+    // ============================================
+    // UPDATED NAVIGATION FUNCTIONS - ACTUAL REDIRECT
+    // ============================================
+
+    // Function to go to catalog page
+    function goToCatalog(category = null) {
+      // Redirect to catalog.html with category parameter if provided
+      if (category) {
+        window.location.href = `catalog.html?category=${category}`;
+      } else {
+        window.location.href = 'catalog.html';
+      }
+    }
+
+    // Function to go to specific category
+    function goToCategory(categoryId) {
+      if (!requireAuth()) return;
+      goToCatalog(categoryId);
+    }
+
+    // Function to create product card
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-image">
+          <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'">
+        </div>
+        <div class="product-info">
+          <div class="product-name">${product.name}</div>
+          <div class="product-size">${product.size}</div>
+          <div class="product-price">₹${product.price}</div>
+          <button class="add-to-cart" onclick="addToCart(${product.id})">ADD +</button>
+        </div>
+      `;
+      return card;
+    }
+
+    // Function to populate products in sections
+    function populateProducts() {
+      // Fruits & Vegetables section
+      const fruitsVegetablesGrid = document.getElementById('fruitsVegetablesGrid');
+      const fruitsVegetablesProducts = productsData.products.filter(p => p.category === 'fruits-vegetables').slice(0, 4);
+      fruitsVegetablesProducts.forEach(product => {
+        fruitsVegetablesGrid.appendChild(createProductCard(product));
+      });
+
+      // Dairy section
+      const dairyGrid = document.getElementById('dairyGrid');
+      const dairyProducts = productsData.products.filter(p => p.category === 'dairy').slice(0, 4);
+      dairyProducts.forEach(product => {
+        dairyGrid.appendChild(createProductCard(product));
+      });
+
+      // Chicken & Eggs section
+      const chickenEggsGrid = document.getElementById('chickenEggsGrid');
+      const chickenEggsProducts = productsData.products.filter(p => p.category === 'chicken-eggs').slice(0, 4);
+      chickenEggsProducts.forEach(product => {
+        chickenEggsGrid.appendChild(createProductCard(product));
+      });
+    }
+
+    // Function to add to cart
+    function addToCart(productId) {
+      if (!requireAuth()) return;
+
+      const product = productsData.products.find(p => p.id === productId);
+      if (product) {
+        alert(`Added ${product.name} to cart!`);
+        // In a real app, you would update cart state here
+      }
+    }
+
+    // Auth Helper Functions
+    function checkAuth() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      const authButtons = document.getElementById('authButtons');
+      const userProfile = document.getElementById('userProfile');
+
+      if (isLoggedIn) {
+        if (authButtons) authButtons.style.display = 'none';
+        if (userProfile) userProfile.style.display = 'flex';
+
+        const userData = localStorage.getItem('user') || localStorage.getItem('currentUser');
+        if (userData) {
+          const user = JSON.parse(userData);
+          document.getElementById('headerUserName').textContent = user.full_name || 'User';
+          document.getElementById('headerUserRole').textContent = (user.roles && user.roles.length > 0) ? user.roles[0] : 'Member';
+          document.getElementById('userAvatarBtn').textContent = (user.full_name || 'U').charAt(0).toUpperCase();
+        }
+      } else {
+        if (authButtons) authButtons.style.display = 'block';
+        if (userProfile) userProfile.style.display = 'none';
+      }
+    }
+
+    function requireAuth() {
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      if (!isLoggedIn) {
+        window.location.href = 'authentication.html';
+        return false;
+      }
+      return true;
+    }
+
+    function goToDashboard() {
+      const userData = localStorage.getItem('user') || localStorage.getItem('currentUser');
+      if (userData) {
+        const user = JSON.parse(userData);
+        if (user.roles && user.roles.includes('farmer')) {
+          window.location.href = 'farmerpage.html';
+        } else {
+          window.location.href = 'buypage.html';
+        }
+      } else {
+        window.location.href = 'buypage.html';
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      localStorage.setItem('isLoggedIn', 'false');
+      window.location.href = 'index.html';
+    }
+
+    // Toggle user menu
+    const userAvatarBtn = document.getElementById('userAvatarBtn');
+    const userMenu = document.getElementById('userMenu');
+    if (userAvatarBtn) {
+      userAvatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userMenu.classList.toggle('active');
+      });
+    }
+
+    document.addEventListener('click', () => {
+      if (userMenu) userMenu.classList.remove('active');
+    });
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      populateProducts();
+    });
+  </script>
+
+</body>
+
+</html>

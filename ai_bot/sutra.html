@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Support & Assistance - Official Smart Helpdesk</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-green: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --neutral-950: #0f172a;
+            --neutral-900: #111827;
+            --neutral-800: #1f2937;
+            --neutral-700: #374151;
+            --neutral-600: #4b5563;
+            --neutral-500: #6b7280;
+            --neutral-400: #9ca3af;
+            --neutral-300: #d1d5db;
+            --neutral-200: #e5e7eb;
+            --neutral-100: #f3f4f6;
+            --neutral-50: #f9fafb;
+            --bg-dark: linear-gradient(135deg, #0f172a 0%, #1a1a2e 50%, #16213e 100%);
+            --bg-light: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--neutral-950);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            animation: pageEnter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ PAGE 1: LANGUAGE SELECTION ============ */
+        #language-page {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+            padding: 3rem;
+        }
+
+        #language-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 50px); }
+        }
+
+        .language-section {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #14b8a6 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+            color: #ffffff;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .tagline h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-light) 50%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .tagline p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .language-cards {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .language-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .language-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(16, 185, 129, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .language-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform var(--transition-base);
+        }
+
+        .language-card:hover .language-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .language-card h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .language-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        .footer-language {
+            position: absolute;
+            bottom: 1.5rem;
+            text-align: center;
+            width: 100%;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            font-weight: 300;
+            z-index: 1;
+        }
+
+        /* ============ PAGE 2: CHATBOT PAGE ============ */
+        #chatbot-page {
+            background: #f9fafb;
+            color: var(--neutral-950);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: #ffffff;
+            border-bottom: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-sm);
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #14b8a6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-logo-icon i {
+            color: #ffffff;
+            font-size: 22px;
+        }
+
+        .header-logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-green), #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .header-btn {
+            background: none;
+            border: none;
+            color: var(--neutral-700);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .header-btn:hover {
+            color: var(--primary-green);
+            background: var(--primary-light);
+        }
+
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), rgba(16, 185, 129, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px solid var(--neutral-200);
+            transition: var(--transition-fast);
+        }
+
+        .profile-icon:hover {
+            border-color: var(--primary-green);
+            background: var(--primary-light);
+        }
+
+        .profile-icon i {
+            color: var(--primary-green);
+            font-size: 18px;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            gap: 0;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #ffffff;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+            display: none;
+            flex-direction: column;
+            z-index: 5;
+            overflow-y: auto;
+            border-right: 1px solid var(--neutral-200);
+        }
+
+        .sidebar.active {
+            display: flex;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neutral-500);
+        }
+
+        .menu-section {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            color: var(--neutral-700);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+            border-left: 3px solid transparent;
+            gap: 1rem;
+            margin: 0 0.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .menu-section:hover {
+            background: var(--primary-light);
+            border-left-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .menu-section i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-section.active {
+            background: var(--primary-light);
+            border-left-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f9fafb;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            background: #ffffff;
+            border-bottom: 1px solid var(--neutral-200);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .chat-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--neutral-950);
+            margin-bottom: 0.25rem;
+        }
+
+        .chat-header p {
+            font-size: 0.85rem;
+            color: var(--neutral-500);
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            animation: messageSlide 0.4s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bot-message {
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .message-bubble {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            max-width: 65%;
+            word-wrap: break-word;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bot-message .message-bubble {
+            background: #ffffff;
+            color: var(--neutral-950);
+            border: 1px solid var(--neutral-200);
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-message .message-bubble {
+            background: linear-gradient(135deg, var(--primary-green) 0%, #14b8a6 100%);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+        }
+
+        .bot-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 16px;
+            color: #ffffff;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-title {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--neutral-950);
+            font-size: 1.1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 24px;
+            background: var(--neutral-100);
+            border: 2px solid var(--neutral-200);
+            color: var(--neutral-700);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-size: 0.95rem;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-green);
+            background: var(--primary-light);
+            color: var(--primary-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, var(--primary-green), #14b8a6);
+            border-color: var(--primary-green);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .chat-input-container {
+            padding: 1rem 2rem;
+            background: #ffffff;
+            border-top: 1px solid var(--neutral-200);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            border-radius: 24px;
+            border: 1px solid var(--neutral-200);
+            font-size: 1rem;
+            transition: var(--transition-fast);
+            background: var(--neutral-100);
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-green), #14b8a6);
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            font-size: 1.1rem;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(16, 185, 129, 0.4);
+        }
+
+        .answer-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .answer-section h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .answer-section p {
+            color: var(--neutral-600);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .answer-section ul {
+            margin-left: 1.5rem;
+            color: var(--neutral-600);
+            line-height: 1.8;
+        }
+
+        .answer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-chat {
+            padding: 1.5rem 2rem;
+            background: #ffffff;
+            border-top: 1px solid var(--neutral-200);
+            text-align: center;
+            color: var(--neutral-600);
+            font-size: 0.8rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--neutral-300);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neutral-400);
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+
+            .language-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tagline h1 {
+                font-size: 2rem;
+            }
+
+            .chat-container {
+                padding: 1rem;
+            }
+
+            .message-bubble {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Language Selection -->
+    <div id="language-page" class="page active">
+        <div class="language-section">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="logo-text">Govt. Agri Assist</div>
+            </div>
+            
+            <div class="tagline">
+                <h1>Farmer Support & Assistance</h1>
+                <p>Official Smart Helpdesk — Empowering Indian Farmers with Modern Knowledge</p>
+            </div>
+            
+            <div class="language-cards">
+                <div class="language-card" id="english-card">
+                    <div class="language-icon">🇺🇸</div>
+                    <h3>English</h3>
+                    <p>Get started in English</p>
+                </div>
+                
+                <div class="language-card" id="hindi-card">
+                    <div class="language-icon">🇮🇳</div>
+                    <h3>हिंदी</h3>
+                    <p>हिंदी में शुरुआत करें</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-language">
+            Empowering Indian Farmers with Modern Knowledge — 2026
+        </div>
+    </div>
+    
+    <!-- Page 2: Chatbot -->
+    <div id="chatbot-page" class="page">
+        <div class="header">
+            <div class="header-logo">
+                <div class="header-logo-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="header-logo-text">Govt. Agri Assist</div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="header-btn help-btn"><i class="fas fa-question-circle"></i> Help</button>
+                <button class="header-btn language-btn"><i class="fas fa-globe"></i> Language</button>
+                <div class="profile-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">Menu</div>
+                <a href="#" class="menu-section active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-leaf"></i>
+                    <span>Farming Techniques</span>
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Government Schemes</span>
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Training Support</span>
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>Subsidies</span>
+                </a>
+                <a href="#" class="menu-section">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Loans & Finance</span>
+                </a>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h3>Farm Assistant</h3>
+                    <p>Guided support for Indian farmers</p>
+                </div>
+                
+                <div class="chat-container" id="chat-container"></div>
+                
+                <div class="chat-input-container">
+                    <input 
+                        type="text" 
+                        class="chat-input" 
+                        id="chat-input" 
+                        placeholder="Type your question here..."
+                    >
+                    <button class="send-btn" id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-chat">
+            Farmer Assistance Bot – Government of India Supported Agricultural Information Platform<br>
+            © 2026. All rights reserved.
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CHATBOT DATA STRUCTURE
+        // ============================================
+        
+        const CHATBOT_DATA = {
+            states: ['Punjab', 'Maharashtra', 'Uttar Pradesh', 'Karnataka', 'Tamil Nadu', 'Gujarat', 'Rajasthan', 'Madhya Pradesh', 'West Bengal', 'Bihar'],
+            crops: ['Wheat', 'Rice', 'Cotton', 'Sugarcane', 'Corn', 'Soybean', 'Pulses', 'Vegetables', 'Fruits', 'Spices'],
+            farmSizes: ['Small (0-2 hectares)', 'Medium (2-10 hectares)', 'Large (10+ hectares)'],
+            categories: [
+                { id: 'farming-techniques', name: 'Farming Techniques', icon: 'fas fa-leaf' },
+                { id: 'schemes', name: 'Government Schemes', icon: 'fas fa-file-contract' },
+                { id: 'training', name: 'Training Support', icon: 'fas fa-graduation-cap' },
+                { id: 'subsidies', name: 'Government Subsidies', icon: 'fas fa-hand-holding-usd' },
+                { id: 'loans', name: 'Loans & Finance', icon: 'fas fa-rupee-sign' }
+            ],
+            subcategories: {
+                'farming-techniques': [
+                    { id: 'soil', name: 'Soil Preparation', desc: 'Learn about soil health and preparation' },
+                    { id: 'irrigation', name: 'Irrigation Methods', desc: 'Modern water management techniques' },
+                    { id: 'pest', name: 'Pest Management', desc: 'Sustainable pest control methods' },
+                    { id: 'organic', name: 'Organic Farming', desc: 'Chemical-free farming practices' },
+                    { id: 'rotation', name: 'Crop Rotation', desc: 'Crop planning and rotation strategies' }
+                ],
+                'schemes': [
+                    { id: 'pm-kisan', name: 'PM-KISAN Scheme', desc: 'Direct income support to farmers' },
+                    { id: 'fasal-bima', name: 'Crop Insurance', desc: 'Protection against crop loss' },
+                    { id: 'soil-health', name: 'Soil Health Card', desc: 'Free soil testing and guidance' },
+                    { id: 'atma', name: 'ATMA Support', desc: 'Agriculture Technology Management' }
+                ],
+                'training': [
+                    { id: 'skill-dev', name: 'Skill Development', desc: 'Modern farming skills training' },
+                    { id: 'digital', name: 'Digital Farming', desc: 'Technology-based farming methods' },
+                    { id: 'demo', name: 'On-field Demos', desc: 'Practical field demonstrations' },
+                    { id: 'certification', name: 'Certification Programs', desc: 'Formal training certificates' }
+                ],
+                'subsidies': [
+                    { id: 'equipment', name: 'Equipment Subsidy', desc: 'Machinery and equipment support' },
+                    { id: 'seed', name: 'Seed Subsidy', desc: 'Subsidized quality seeds' },
+                    { id: 'irrigation-sub', name: 'Irrigation Subsidy', desc: 'Water management system subsidy' },
+                    { id: 'fertilizer', name: 'Fertilizer Subsidy', desc: 'Affordable fertilizer programs' }
+                ],
+                'loans': [
+                    { id: 'crop-loan', name: 'Crop Loans', desc: 'Short-term agriculture loans' },
+                    { id: 'kcc', name: 'Kisan Credit Card', desc: 'Flexible credit facility' },
+                    { id: 'equipment-loan', name: 'Equipment Loans', desc: 'Long-term machinery loans' },
+                    { id: 'emergency', name: 'Emergency Loans', desc: 'Support for crop failure' }
+                ]
+            },
+            answers: {
+                'soil': {
+                    title: 'Soil Preparation',
+                    sections: [
+                        { heading: 'Overview', content: 'Proper soil preparation is the foundation of successful farming. It improves water retention, nutrient availability, and crop productivity.' },
+                        { heading: 'Why Important?', content: 'Good soil structure increases yields by 30-50%, reduces input costs, and improves long-term soil health for sustainable farming.' },
+                        { heading: 'Steps', content: ['Conduct soil testing', 'Remove weeds and debris', 'Plow to 6-8 inches depth', 'Add organic matter', 'Level the field', 'Create proper drainage', 'Wait 2-3 weeks before planting'] },
+                        { heading: 'Best Practices', content: 'Use crop residue mulching, avoid waterlogging, maintain proper pH (6.5-7.5), and rotate crops yearly.' }
+                    ]
+                },
+                'irrigation': {
+                    title: 'Drip Irrigation System',
+                    sections: [
+                        { heading: 'Overview', content: 'Drip irrigation delivers water directly to plant roots, saving 40-60% water compared to flood irrigation.' },
+                        { heading: 'Why Use?', content: 'Reduces water wastage, lowers labor costs by 70%, increases yield by 20-50%, and suits all soil types and crops.' },
+                        { heading: 'Installation Steps', content: ['Survey field and plan layout', 'Purchase quality kit', 'Install main pipe', 'Lay lateral lines', 'Attach drip emitters', 'Connect water source with filter', 'Test system', 'Adjust pressure settings'] },
+                        { heading: 'Cost & Support', content: 'Installation: ₹25,000-₹35,000/acre. PMKSY provides 50-75% subsidy. Contact District Agriculture Office.' }
+                    ]
+                },
+                'pest': {
+                    title: 'Pest Management',
+                    sections: [
+                        { heading: 'Overview', content: 'Integrated Pest Management (IPM) uses biological, cultural, and chemical methods to control pests sustainably.' },
+                        { heading: 'Key Methods', content: ['Monitor pest population regularly', 'Use resistant crop varieties', 'Crop rotation and intercropping', 'Release beneficial insects', 'Use neem-based organic sprays', 'Remove affected plant parts', 'Apply pesticides only when threshold reached'] },
+                        { heading: 'When to Spray', content: 'Spray only when pest count exceeds economic threshold. Early morning or late evening is best. Use recommended dosages.' },
+                        { heading: 'Safety', content: 'Wear protective equipment, keep children and livestock away, follow label instructions, store chemicals safely.' }
+                    ]
+                },
+                'organic': {
+                    title: 'Organic Farming',
+                    sections: [
+                        { heading: 'Overview', content: 'Organic farming avoids synthetic chemicals and focuses on natural soil health, biodiversity, and sustainable practices.' },
+                        { heading: 'Key Practices', content: ['Use cow dung and compost', 'Green manuring (legume crops)', 'Crop rotation (3-4 year cycle)', 'Natural pest control', 'Mulching with crop residue', 'Avoid chemical fertilizers', 'Maintain soil moisture naturally'] },
+                        { heading: 'Benefits', content: 'Premium prices (20-30% higher), better soil health, reduced input costs after 2-3 years, improved crop quality.' },
+                        { heading: 'Certification', content: 'Get NPOP (National Program for Organic Production) certification. Takes 2-3 years of organic practice. Government incentives available.' }
+                    ]
+                },
+                'rotation': {
+                    title: 'Crop Rotation',
+                    sections: [
+                        { heading: 'Overview', content: 'Rotating different crop families annually improves soil fertility, reduces pests, and maintains land productivity.' },
+                        { heading: 'Benefits', content: ['Increases nitrogen naturally (legume crops)', 'Breaks pest and disease cycles', 'Reduces fertilizer need by 30%', 'Improves soil structure', 'Diversifies income'] },
+                        { heading: 'Example Rotation', content: ['Year 1: Wheat or Rice (cereal)', 'Year 2: Pulses or Legumes (nitrogen-fixing)', 'Year 3: Vegetables or Cash Crop', 'Year 4: Fallow or Green Manure', 'Repeat cycle'] },
+                        { heading: 'Planning Tips', content: 'Plan rotation based on soil type, water availability, and market demand. Maintain 3-4 year cycles for best results.' }
+                    ]
+                },
+                'pm-kisan': {
+                    title: 'PM-KISAN Scheme',
+                    sections: [
+                        { heading: 'Scheme Overview', content: 'Direct income support: ₹6,000/year in 3 installments of ₹2,000 each to all farmer families.' },
+                        { heading: 'Eligibility', content: ['All farmers with cultivable land', 'Landless agricultural laborers', 'Tenant farmers', 'Valid bank account required', 'Aadhaar mandatory'] },
+                        { heading: 'Required Documents', content: ['Aadhaar card', 'Bank account details', 'Land ownership/lease documents', 'Photograph (passport size)', 'Mobile number'] },
+                        { heading: 'Application Process', content: 'Visit Common Service Center (CSC) or apply online at www.pmkisan.gov.in. Registration is free. Approved within 5-7 days.' },
+                        { heading: 'Important Notes', content: 'Money transferred directly to bank account every 4 months. Check status on website. No middleman fees apply.' }
+                    ]
+                },
+                'fasal-bima': {
+                    title: 'Crop Insurance Scheme',
+                    sections: [
+                        { heading: 'Overview', content: 'Government-backed insurance protecting farmers against crop loss due to natural disasters, pests, or diseases.' },
+                        { heading: 'Who Can Apply?', content: 'All farmers growing notified crops in notified areas. Tenant farmers also eligible. Insurance premium shared between farmer, state, and center.' },
+                        { heading: 'Coverage', content: 'Covers crop loss due to: drought, flood, hailstorm, heavy rain, pest attack, disease, landslide, fire, and other natural calamities.' },
+                        { heading: 'Claim Process', content: ['Notify insurance company within 72 hours of loss', 'Submit claim form with supporting documents', 'Verification done by surveyor', 'Compensation paid within 2-3 months', 'Contact nearest agricultural office for help'] },
+                        { heading: 'Premium Rates', content: 'Ranges from 2-4% of crop value. Subsidized for small/marginal farmers (Government pays 90%). Check exact rates with local office.' }
+                    ]
+                },
+                'soil-health': {
+                    title: 'Soil Health Card',
+                    sections: [
+                        { heading: 'What is It?', content: 'Free soil testing program providing detailed report on soil nutrients, pH, and fertilizer recommendations for your specific farm.' },
+                        { heading: 'Benefits', content: ['Free soil testing for all farmers', 'Personalized fertilizer recommendations', 'Increases productivity by 15-25%', 'Reduces fertilizer costs by 20-30%', 'Promotes sustainable farming'] },
+                        { heading: 'How to Get?', content: ['Contact nearest Soil Testing Laboratory', 'Provide soil sample from your field', 'Testing done free of cost', 'Receive detailed health card report', 'Get site-specific recommendations'] },
+                        { heading: 'Sample Collection', content: 'Collect soil from 5-6 points in your field (1-6 inches depth). Mix and send 500g sample. Testing takes 2-3 weeks.' },
+                        { heading: 'Action Items', content: 'Follow fertilizer recommendations exactly. Retest every 2 years. Maintain soil health records.' }
+                    ]
+                },
+                'atma': {
+                    title: 'ATMA Support Program',
+                    sections: [
+                        { heading: 'Overview', content: 'Agriculture Technology Management Agency (ATMA) provides free technology-based agricultural guidance at village level.' },
+                        { heading: 'Services', content: ['Free training programs', 'Technology demonstrations', 'Farm advisory services', 'Pest/disease identification', 'Market linkage support', 'Value addition training'] },
+                        { heading: 'How to Access?', content: 'Visit your block ATMA office. Attend free training sessions. Request on-farm demonstrations. Get contact number for emergency advice.' },
+                        { heading: 'Benefits', content: ['Free expert advice', 'Latest farming technology', 'Risk reduction', 'Improved yields', 'Better farm economics'] },
+                        { heading: 'Contact', content: 'Find your ATMA office in the block headquarters. Attend weekly farmer meetings for updates and training.' }
+                    ]
+                },
+                'skill-dev': {
+                    title: 'Skill Development Training',
+                    sections: [
+                        { heading: 'Program Overview', content: 'Comprehensive 5-10 day training on modern farming, conducted by agriculture experts and KVKs.' },
+                        { heading: 'Eligibility', content: ['All farmers eligible', 'Farm laborers welcome', 'Agricultural entrepreneurs', 'Age 18-55 preferred', 'No fee for small/marginal farmers'] },
+                        { heading: 'Training Topics', content: ['Modern farming techniques', 'Soil and water conservation', 'IPM (Integrated Pest Management)', 'Crop planning and rotation', 'Farm mechanization', 'Organic farming methods', 'Market linkage and value addition'] },
+                        { heading: 'Duration & Certificate', content: '5-10 days (residential or field-based). Government-recognized certificate issued on completion. Valuable for loan and subsidy applications.' },
+                        { heading: 'Enrollment', content: 'Contact nearest KVK (Krishi Vigyan Kendra) or Agriculture Department. Free registration. Next batch dates available locally.' }
+                    ]
+                },
+                'digital': {
+                    title: 'Digital Farming',
+                    sections: [
+                        { heading: 'What is It?', content: 'Using technology like soil sensors, weather apps, drones, and precision tools to optimize farming decisions and increase efficiency.' },
+                        { heading: 'Key Technologies', content: ['Weather forecasting apps', 'Soil moisture sensors', 'Drone monitoring', 'GPS-guided machinery', 'Farm management software', 'Mobile-based advisory', 'IoT soil sensors'] },
+                        { heading: 'Benefits', content: ['40-50% water savings', '20-30% input cost reduction', 'Better decision making', '15-25% yield increase', 'Timely pest/disease alert'] },
+                        { heading: 'Getting Started', content: 'Download free government advisory apps (AgroStar, PUSA, mKisan). Start with weather monitoring. Gradually adopt other tools.' },
+                        { heading: 'Government Support', content: 'Subsidies available for drone purchase, sensors, and software. Training provided free. Check eligibility with local agriculture office.' }
+                    ]
+                },
+                'demo': {
+                    title: 'On-field Demonstrations',
+                    sections: [
+                        { heading: 'Overview', content: 'Live practical demonstrations of new farming techniques conducted on farmer\'s field by agriculture experts.' },
+                        { heading: 'Topics Covered', content: ['New crop varieties', 'Modern irrigation methods', 'Organic pest control', 'Soil health management', 'Mechanization techniques', 'New farm equipment'] },
+                        { heading: 'How It Works', content: ['Expert identifies topic', 'Demonstration held on farmer field', 'Other farmers invited to observe', 'Practical learning without risk', 'Free participation'] },
+                        { heading: 'Benefits', content: ['See techniques in action', 'No financial risk', 'Learn from proven methods', 'Share experiences with neighbors', 'Build confidence'] },
+                        { heading: 'Attend', content: 'Contact block agriculture office for demo schedule. Most are free and held during farming season.' }
+                    ]
+                },
+                'certification': {
+                    title: 'Certification Programs',
+                    sections: [
+                        { heading: 'Available Certifications', content: ['Organic Farming Certification (NPOP)', 'Food Safety Certification', 'GAP (Good Agricultural Practice)', 'ISO Certification for farm products'] },
+                        { heading: 'Organic Certification', content: 'Process: Apply → 3-year transition period → Annual inspection → Certified → Can sell at 20-30% premium prices.' },
+                        { heading: 'Requirements', content: ['Maintain records of all activities', 'No synthetic chemical use', 'Approved practices only', 'Annual inspection and renewal', 'Government body verification'] },
+                        { heading: 'Cost & Support', content: 'Certification costs ₹10,000-20,000/year. Government provides 50-75% subsidy for small farmers.' },
+                        { heading: 'Benefits', content: ['Premium market prices', 'Better consumer trust', 'Export opportunities', 'Loan eligibility', 'Long-term sustainability'] }
+                    ]
+                },
+                'equipment': {
+                    title: 'Equipment Subsidy',
+                    sections: [
+                        { heading: 'Overview', content: 'Government subsidizes 40-75% cost of agricultural machinery like tractors, plows, harvesters, and modern equipment.' },
+                        { heading: 'Eligible Equipment', content: ['Tractors', 'Pumping sets', 'Harvesters and combines', 'Drip irrigation kits', 'Tillers', 'Sprayers', 'Threshers'] },
+                        { heading: 'Subsidy Rates', content: ['Small farmers: 50-75% subsidy', 'Marginal farmers: 75% subsidy', 'General farmers: 40-50% subsidy', 'Check state-specific rates'] },
+                        { heading: 'Application Process', content: ['Check district subsidy list', 'Submit application through e-governance portal', 'Get equipment from authorized dealer', 'Submit bills for subsidy claim', 'Subsidy transferred to bank account'] },
+                        { heading: 'Important', content: 'Apply before purchasing. Use authorized dealers only. Keep all bills and documents. Processing takes 2-4 weeks.' }
+                    ]
+                },
+                'seed': {
+                    title: 'Seed Subsidy',
+                    sections: [
+                        { heading: 'Overview', content: 'Government provides 50-75% subsidy on quality certified seeds of approved varieties.' },
+                        { heading: 'Benefits', content: ['Lower cost for quality seeds', 'Guaranteed germination (95%+)', 'Verified variety authenticity', 'Better crop yield', 'Disease-resistant varieties'] },
+                        { heading: 'How to Get', content: ['Register with district agriculture office', 'Select approved varieties', 'Collect seed from authorized centers', 'Pay subsidized price', 'Receive quality certificate'] },
+                        { heading: 'Subsidy Rates', content: 'Generally 50-75% depending on farmer category and location. Check with nearest agriculture center for exact rates.' },
+                        { heading: 'Tips', content: 'Buy seeds before planting season. Store properly in cool, dry place. Check expiry date. Prefer certified over loose seeds.' }
+                    ]
+                },
+                'irrigation-sub': {
+                    title: 'Irrigation Subsidy',
+                    sections: [
+                        { heading: 'Overview', content: 'Subsidies for installing modern irrigation systems like drip, sprinkler, and well-recharge structures.' },
+                        { heading: 'Systems Covered', content: ['Drip irrigation (most subsidy)', 'Sprinkler systems', 'Drip + Sprinkler combos', 'Well deepening', 'Farm pond construction', 'Water storage structures'] },
+                        { heading: 'Subsidy Amount', content: ['Small farmers: Up to 75%', 'Marginal farmers: Up to 90%', 'Large farmers: 40-50%', 'Amount ranges ₹50,000-₹2,00,000'] },
+                        { heading: 'PMKSY Scheme', content: 'Pradhan Mantri Krishi Sinchayee Yojana covers these costs. Apply through block agriculture office.' },
+                        { heading: 'Next Steps', content: 'Prepare estimate from licensed contractor. Submit to district office. Get approval. Execute work. Claim subsidy.' }
+                    ]
+                },
+                'fertilizer': {
+                    title: 'Fertilizer Subsidy',
+                    sections: [
+                        { heading: 'Overview', content: 'Government controls fertilizer prices through subsidies, keeping costs affordable for farmers.' },
+                        { heading: 'Subsidy Coverage', content: ['Urea (most subsidized)', 'DAP (Di-ammonium phosphate)', 'Potash', 'Micronutrients', 'Organic fertilizers'] },
+                        { heading: 'Price Impact', content: 'Subsidized prices are 40-60% lower than international market rates. Government bears production difference.' },
+                        { heading: 'How to Buy', content: ['Buy from authorized dealers', 'Show ID for ration allocation', 'Provide land records', 'Get fertilizer at subsidized price', 'Maintain purchase receipt'] },
+                        { heading: 'Best Practices', content: 'Use soil test recommendations for exact dosage. Don\'t over-apply. Store properly. Buy from certified dealers only.' }
+                    ]
+                },
+                'crop-loan': {
+                    title: 'Crop Loans',
+                    sections: [
+                        { heading: 'Overview', content: 'Short-term bank loans (6-18 months) covering crop production costs, seeds, fertilizers, labor, and equipment rental.' },
+                        { heading: 'Loan Amount', content: 'Up to ₹3,00,000 depending on crop and land size. Based on land holdings and crop pattern.' },
+                        { heading: 'Interest Rate', content: '4% per annum with government subsidy if paid on time. Additional 2% subsidy available if repaid by due date.' },
+                        { heading: 'Required Documents', content: ['Land records/lease deed', 'Aadhaar card', 'Bank account details', 'Proof of age', 'Passport-size photos', 'Crop insurance policy (optional)'] },
+                        { heading: 'Application', content: 'Apply at nearest bank branch or cooperative. Loan approved within 10-15 days. Money transferred to account.' }
+                    ]
+                },
+                'kcc': {
+                    title: 'Kisan Credit Card',
+                    sections: [
+                        { heading: 'Overview', content: 'Flexible credit facility provided on debit card for buying seeds, fertilizers, fuel, labor, and farm equipment.' },
+                        { heading: 'Advantages', content: ['Use credit anytime, anywhere', '4% interest rate (with subsidy)', '3% if repaid on time', 'No collateral needed (up to limit)', 'Easy renewal annually'] },
+                        { heading: 'Limit & Usage', content: 'Credit limit: 3x crop input cost. Can use for farm expenses and post-harvest activities. Repayment: 6-18 months.' },
+                        { heading: 'How to Apply', content: ['Visit bank branch', 'Submit land records + ID proof', 'Bank assesses land and crop pattern', 'KCC issued within 15 days', 'Use for farm purchases immediately'] },
+                        { heading: 'Benefits', content: ['No waiting for seasonal loans', 'Better cash flow management', 'Build credit history', 'Eligible for additional insurance'] }
+                    ]
+                },
+                'equipment-loan': {
+                    title: 'Equipment Loans',
+                    sections: [
+                        { heading: 'Overview', content: 'Long-term loans (5-10 years) for buying agricultural machinery with subsidized interest rates.' },
+                        { heading: 'Equipment Covered', content: ['Tractors', 'Harvesters', 'Pumping sets', 'Irrigation systems', 'Threshers', 'Other farm machinery'] },
+                        { heading: 'Loan Terms', content: ['Repayment: 5-10 years', 'Interest: 4-6% (with subsidy)', 'Collateral: Equipment itself', 'Insurance required (covered by loan)'] },
+                        { heading: 'Eligibility', content: 'All farmers with arable land. No upper limit on land size. Equipment subsidy can be combined.' },
+                        { heading: 'Process', content: ['Select equipment from approved list', 'Approach bank with quote', 'Bank approves and releases loan', 'Buy equipment through authorized dealer', 'Repay in monthly/quarterly installments'] }
+                    ]
+                },
+                'emergency': {
+                    title: 'Emergency Loans',
+                    sections: [
+                        { heading: 'Overview', content: 'Special loans provided when crop fails due to natural disasters, enabling farmers to manage immediate expenses.' },
+                        { heading: 'When Available', content: ['After crop loss declared', 'Drought declared', 'Flood damage', 'Pest outbreak', 'Disease epidemic'] },
+                        { heading: 'Loan Amount', content: 'Up to ₹2,00,000 depending on loss assessment. Based on crop value and damage percentage.' },
+                        { heading: 'Interest & Subsidy', content: '2% interest with full government subsidy if repaid on time. If default, 4% interest charged.' },
+                        { heading: 'How to Apply', content: ['Inform revenue office about loss', 'Wait for official loss assessment', 'Claim registered with bank', 'Bank approves within 7 days', 'Loan transferred immediately', 'Use for reworking land or daily needs'] }
+                    ]
+                }
+            }
+        };
+
+        // ============================================
+        // STATE MANAGEMENT
+        // ============================================
+        
+        let chatState = {
+            stage: 'profile',
+            profile: {
+                state: null,
+                crops: [],
+                farmSize: null
+            },
+            selectedCategory: null,
+            selectedSubcategory: null
+        };
+
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        
+        const languagePage = document.getElementById('language-page');
+        const chatbotPage = document.getElementById('chatbot-page');
+        const englishCard = document.getElementById('english-card');
+        const hindiCard = document.getElementById('hindi-card');
+        const chatContainer = document.getElementById('chat-container');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const sidebar = document.getElementById('sidebar');
+
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        
+        englishCard.addEventListener('click', initializeChatbot);
+        hindiCard.addEventListener('click', () => {
+            alert('हिंदी सपोर्ट जल्द ही उपलब्ध होगा।\n(Hindi support coming soon.)');
+        });
+        
+        sendBtn.addEventListener('click', handleUserInput);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserInput();
+        });
+
+        // ============================================
+        // MAIN FUNCTIONS
+        // ============================================
+        
+        function initializeChatbot() {
+            languagePage.classList.remove('active');
+            chatbotPage.classList.add('active');
+            chatState = {
+                stage: 'profile',
+                profile: { state: null, crops: [], farmSize: null },
+                selectedCategory: null,
+                selectedSubcategory: null
+            };
+            chatContainer.innerHTML = '';
+            setTimeout(() => {
+                addBotMessage('Welcome to Government Farmer Assistance! Let\'s start with your profile.');
+                askStateSelection();
+            }, 500);
+        }
+
+        function addBotMessage(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.innerHTML = `
+                <div class="bot-avatar">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="message-bubble">${text}</div>
+            `;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function addQuestionCard(title, options, callback) {
+            const cardDiv = document.createElement('div');
+            cardDiv.className = 'message bot-message';
+            
+            let html = `
+                <div class="bot-avatar">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="question-card">
+                    <div class="question-title">${title}</div>
+                    <div class="options-container">
+            `;
+            
+            options.forEach((opt, idx) => {
+                const text = opt.name || opt;
+                html += `<button class="option-btn" data-idx="${idx}">${text}</button>`;
+            });
+            
+            html += `</div></div>`;
+            cardDiv.innerHTML = html;
+            chatContainer.appendChild(cardDiv);
+            
+            const buttons = cardDiv.querySelectorAll('.option-btn');
+            buttons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => {
+                    callback(idx, options[idx]);
+                    buttons.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                });
+            });
+            
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function askStateSelection() {
+            addQuestionCard(
+                'Which state are you farming in?',
+                CHATBOT_DATA.states,
+                (idx, selected) => {
+                    chatState.profile.state = selected;
+                    addUserResponse(`State: ${selected}`);
+                    setTimeout(() => askCropSelection(), 800);
+                }
+            );
+        }
+
+        function askCropSelection() {
+            addBotMessage('Select the crop(s) you grow:');
+            setTimeout(() => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'message bot-message';
+                
+                let html = `
+                    <div class="bot-avatar">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">Select your crops (click multiple)</div>
+                        <div class="options-container" id="crop-options">
+                `;
+                
+                CHATBOT_DATA.crops.forEach((crop) => {
+                    html += `<button class="option-btn" data-crop="${crop}">${crop}</button>`;
+                });
+                
+                html += `</div><button class="option-btn" id="crop-confirm" style="margin-top: 1rem; width: 100%; background: #10b981; color: white; border-color: #10b981;">Confirm Selection</button></div>`;
+                cardDiv.innerHTML = html;
+                chatContainer.appendChild(cardDiv);
+                
+                const cropButtons = cardDiv.querySelectorAll('[data-crop]');
+                const confirmBtn = cardDiv.querySelector('#crop-confirm');
+                
+                cropButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        btn.classList.toggle('selected');
+                        chatState.profile.crops = Array.from(cropButtons)
+                            .filter(b => b.classList.contains('selected'))
+                            .map(b => b.getAttribute('data-crop'));
+                    });
+                });
+                
+                confirmBtn.addEventListener('click', () => {
+                    if (chatState.profile.crops.length === 0) {
+                        alert('Please select at least one crop');
+                        return;
+                    }
+                    addUserResponse(`Crops: ${chatState.profile.crops.join(', ')}`);
+                    setTimeout(() => askFarmSize(), 800);
+                });
+                
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 600);
+        }
+
+        function askFarmSize() {
+            addQuestionCard(
+                'What is your farm size?',
+                CHATBOT_DATA.farmSizes,
+                (idx, selected) => {
+                    chatState.profile.farmSize = selected;
+                    addUserResponse(`Farm Size: ${selected}`);
+                    setTimeout(() => {
+                        chatState.stage = 'category';
+                        sidebar.classList.add('active');
+                        askCategorySelection();
+                    }, 800);
+                }
+            );
+        }
+
+        function askCategorySelection() {
+            addBotMessage('Great! Now, what do you need help with today?');
+            setTimeout(() => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'message bot-message';
+                
+                let html = `
+                    <div class="bot-avatar">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="question-card">
+                        <div class="question-title">Select a category:</div>
+                        <div class="options-container">
+                `;
+                
+                CHATBOT_DATA.categories.forEach((cat, idx) => {
+                    html += `<button class="option-btn" data-idx="${idx}"><i class="${cat.icon}" style="margin-right: 0.5rem;"></i>${cat.name}</button>`;
+                });
+                
+                html += `</div></div>`;
+                cardDiv.innerHTML = html;
+                chatContainer.appendChild(cardDiv);
+                
+                cardDiv.querySelectorAll('.option-btn').forEach((btn, idx) => {
+                    btn.addEventListener('click', () => {
+                        const category = CHATBOT_DATA.categories[idx];
+                        chatState.selectedCategory = category.id;
+                        addUserResponse(category.name);
+                        setTimeout(() => askSubcategorySelection(), 800);
+                    });
+                });
+                
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 600);
+        }
+
+        function askSubcategorySelection() {
+            const subcats = CHATBOT_DATA.subcategories[chatState.selectedCategory];
+            addQuestionCard(
+                'Select a specific topic:',
+                subcats,
+                (idx, selected) => {
+                    chatState.selectedSubcategory = selected.id;
+                    addUserResponse(selected.name);
+                    setTimeout(() => displayAnswer(), 800);
+                }
+            );
+        }
+
+        function displayAnswer() {
+            const answerId = chatState.selectedSubcategory;
+            const answer = CHATBOT_DATA.answers[answerId];
+            
+            if (!answer) {
+                addBotMessage('This topic is being updated. Please select another topic.');
+                return;
+            }
+            
+            addBotMessage(`Here's detailed information about ${answer.title}:`);
+            
+            setTimeout(() => {
+                answer.sections.forEach((section, idx) => {
+                    setTimeout(() => {
+                        const sectionDiv = document.createElement('div');
+                        sectionDiv.className = 'message bot-message';
+                        
+                        let html = `
+                            <div class="bot-avatar">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="answer-section">
+                                <h4><i class="fas fa-check-circle"></i> ${section.heading}</h4>
+                        `;
+                        
+                        if (Array.isArray(section.content)) {
+                            html += '<ul>';
+                            section.content.forEach(item => {
+                                html += `<li>${item}</li>`;
+                            });
+                            html += '</ul>';
+                        } else {
+                            html += `<p>${section.content}</p>`;
+                        }
+                        
+                        html += '</div>';
+                        sectionDiv.innerHTML = html;
+                        chatContainer.appendChild(sectionDiv);
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                    }, idx * 600);
+                });
+                
+                setTimeout(() => {
+                    addBotMessage('Would you like help with something else?');
+                    const cardDiv = document.createElement('div');
+                    cardDiv.className = 'message bot-message';
+                    cardDiv.innerHTML = `
+                        <div class="bot-avatar">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="question-card">
+                            <div class="options-container">
+                                <button class="option-btn" id="new-topic">Choose Different Topic</button>
+                                <button class="option-btn" id="new-category">Explore New Category</button>
+                            </div>
+                        </div>
+                    `;
+                    chatContainer.appendChild(cardDiv);
+                    
+                    cardDiv.querySelector('#new-topic').addEventListener('click', () => {
+                        addUserResponse('Choose Different Topic');
+                        chatState.selectedSubcategory = null;
+                        setTimeout(() => askSubcategorySelection(), 600);
+                    });
+                    
+                    cardDiv.querySelector('#new-category').addEventListener('click', () => {
+                        addUserResponse('Explore New Category');
+                        chatState.selectedCategory = null;
+                        setTimeout(() => askCategorySelection(), 600);
+                    });
+                    
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, answer.sections.length * 600 + 500);
+            }, 600);
+        }
+
+        function addUserResponse(text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            messageDiv.innerHTML = `<div class="message-bubble">${text}</div>`;
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function handleUserInput() {
+            const text = chatInput.value.trim();
+            if (text) {
+                addUserResponse(text);
+                chatInput.value = '';
+                setTimeout(() => {
+                    addBotMessage('Please use the buttons to navigate. Free-text input will be available in a future update.');
+                }, 600);
+            }
+        }
+    </script>
+</body>
+</html>

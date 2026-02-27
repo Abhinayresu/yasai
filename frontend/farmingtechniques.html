@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farming Techniques | Yasai</title>
+  <style>
+    /* Import Inter font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    /* Reset and Base Styles - Yasai Theme */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #1c1c1c;
+      background-color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    /* Button Styles - Yasai Theme */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ef4f5f;
+      color: white;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-primary:hover {
+      background-color: #d63d4d;
+      border-color: #d63d4d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #1c1c1c;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8f9fa;
+    }
+
+    /* Header Styles - Yasai Theme */
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 80px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #828282;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .location-box {
+      border-left: 1px solid #e0e0e0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-label {
+      font-size: 11px;
+      color: #9e9e9e;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .location-select {
+      font-size: 15px;
+      color: #363636;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .chevron-down {
+      width: 16px;
+      height: 16px;
+      stroke: #ef4f5f;
+      stroke-width: 2.5;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: #ef4f5f;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: -12px;
+      right: -15px;
+      background-color: #ef4f5f;
+      color: white;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-login {
+      background-color: #ef4f5f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-login:hover {
+      background-color: #d63d4d;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      height: 3px;
+      width: 100%;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    /* Hero Section - Yasai Theme */
+    .farming-hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2)),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2070&auto=format&fit=crop');
+      color: white;
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .category-chips {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .category-chip {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 30px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .category-chip.active {
+      background: #ef4f5f;
+      border-color: #ef4f5f;
+    }
+
+    .category-chip:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-shop-now {
+      background-color: #ef4f5f;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(239, 79, 95, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .btn-shop-now:hover {
+      transform: translateY(-2px);
+    }
+
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      transition: 0.2s;
+    }
+
+    .arrow-left {
+      left: 40px;
+    }
+
+    .arrow-right {
+      right: 40px;
+    }
+
+    .slider-arrow:hover {
+      background: #f2f2f2;
+    }
+
+    /* Techniques Section - Yasai Theme */
+    .techniques-section {
+      background: #fff;
+      padding: 60px 0;
+    }
+
+    .techniques-container {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .technique-category {
+      margin-bottom: 30px;
+    }
+
+    .category-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ef4f5f;
+      border-bottom: 2px solid #ef4f5f;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+
+    .techniques-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    /* Technique Card - Yasai Theme */
+    .technique-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .technique-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-content {
+      display: flex;
+      min-height: 300px;
+    }
+
+    .card-info {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .technique-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #1c1c1c;
+    }
+
+    .technique-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      color: #ef4f5f;
+      min-width: 120px;
+    }
+
+    .detail-value {
+      flex: 1;
+      color: #666;
+    }
+
+    .btn-explore {
+      align-self: flex-start;
+      margin-top: 15px;
+    }
+
+    .card-slider {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #f5f5f5;
+      min-height: 250px;
+    }
+
+    .slider-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+
+    .slider-slide {
+      min-width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .slider-nav {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider-dot.active {
+      background: white;
+    }
+
+    .slider-arrows {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 15px;
+      z-index: 10;
+    }
+
+    .slider-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider-arrow:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Footer - Yasai Theme */
+    .footer {
+      background: #f4f6fb;
+      padding: 60px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #e23744;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #eaeaea;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .social-link:hover {
+      background: #e23744;
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ebebeb;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-bottom p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Location Popup Styles - Yasai Theme */
+    .location-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .location-popup.active {
+      display: flex;
+    }
+
+    .location-popup-content {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .location-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .location-popup-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .location-popup-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    .location-popup-close:hover {
+      color: #333;
+    }
+
+    .location-search {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .location-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 15px;
+    }
+
+    .location-item {
+      padding: 12px 15px;
+      border: 1px solid #eaeaea;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .location-item:hover {
+      background: #f8f9fa;
+      border-color: #ef4f5f;
+    }
+
+    /* Animation for category switching */
+    .technique-category {
+      transition: opacity 0.3s ease;
+    }
+
+    .technique-category.hidden {
+      display: none;
+    }
+
+    /* Responsive Styles - Yasai Theme */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .card-content {
+        flex-direction: column;
+      }
+
+      .card-info {
+        padding: 25px;
+      }
+
+      .card-slider {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .custom-header {
+        padding: 15px 20px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .category-chips {
+        gap: 10px;
+      }
+
+      .category-chip {
+        padding: 10px 18px;
+        font-size: 14px;
+      }
+
+      .technique-title {
+        font-size: 20px;
+      }
+
+      .detail-item {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .detail-label {
+        min-width: auto;
+      }
+
+      .card-slider {
+        height: 250px;
+        min-height: 250px;
+        display: block;
+      }
+
+      .nav-links,
+      .location-box {
+        display: none;
+      }
+
+      .hero-heading {
+        font-size: 28px;
+        padding: 0 20px;
+      }
+
+      .slider-arrow {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section {
+        padding: 40px 0;
+      }
+
+      .farming-hero {
+        padding: 60px 0;
+        height: 500px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .category-chips {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .category-chip {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+      }
+
+      .card-info {
+        padding: 20px;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      .card-slider {
+        height: 200px;
+        min-height: 200px;
+      }
+
+      .container {
+        padding: 0 10px;
+      }
+
+      .hero-heading {
+        font-size: 1.8rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header - Yasai Theme -->
+  <header class="custom-header">
+    <div class="header-left">
+      <div class="logo-container">
+        <span class="logo-main">Yasai</span>
+        <span class="logo-sub">to farmers</span>
+      </div>
+
+      <div class="location-box">
+        <span class="location-label">Delivery in</span>
+        <div class="location-select" id="locationSelect">
+          Select Location
+          <svg class="chevron-down" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="nav-links">
+        <a class="nav-link">
+          Browse catalogue
+          <span class="badge-new">NEW</span>
+        </a>
+        <a class="nav-link">Quality</a>
+        <a class="nav-link">Sustainability</a>
+      </div>
+      <a href="authentication.html" class="btn-login">Login/Signup</a>
+      <div class="mobile-menu-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Location Popup - Yasai Theme -->
+  <div class="location-popup" id="locationPopup">
+    <div class="location-popup-content">
+      <div class="location-popup-header">
+        <h2 class="location-popup-title">Select Your Location</h2>
+        <button class="location-popup-close" id="locationPopupClose">&times;</button>
+      </div>
+      <input type="text" class="location-search" placeholder="Search for your city...">
+      <div class="location-list" id="locationList">
+        <!-- Cities will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section - Yasai Theme -->
+  <section class="farming-hero section">
+    <div class="slider-arrow arrow-left">&lt;</div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Choose Your Farming Style for Better Yield & Smart Growth</h1>
+      <p class="hero-subtitle">Select a method and learn how to improve profits with modern, organic & sustainable
+        farming.</p>
+
+      <div class="category-chips">
+        <div class="category-chip active" data-category="modern">Modern Farming</div>
+        <div class="category-chip" data-category="organic">Organic Farming</div>
+        <div class="category-chip" data-category="rotation">Crop Rotation</div>
+      </div>
+
+      <button class="btn-shop-now">Explore Techniques</button>
+    </div>
+
+    <div class="slider-arrow arrow-right">&gt;</div>
+  </section>
+
+  <!-- Techniques Section - Yasai Theme -->
+  <section class="techniques-section section">
+    <div class="container">
+      <div class="techniques-container">
+        <!-- Modern Farming Category -->
+        <div class="technique-category" id="modern-category">
+          <h2 class="category-title">Modern Farming Techniques</h2>
+          <div class="techniques-grid" id="modern-techniques">
+            <!-- Cards will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Organic Farming Category -->
+        <div class="technique-category hidden" id="organic-category">
+          <h2 class="category-title">Organic Farming Methods</h2>
+          <div class="techniques-grid" id="organic-techniques">
+            <!-- Cards will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Crop Rotation Category -->
+        <div class="technique-category hidden" id="rotation-category">
+          <h2 class="category-title">Crop Rotation Strategies</h2>
+          <div class="techniques-grid" id="rotation-techniques">
+            <!-- Cards will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer - Yasai Theme -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Team</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Know More</h4>
+          <ul class="footer-links">
+            <li><a href="#">Corporate Announcements</a></li>
+            <li><a href="#">Governance</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Supplier Code of Conduct</a></li>
+            <li><a href="#">Weather Union</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><a href="mailto:info@Yasai.com">info@Yasai.com</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Follow us on</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 12C22 6.477 17.523 2 12 2S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12z" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10 0-5.523-4.477-10-10-10zm0 18c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8z" />
+                <path
+                  d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" />
+                <circle cx="18" cy="6" r="1" />
+              </svg>
+            </a>
+            <a href="#" class="social-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Yasai All Rights Reserved</p>
+        <p>License No. 10020064002537</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Indian cities data
+    const indianCities = [
+      "Mumbai", "Delhi", "Bangalore", "Hyderabad", "Ahmedabad", "Chennai", "Kolkata", "Surat", "Pune", "Jaipur",
+      "Lucknow", "Kanpur", "Nagpur", "Indore", "Thane", "Bhopal", "Visakhapatnam", "Pimpri-Chinchwad", "Patna", "Vadodara",
+      "Ghaziabad", "Ludhiana", "Agra", "Nashik", "Faridabad", "Meerut", "Rajkot", "Kalyan-Dombivli", "Vasai-Virar", "Varanasi",
+      "Srinagar", "Aurangabad", "Dhanbad", "Amritsar", "Navi Mumbai", "Allahabad", "Ranchi", "Howrah", "Coimbatore", "Jabalpur",
+      "Gwalior", "Vijayawada", "Jodhpur", "Madurai", "Raipur", "Kota", "Guwahati", "Chandigarh", "Solapur", "Hubli-Dharwad"
+    ];
+
+    // Populate location list
+    const locationList = document.getElementById('locationList');
+    indianCities.forEach(city => {
+      const locationItem = document.createElement('div');
+      locationItem.className = 'location-item';
+      locationItem.textContent = city;
+      locationItem.addEventListener('click', () => {
+        document.querySelector('.location-select').innerHTML = `${city} <svg class="chevron-down" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9L12 15L18 9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        document.getElementById('locationPopup').classList.remove('active');
+      });
+      locationList.appendChild(locationItem);
+    });
+
+    // Location popup functionality
+    document.getElementById('locationSelect').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.add('active');
+    });
+
+    document.getElementById('locationPopupClose').addEventListener('click', () => {
+      document.getElementById('locationPopup').classList.remove('active');
+    });
+
+    // Close popup when clicking outside
+    document.getElementById('locationPopup').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('locationPopup')) {
+        document.getElementById('locationPopup').classList.remove('active');
+      }
+    });
+
+    // URL mapping for each technique
+    const techniqueURLs = {
+      modern: {
+        1: "modernfarming/hydrophonic.html",
+        2: "modernfarming/aeroponics.html",
+        3: "modernfarming/verticalfarming",
+        4: "modernfarming/dripirrigation.html",
+        5: "modernfarming/sprinklerirrigation.html",
+        6: "modernfarming/precisionfarming.html",
+        7: "modernfarming/polyhouse.html",
+        8: "modernfarming/greenhouse.html",
+        9: "modernfarming/smartfertigation.html",
+        10: "modernfarming/nftchannel.html",
+        11: "modernfarming/dronespraying.html",
+        12: "modernfarming/mulchingfarming.html",
+        13: "modernfarming/microirrigation.html",
+        14: "modernfarming/aquaponics.html",
+        15: "modernfarming/protectedcultivation.html",
+        16: "modernfarming/tissueculture.html",
+        17: "modernfarming/smartweather.html",
+        18: "modernfarming/farmmechanization.html",
+        19: "modernfarming/sensorbased.html",
+        20: "modernfarming/automatedirrigation.html",
+        21: "modernfarming/zerobudget.html",
+        22: "modernfarming/conservationagriculture.html",
+        23: "modernfarming/integratedfarming.html",
+        24: "modernfarming/croprotation.html",
+        25: "modernfarming/agroforestry.html",
+        26: "modernfarming/rainwater.html",
+        27: "modernfarming/useofbiofertilizers.html",
+        28: "modernfarming/climatesmart.html",
+        29: "modernfarming/soilandwater.html"
+      },
+      organic: {
+        1: "/techniques/natural-farming-zbnd",
+        2: "/techniques/vermicomposting",
+        3: "/techniques/composting-method",
+        4: "/techniques/biofertilizer-based-farming",
+        5: "/techniques/green-manuring",
+        6: "/techniques/mulching-organic",
+        7: "/techniques/crop-residue-management",
+        8: "/techniques/panchagavya-method",
+        9: "/techniques/jeevamrutham",
+        10: "/techniques/biodynamic-farming",
+        11: "/techniques/beejamrutham-treatment",
+        12: "/techniques/mixed-organic-cropping",
+        13: "/techniques/organic-pest-management",
+        14: "/techniques/organic-weed-control",
+        15: "/techniques/organic-soil-regeneration",
+        16: "/techniques/crop-rotation-polyculture",
+        17: "/techniques/hydroponics-organic-nutrients",
+        18: "/techniques/agroforestry-organic",
+        19: "/techniques/organic-liquid-manures",
+        20: "/techniques/seed-priming",
+        21: "/techniques/plant-extract-biopesticides",
+        22: "/techniques/mechanical-weed-control",
+        23: "/techniques/cover-cropping",
+        24: "/techniques/intercropping",
+        25: "/techniques/soil-solarization",
+        26: "/techniques/beneficial-fungi",
+        27: "/techniques/microbial-consortia",
+        28: "/techniques/compost-tea",
+        29: "/techniques/seedling-root-treatments"
+      },
+      rotation: {
+        1: "/techniques/two-crop-rotation",
+        2: "/techniques/three-crop-rotation",
+        3: "/techniques/four-crop-method",
+        4: "/techniques/legume-cereal-rotation",
+        5: "/techniques/cereal-oilseed-rotation",
+        6: "/techniques/rice-pulse-rotation",
+        7: "/techniques/vegetable-rotation",
+        8: "/techniques/root-leaf-fruit-rotation",
+        9: "/techniques/high-value-crop-model",
+        10: "/techniques/fodder-rotation",
+        11: "/techniques/conservation-rotation",
+        12: "/techniques/cash-crop-rotation",
+        13: "/techniques/short-vs-long-duration",
+        14: "/techniques/water-efficient-rotation",
+        15: "/techniques/organic-compatible-rotation",
+        16: "/techniques/maize-soybean-rotation",
+        17: "/techniques/bajra-lobia-rotation",
+        18: "/techniques/rice-wheat-green-manure",
+        19: "/techniques/finger-millet-pigeon-pea",
+        20: "/techniques/cumin-cluster-bean",
+        21: "/techniques/sesame-psyllium-rotation",
+        22: "/techniques/deep-vs-shallow-root",
+        23: "/techniques/nutrient-balanced-rotation",
+        24: "/techniques/rice-rice-with-pulses",
+        25: "/techniques/maize-wheat-rotation"
+      }
+    };
+
+
+    // Farming techniques data - ALL TECHNIQUES ADDED
+    const farmingTechniques = {
+      modern: [
+        {
+          id: 1,
+          title: "Hydroponics Farming",
+          whatItIs: "Growing plants without soil using mineral nutrient solutions",
+          whyUsed: "Saves water, space, and allows year-round cultivation",
+          benefit: "Higher yields in controlled environments",
+          images: [
+            "https://th.bing.com/th/id/OIP.G37tgeQqSNt7v2oPfj9ltQHaE7?w=264&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.G37tgeQqSNt7v2oPfj9ltQHaE7?w=264&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.G37tgeQqSNt7v2oPfj9ltQHaE7?w=264&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3"
+          ]
+        },
+        {
+          id: 2,
+          title: "Aeroponics",
+          whatItIs: "Growing plants in air/mist environment without soil",
+          whyUsed: "Maximizes oxygen to roots, reduces water usage",
+          benefit: "Faster growth rates and higher yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 3,
+          title: "Vertical Farming",
+          whatItIs: "Growing crops in vertically stacked layers",
+          whyUsed: "Maximizes space in urban areas",
+          benefit: "Reduces transportation costs and land use",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 4,
+          title: "Drip Irrigation",
+          whatItIs: "Precise water delivery directly to plant roots",
+          whyUsed: "Conserves water and reduces evaporation",
+          benefit: "Saves up to 60% water compared to traditional methods",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 5,
+          title: "Sprinkler Irrigation",
+          whatItIs: "Water distribution through pressurized sprinklers",
+          whyUsed: "Covers large areas efficiently",
+          benefit: "Uniform water distribution and labor saving",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 6,
+          title: "Precision Farming",
+          whatItIs: "Technology-driven approach using GPS and sensors",
+          whyUsed: "Optimizes inputs and maximizes outputs",
+          benefit: "Increases efficiency by 20-30%",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 7,
+          title: "Polyhouse Farming",
+          whatItIs: "Cultivation in covered structures with controlled climate",
+          whyUsed: "Protects crops from extreme weather",
+          benefit: "Year-round production and higher quality",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 8,
+          title: "Greenhouse Farming",
+          whatItIs: "Controlled environment agriculture in glass structures",
+          whyUsed: "Optimal growing conditions regardless of season",
+          benefit: "Higher yields and premium quality produce",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 9,
+          title: "Smart Fertigation",
+          whatItIs: "Combined fertilization and irrigation system",
+          whyUsed: "Precise nutrient delivery to plants",
+          benefit: "Reduces fertilizer usage by 30-40%",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 10,
+          title: "NFT Channel Farming",
+          whatItIs: "Nutrient Film Technique using shallow channels",
+          whyUsed: "Continuous flow of nutrient solution",
+          benefit: "Efficient for leafy greens and herbs",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 11,
+          title: "Drone Spraying",
+          whatItIs: "Using drones for precision application of pesticides and fertilizers",
+          whyUsed: "Improves efficiency and reduces human exposure",
+          benefit: "Saves time and reduces chemical usage by 30%",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 12,
+          title: "Mulching Farming",
+          whatItIs: "Covering soil with organic/inorganic materials",
+          whyUsed: "Conserves moisture and controls weeds",
+          benefit: "Improves soil health and reduces water usage",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 13,
+          title: "Micro-Irrigation",
+          whatItIs: "Low-pressure, low-volume irrigation systems",
+          whyUsed: "Precise water application to root zones",
+          benefit: "Water savings of 40-60% compared to flood irrigation",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 14,
+          title: "Aquaponics",
+          whatItIs: "Combined system of aquaculture and hydroponics",
+          whyUsed: "Creates symbiotic environment for fish and plants",
+          benefit: "Dual income from fish and crops",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 15,
+          title: "Protected Cultivation",
+          whatItIs: "Growing crops under protective structures",
+          whyUsed: "Shields from pests and adverse weather",
+          benefit: "Higher quality produce and extended seasons",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 16,
+          title: "Tissue Culture",
+          whatItIs: "Propagating plants from small tissue samples",
+          whyUsed: "Rapid multiplication of disease-free plants",
+          benefit: "Uniform, high-quality planting material",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 17,
+          title: "Smart Weather-Based Farming",
+          whatItIs: "Using weather data for agricultural decisions",
+          whyUsed: "Optimizes operations based on forecasts",
+          benefit: "Reduces crop losses and improves planning",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 18,
+          title: "Farm Mechanization",
+          whatItIs: "Using machinery for agricultural operations",
+          whyUsed: "Increases efficiency and reduces labor",
+          benefit: "Higher productivity and cost savings",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 19,
+          title: "Sensor-Based Soil Monitoring",
+          whatItIs: "Using sensors to track soil conditions",
+          whyUsed: "Real-time data for precise management",
+          benefit: "Optimized inputs and improved yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 20,
+          title: "Automated Irrigation",
+          whatItIs: "Computer-controlled watering systems",
+          whyUsed: "Precise scheduling and water conservation",
+          benefit: "Labor savings and optimal water use",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 21,
+          title: "Zero Budget Natural Farming",
+          whatItIs: "Farming without external inputs",
+          whyUsed: "Cost reduction and sustainability",
+          benefit: "Higher profits for small farmers",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 22,
+          title: "Conservation Agriculture",
+          whatItIs: "Farming practices that conserve resources",
+          whyUsed: "Sustainable production and soil health",
+          benefit: "Long-term productivity and environmental protection",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 23,
+          title: "Integrated Farming Systems",
+          whatItIs: "Combining crops, livestock, and fisheries",
+          whyUsed: "Diversification and resource optimization",
+          benefit: "Multiple income streams and risk reduction",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 24,
+          title: "Crop Rotation & Diversification",
+          whatItIs: "Growing different crops in sequence",
+          whyUsed: "Breaks pest cycles and improves soil",
+          benefit: "Sustainable yields and reduced inputs",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 25,
+          title: "Agroforestry",
+          whatItIs: "Integrating trees with crops/livestock",
+          whyUsed: "Biodiversity and additional income",
+          benefit: "Improved microclimate and soil fertility",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 26,
+          title: "Rainwater Harvesting",
+          whatItIs: "Collecting and storing rainwater for irrigation",
+          whyUsed: "Water security in rainfed areas",
+          benefit: "Reduced dependency on external water sources",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 27,
+          title: "Use of Biofertilizers",
+          whatItIs: "Using microorganisms to enhance soil fertility",
+          whyUsed: "Reduces chemical fertilizer dependency",
+          benefit: "Improved soil health and cost savings",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 28,
+          title: "Climate-Smart Agriculture",
+          whatItIs: "Adapting farming to climate change",
+          whyUsed: "Resilience to extreme weather events",
+          benefit: "Sustainable production in changing climate",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 29,
+          title: "Soil & Water Conservation",
+          whatItIs: "Practices to prevent erosion and conserve resources",
+          whyUsed: "Sustainable land management",
+          benefit: "Long-term productivity and environmental protection",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        }
+      ],
+      organic: [
+        {
+          id: 1,
+          title: "Natural Farming (ZBNF)",
+          whatItIs: "Zero budget natural farming using local resources",
+          whyUsed: "Eliminates external inputs and reduces costs",
+          benefit: "Increases profitability for small farmers",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 2,
+          title: "Vermicomposting",
+          whatItIs: "Using earthworms to convert organic waste into fertilizer",
+          whyUsed: "Creates nutrient-rich organic fertilizer",
+          benefit: "Improves soil health and reduces waste",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 3,
+          title: "Composting Method",
+          whatItIs: "Decomposing organic matter to create fertilizer",
+          whyUsed: "Recycles farm waste into valuable resource",
+          benefit: "Improves soil structure and fertility",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 4,
+          title: "Biofertilizer-Based Farming",
+          whatItIs: "Using beneficial microorganisms as fertilizers",
+          whyUsed: "Enhances nutrient availability to plants",
+          benefit: "Reduces chemical fertilizer requirement by 25-30%",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 5,
+          title: "Green Manuring",
+          whatItIs: "Growing and plowing green plants into soil",
+          whyUsed: "Adds organic matter and nutrients",
+          benefit: "Improves soil structure and fertility",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 6,
+          title: "Mulching (Organic)",
+          whatItIs: "Covering soil with organic materials",
+          whyUsed: "Conserves moisture and suppresses weeds",
+          benefit: "Improves soil health as it decomposes",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 7,
+          title: "Crop Residue Management",
+          whatItIs: "Managing leftover plant material after harvest",
+          whyUsed: "Recycles nutrients and protects soil",
+          benefit: "Reduces fertilizer needs and prevents erosion",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 8,
+          title: "Panchagavya Method",
+          whatItIs: "Using five cow products as bio-stimulant",
+          whyUsed: "Enhances plant growth and immunity",
+          benefit: "Improves yield quality and quantity",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 9,
+          title: "Jeevamrutham",
+          whatItIs: "Fermented microbial culture from cow dung and urine",
+          whyUsed: "Enriches soil with beneficial microorganisms",
+          benefit: "Improves soil health and plant growth",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 10,
+          title: "Biodynamic Farming",
+          whatItIs: "Holistic approach using cosmic rhythms",
+          whyUsed: "Creates self-sustaining farming system",
+          benefit: "Enhanced soil vitality and crop quality",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 11,
+          title: "Beejamrutham Treatment",
+          whatItIs: "Seed treatment with beneficial microorganisms",
+          whyUsed: "Protects seeds from soil-borne diseases",
+          benefit: "Better germination and healthy seedlings",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 12,
+          title: "Mixed Organic Cropping",
+          whatItIs: "Growing multiple crops together",
+          whyUsed: "Enhances biodiversity and reduces pests",
+          benefit: "Risk diversification and better resource use",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 13,
+          title: "Organic Pest Management",
+          whatItIs: "Using natural methods to control pests",
+          whyUsed: "Avoids chemical pesticides",
+          benefit: "Produces healthier food and protects environment",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 14,
+          title: "Organic Weed Control",
+          whatItIs: "Managing weeds without chemicals",
+          whyUsed: "Prevents chemical residue in soil and crops",
+          benefit: "Sustainable and environmentally friendly",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 15,
+          title: "Organic Soil Regeneration",
+          whatItIs: "Restoring soil health using organic methods",
+          whyUsed: "Reverses soil degradation",
+          benefit: "Long-term productivity and sustainability",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 16,
+          title: "Crop Rotation & Polyculture",
+          whatItIs: "Diverse cropping patterns in sequence",
+          whyUsed: "Breaks pest cycles and improves soil",
+          benefit: "Sustainable yields and biodiversity",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 17,
+          title: "Hydroponics (Organic Nutrients)",
+          whatItIs: "Soilless cultivation using organic nutrients",
+          whyUsed: "Combines technology with organic principles",
+          benefit: "Higher yields with organic certification",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 18,
+          title: "Agroforestry",
+          whatItIs: "Integrating trees with agricultural crops",
+          whyUsed: "Creates diverse, resilient ecosystems",
+          benefit: "Multiple products and environmental services",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 19,
+          title: "Organic Liquid Manures",
+          whatItIs: "Fermented plant extracts as fertilizers",
+          whyUsed: "Quick nutrient availability to plants",
+          benefit: "Rapid growth response and soil improvement",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 20,
+          title: "Seed Priming",
+          whatItIs: "Pre-sowing seed treatment for better germination",
+          whyUsed: "Improves seedling vigor and establishment",
+          benefit: "Higher crop stands and better yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 21,
+          title: "Plant Extract Biopesticides",
+          whatItIs: "Using plant extracts for pest control",
+          whyUsed: "Natural alternative to chemical pesticides",
+          benefit: "Effective pest control without residues",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 22,
+          title: "Mechanical Weed Control",
+          whatItIs: "Using tools and machinery for weed removal",
+          whyUsed: "Chemical-free weed management",
+          benefit: "Prevents soil and water contamination",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 23,
+          title: "Cover Cropping",
+          whatItIs: "Growing specific plants to cover soil",
+          whyUsed: "Prevents erosion and improves soil",
+          benefit: "Natural soil enrichment and weed suppression",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 24,
+          title: "Intercropping",
+          whatItIs: "Growing two or more crops simultaneously",
+          whyUsed: "Efficient space and resource utilization",
+          benefit: "Higher total productivity per unit area",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 25,
+          title: "Soil Solarization",
+          whatItIs: "Using solar heat to control soil pests",
+          whyUsed: "Non-chemical soil disinfection",
+          benefit: "Effective pest control without chemicals",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 26,
+          title: "Beneficial Fungi",
+          whatItIs: "Using mycorrhizal fungi for plant growth",
+          whyUsed: "Enhances nutrient uptake from soil",
+          benefit: "Improved plant health and reduced fertilizer need",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 27,
+          title: "Microbial Consortia",
+          whatItIs: "Combination of beneficial microorganisms",
+          whyUsed: "Multiple benefits for soil and plants",
+          benefit: "Comprehensive soil health improvement",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 28,
+          title: "Compost Tea",
+          whatItIs: "Liquid extract from compost",
+          whyUsed: "Rapid delivery of beneficial microbes",
+          benefit: "Quick soil and plant health improvement",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 29,
+          title: "Seedling Root Treatments",
+          whatItIs: "Treating seedling roots with beneficial microbes",
+          whyUsed: "Ensures healthy plant establishment",
+          benefit: "Better crop stands and early growth",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        }
+      ],
+      rotation: [
+        {
+          id: 1,
+          title: "Two-Crop Rotation",
+          whatItIs: "Alternating between two different crops",
+          whyUsed: "Breaks pest and disease cycles",
+          benefit: "Improves soil fertility and reduces input costs",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 2,
+          title: "Three-Crop Rotation",
+          whatItIs: "Rotating three different crops in sequence",
+          whyUsed: "Enhanced soil health and pest management",
+          benefit: "More diverse income and better resource use",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 3,
+          title: "Four-Crop Method",
+          whatItIs: "Systematic rotation of four different crops",
+          whyUsed: "Comprehensive soil nutrient management",
+          benefit: "Sustainable yields and reduced fertilizer need",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 4,
+          title: "Legume-Cereal Rotation",
+          whatItIs: "Alternating legumes with cereal crops",
+          whyUsed: "Legumes fix nitrogen in soil",
+          benefit: "Reduces fertilizer needs and improves yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 5,
+          title: "Cereal-Oilseed Rotation",
+          whatItIs: "Alternating cereal crops with oilseeds",
+          whyUsed: "Balances nutrient extraction from soil",
+          benefit: "Sustainable production and diverse income",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 6,
+          title: "Rice-Pulse Rotation",
+          whatItIs: "Alternating rice with pulse crops",
+          whyUsed: "Improves soil structure after rice cultivation",
+          benefit: "Breaks rice pest cycles and adds nitrogen",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 7,
+          title: "Vegetable Rotation",
+          whatItIs: "Rotating different vegetable families",
+          whyUsed: "Prevents soil-borne diseases in vegetables",
+          benefit: "Healthy crops and reduced pesticide use",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 8,
+          title: "Root-Leaf-Fruit Rotation",
+          whatItIs: "Rotating root, leaf, and fruit crops",
+          whyUsed: "Balances nutrient extraction from different soil depths",
+          benefit: "Optimal soil resource utilization",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 9,
+          title: "High-Value Crop Model",
+          whatItIs: "Rotating high-value commercial crops",
+          whyUsed: "Maximizes profit from limited land",
+          benefit: "Higher income per unit area",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 10,
+          title: "Fodder Rotation",
+          whatItIs: "Rotating fodder crops with other crops",
+          whyUsed: "Integrates livestock with crop production",
+          benefit: "Diversified income and nutrient recycling",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 11,
+          title: "Conservation Rotation",
+          whatItIs: "Rotation focused on soil conservation",
+          whyUsed: "Prevents erosion and maintains soil health",
+          benefit: "Long-term land productivity",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 12,
+          title: "Cash Crop Rotation",
+          whatItIs: "Rotating high-profit commercial crops",
+          whyUsed: "Economic sustainability and risk management",
+          benefit: "Stable income from farming",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 13,
+          title: "Short vs Long-Duration",
+          whatItIs: "Mixing short and long duration crops",
+          whyUsed: "Efficient use of growing season",
+          benefit: "Multiple harvests and continuous income",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 14,
+          title: "Water-Efficient Rotation",
+          whatItIs: "Selecting crops based on water requirements",
+          whyUsed: "Optimizes water usage in dry regions",
+          benefit: "Increases resilience to drought conditions",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 15,
+          title: "Organic-Compatible Rotation",
+          whatItIs: "Rotation suitable for organic farming",
+          whyUsed: "Maintains organic certification standards",
+          benefit: "Premium prices for organic produce",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 16,
+          title: "Maize-Soybean Rotation",
+          whatItIs: "Alternating maize with soybean crops",
+          whyUsed: "Soybean fixes nitrogen for subsequent maize",
+          benefit: "Reduced fertilizer cost and improved yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 17,
+          title: "Bajra-Lobia Rotation",
+          whatItIs: "Rotating pearl millet with cowpea",
+          whyUsed: "Suited for semi-arid regions",
+          benefit: "Sustainable production in low rainfall areas",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 18,
+          title: "Rice-Wheat-Green Manure",
+          whatItIs: "Three-crop rotation including green manure",
+          whyUsed: "Maintains soil fertility in intensive systems",
+          benefit: "Sustainable high yields with reduced inputs",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 19,
+          title: "Finger Millet-Pigeon Pea",
+          whatItIs: "Traditional rotation in rainfed areas",
+          whyUsed: "Well adapted to local conditions",
+          benefit: "Reliable yields with minimal inputs",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 20,
+          title: "Cumin-Cluster Bean",
+          whatItIs: "Rotation of spice with legume crop",
+          whyUsed: "High-value combination for small farmers",
+          benefit: "Good returns from limited land",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 21,
+          title: "Sesame-Psyllium Rotation",
+          whatItIs: "Rotating oilseed with medicinal crop",
+          whyUsed: "Diversified income sources",
+          benefit: "Higher profitability per unit area",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 22,
+          title: "Deep vs Shallow Root",
+          whatItIs: "Mixing deep and shallow rooted crops",
+          whyUsed: "Efficient use of soil profile nutrients",
+          benefit: "Better resource utilization and yields",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 23,
+          title: "Nutrient Balanced Rotation",
+          whatItIs: "Rotation that balances nutrient extraction",
+          whyUsed: "Maintains soil fertility long-term",
+          benefit: "Sustainable production without yield decline",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 24,
+          title: "Rice-Rice with Pulses",
+          whatItIs: "Double rice with pulse crop rotation",
+          whyUsed: "Intensive production system",
+          benefit: "High productivity from limited land",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        },
+        {
+          id: 25,
+          title: "Maize-Wheat Rotation",
+          whatItIs: "Classic rotation in temperate regions",
+          whyUsed: "Well-established and reliable system",
+          benefit: "Stable yields and proven practices",
+          images: [
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1585334956299-68d57f8de4a1?q=80&w=2070&auto=format&fit=crop",
+            "https://images.unsplash.com/photo-1591871937571-ee8c90e7c2d5?q=80&w=2070&auto=format&fit=crop"
+          ]
+        }
+      ]
+    };
+
+    // Function to create technique card
+    function createTechniqueCard(technique, category) {
+      const url = techniqueURLs[category][technique.id];
+
+      return `
+        <div class="technique-card">
+          <div class="card-content">
+            <div class="card-info">
+              <div>
+                <h3 class="technique-title">${technique.title}</h3>
+                <div class="technique-details">
+                  <div class="detail-item">
+                    <span class="detail-label">What it is:</span>
+                    <span class="detail-value">${technique.whatItIs}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Why used:</span>
+                    <span class="detail-value">${technique.whyUsed}</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Profit/Benefit:</span>
+                    <span class="detail-value">${technique.benefit}</span>
+                  </div>
+                </div>
+              </div>
+              <a href="${url}" class="btn btn-primary btn-explore">Explore More</a>
+            </div>
+            <div class="card-slider">
+              <div class="slider-track" id="slider-${technique.id}">
+                ${technique.images.map((img, index) =>
+        `<div class="slider-slide" style="background-image: url('${img}')"></div>`
+      ).join('')}
+              </div>
+              <div class="slider-nav">
+                ${technique.images.map((_, index) =>
+        `<div class="slider-dot ${index === 0 ? 'active' : ''}" data-slide="${index}"></div>`
+      ).join('')}
+              </div>
+              <div class="slider-arrows">
+                <div class="slider-arrow prev-arrow" data-technique="${technique.id}">‹</div>
+                <div class="slider-arrow next-arrow" data-technique="${technique.id}">›</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Function to populate techniques
+    function populateTechniques() {
+      // Modern farming techniques
+      const modernContainer = document.getElementById('modern-techniques');
+      modernContainer.innerHTML = farmingTechniques.modern.map(tech => createTechniqueCard(tech, 'modern')).join('');
+
+      // Organic farming techniques
+      const organicContainer = document.getElementById('organic-techniques');
+      organicContainer.innerHTML = farmingTechniques.organic.map(tech => createTechniqueCard(tech, 'organic')).join('');
+
+      // Crop rotation techniques
+      const rotationContainer = document.getElementById('rotation-techniques');
+      rotationContainer.innerHTML = farmingTechniques.rotation.map(tech => createTechniqueCard(tech, 'rotation')).join('');
+
+      // Initialize sliders
+      initializeSliders();
+    }
+
+    // Function to initialize sliders
+    function initializeSliders() {
+      // Set up auto-slide for each technique
+      Object.values(farmingTechniques).flat().forEach(technique => {
+        const sliderTrack = document.getElementById(`slider-${technique.id}`);
+        const dots = document.querySelectorAll(`#slider-${technique.id} ~ .slider-nav .slider-dot`);
+        let currentSlide = 0;
+
+        // Auto-slide every 3 seconds
+        const slideInterval = setInterval(() => {
+          currentSlide = (currentSlide + 1) % technique.images.length;
+          updateSlider(technique.id, currentSlide);
+        }, 3000);
+
+        // Manual navigation with dots
+        dots.forEach(dot => {
+          dot.addEventListener('click', () => {
+            const slideIndex = parseInt(dot.getAttribute('data-slide'));
+            currentSlide = slideIndex;
+            updateSlider(technique.id, currentSlide);
+            clearInterval(slideInterval); // Reset interval on manual interaction
+          });
+        });
+
+        // Manual navigation with arrows
+        document.querySelector(`.prev-arrow[data-technique="${technique.id}"]`).addEventListener('click', () => {
+          currentSlide = (currentSlide - 1 + technique.images.length) % technique.images.length;
+          updateSlider(technique.id, currentSlide);
+          clearInterval(slideInterval);
+        });
+
+        document.querySelector(`.next-arrow[data-technique="${technique.id}"]`).addEventListener('click', () => {
+          currentSlide = (currentSlide + 1) % technique.images.length;
+          updateSlider(technique.id, currentSlide);
+          clearInterval(slideInterval);
+        });
+      });
+    }
+
+    // Function to update slider position
+    function updateSlider(techniqueId, slideIndex) {
+      const sliderTrack = document.getElementById(`slider-${techniqueId}`);
+      const dots = document.querySelectorAll(`#slider-${techniqueId} ~ .slider-nav .slider-dot`);
+
+      sliderTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+      dots.forEach(dot => {
+        dot.classList.remove('active');
+        if (parseInt(dot.getAttribute('data-slide')) === slideIndex) {
+          dot.classList.add('active');
+        }
+      });
+    }
+
+    // Category switching functionality
+    document.querySelectorAll('.category-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        // Update active chip
+        document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        // Show selected category, hide others
+        const category = chip.getAttribute('data-category');
+        document.querySelectorAll('.technique-category').forEach(cat => {
+          cat.classList.add('hidden');
+        });
+        document.getElementById(`${category}-category`).classList.remove('hidden');
+      });
+    });
+
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', () => {
+      populateTechniques();
+    });
+  </script>
+</body>
+
+</html>

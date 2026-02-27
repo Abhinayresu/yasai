@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Terms & Conditions - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --secondary-color: #1c1c1c;
+            --text-muted: #718096;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #f1f3f5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 10px;
+            display: block;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1c1c1c 0%, #333 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #cbd5e0;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .sidebar h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 12px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+            display: block;
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .content section {
+            margin-bottom: 60px;
+        }
+
+        .content h2 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content h2 i {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 15px;
+            color: var(--primary-color);
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content ul {
+            margin: 20px 0 30px 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content li {
+            margin-bottom: 12px;
+        }
+
+        .protection-box {
+            background: #fff5f6;
+            border-left: 4px solid var(--primary-color);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .protection-box h4 {
+            color: #c53030;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        footer {
+            background: #fff;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Yasai<span>to farmers</span></a>
+        <div style="display:flex; gap:20px;">
+            <a href="authentication.html"
+                style="text-decoration:none; color:var(--text-muted); font-weight:600; font-size:14px;">Log In</a>
+            <a href="buypage.html"
+                style="text-decoration:none; color:var(--primary-color); font-weight:700; font-size:14px;">Marketplace</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Payment Terms & Conditions</h1>
+        <p>Full Version 1.0. Guidelines for secure, fair, and transparent agricultural commerce.</p>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <h4>Sections</h4>
+            <ul class="nav-links">
+                <li><a href="#acceptance" class="active">1. Acceptance</a></li>
+                <li><a href="#pricing">2. Pricing Transparency</a></li>
+                <li><a href="#farmer-protection">3. Farmer Protection</a></li>
+                <li><a href="#methods">4. Payment Methods</a></li>
+                <li><a href="#partial">5. Partial Payments</a></li>
+                <li><a href="#credit">6. Business Credit</a></li>
+                <li><a href="#failed">7. Failed Transactions</a></li>
+                <li><a href="#tax">8. Invoicing & Tax</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section id="acceptance">
+                <h2><i class="fas fa-check-double"></i> 1. Acceptance of Payment Terms</h2>
+                <p>By placing an order on Yasai, you agree to comply with all payment-related terms stated herein. These
+                    terms apply to Retailers, Wholesalers, Restaurants, Industries, and any other registered buyer
+                    category.</p>
+            </section>
+
+            <section id="pricing">
+                <h2><i class="fas fa-search-dollar"></i> 2. Pricing Transparency</h2>
+                <p>We believe in a fair price for both farmer and buyer.</p>
+                <ul>
+                    <li>All prices displayed are provided by farmers or vendors.</li>
+                    <li>Prices may fluctuate due to seasonal, agricultural, or supply-demand factors.</li>
+                    <li>Applicable taxes, delivery charges, and platform fees (if any) will be clearly displayed before
+                        final checkout.</li>
+                    <li>Buyers are responsible for reviewing the final payable amount before confirming payment.</li>
+                </ul>
+            </section>
+
+            <section id="farmer-protection">
+                <h2><i class="fas fa-shield-alt"></i> 3. Mandatory Delivery Charge Policy</h2>
+                <p>This policy is a core pillar of Yasai's commitment to farmer protection.</p>
+                <div class="protection-box">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Farmer Protection Clause</h4>
+                    <p>If a product has been dispatched and delivered successfully, the buyer is **mandatorily
+                        required** to pay the delivery charges. This rule exists because farmers bear harvesting,
+                        packaging, and transportation risks, and agricultural goods are perishable.</p>
+                </div>
+                <p>Even if the buyer refuses the order without valid documented reason or claims a change of mind,
+                    delivery charges must be paid. This policy protects farmer livelihood and ensures fair agricultural
+                    trade.</p>
+            </section>
+
+            <section id="methods">
+                <h2><i class="fas fa-wallet"></i> 4. Accepted Payment Methods</h2>
+                <p>Yasai supports a wide range of secure payment options:</p>
+                <ul>
+                    <li>Credit Card & Debit Card (Visa, Mastercard, Rupay)</li>
+                    <li>UPI (GPay, PhonePe, Paytm)</li>
+                    <li>Net Banking</li>
+                    <li>Direct Bank Transfer (For high-volume business orders)</li>
+                    <li>Yasai Wallet balance</li>
+                    <li>Partial Advance + Balance After Delivery (Eligible Accounts Only)</li>
+                </ul>
+                <p>All payments are subject to authorization and verification.</p>
+            </section>
+
+            <section id="partial">
+                <h2><i class="fas fa-percentage"></i> 5. Advance & Partial Payment Policy</h2>
+                <p>For advance-based orders, especially in bulk procurement:</p>
+                <ul>
+                    <li>A minimum percentage (typically 20–50%) must be paid before dispatch.</li>
+                    <li>Remaining amount must be paid within the agreed timeline upon delivery.</li>
+                </ul>
+                <p>Failure to clear dues may result in account suspension and restriction from placing new orders.</p>
+            </section>
+
+            <section id="credit">
+                <h2><i class="fas fa-file-invoice-dollar"></i> 6. Credit Facility (Business Accounts)</h2>
+                <p>Industries, Restaurants, and Wholesalers may be eligible for credit terms:</p>
+                <ul>
+                    <li>Credit approval is subject to verification of business credentials.</li>
+                    <li>Payment due dates are strictly enforced.</li>
+                    <li>Late payments may incur penalties and termination of credit access.</li>
+                </ul>
+            </section>
+
+            <section id="failed">
+                <h2><i class="fas fa-undo"></i> 7. Failed or Delayed Transactions</h2>
+                <p>If payment is debited but order is not confirmed:</p>
+                <ul>
+                    <li>Refund will be processed within 5–7 business days.</li>
+                    <li>Yasai is not responsible for banking network delays beyond our platform.</li>
+                </ul>
+            </section>
+
+            <section id="tax">
+                <h2><i class="fas fa-file-alt"></i> 8. Invoice & Taxation</h2>
+                <p>GST invoices are generated only if a valid GST number is provided during business registration.
+                    Invoices are available for download in your dashboard immediately after order confirmation.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="buypage.html">Marketplace</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="payment-terms.html" style="font-weight:700; color:var(--primary-color);">Payment
+                            Terms</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="refund-policy.html">Refund & Cancellation</a></li>
+                    <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
+                    <li><a href="data-protection.html">Data Protection</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>For Farmers</h4>
+                <ul class="footer-links">
+                    <li><a href="farmerpage.html">Sell on Yasai</a></li>
+                    <li><a href="vendor-agreement.html">Vendor Agreement</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Yasai Marketplace. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

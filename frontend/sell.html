@@ -1,0 +1,3816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasai - Seller Dashboard</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #1c1c1c;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section {
+      padding: 40px 0;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .d-flex {
+      display: flex;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ef4f5f;
+      color: white;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-primary:hover {
+      background-color: #d63d4d;
+      border-color: #d63d4d;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ef4f5f;
+      border: 1px solid #ef4f5f;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f6;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #1c1c1c;
+      border: 1px solid #e0e0e0;
+    }
+
+    .btn-outline:hover {
+      background-color: #f8f9fa;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    /* Header */
+    .custom-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: 80px;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .logo-main {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1c1c1c;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #828282;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-btn span {
+      height: 3px;
+      width: 100%;
+      background-color: #1c1c1c;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .user-name {
+      font-weight: 500;
+    }
+
+    /* Dashboard Layout */
+    .dashboard-container {
+      display: flex;
+      min-height: calc(100vh - 80px);
+    }
+
+    .sidebar {
+      width: 280px;
+      background: white;
+      box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+      padding: 20px 0;
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.collapsed {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-item {
+      padding: 12px 25px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar-item:hover {
+      background: #fff5f6;
+      color: #ef4f5f;
+    }
+
+    .sidebar-item.active {
+      background: #fff5f6;
+      color: #ef4f5f;
+      border-left-color: #ef4f5f;
+    }
+
+    .sidebar-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .sidebar-badge {
+      background: #ef4f5f;
+      color: white;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 30px;
+      margin-left: auto;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+    }
+
+    .main-content.expanded {
+      margin-left: 0;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #1c1c1c;
+    }
+
+    .page-subtitle {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    /* Dashboard Summary */
+    .dashboard-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      border-top: 4px solid #ef4f5f;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .summary-card h3 {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .summary-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1c1c1c;
+      margin-bottom: 5px;
+    }
+
+    .summary-change {
+      font-size: 12px;
+      color: #28a745;
+    }
+
+    .summary-change.negative {
+      color: #ef4f5f;
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .table-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .table-search {
+      padding: 8px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 250px;
+    }
+
+    .table-filters {
+      display: flex;
+      gap: 10px;
+      padding: 15px 20px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #eaeaea;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      padding: 8px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f8f9fa;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid #eaeaea;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-packed {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .status-delivered {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-cancelled {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .status-out {
+      background: #cce7ff;
+      color: #004085;
+    }
+
+    .stock-ok {
+      color: #28a745;
+      font-weight: 600;
+    }
+
+    .stock-low {
+      color: #ffc107;
+      font-weight: 600;
+    }
+
+    .stock-out {
+      color: #ef4f5f;
+      font-weight: 600;
+    }
+
+    /* Product Catalog */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      border: 1px solid #eaeaea;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-image {
+      height: 180px;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-name {
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+
+    .product-details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .product-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked+.toggle-slider {
+      background-color: #28a745;
+    }
+
+    input:checked+.toggle-slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Payment Cards */
+    .payment-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .payment-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #ef4f5f;
+    }
+
+    .payment-card h3 {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .payment-amount {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .payment-date {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Support Section */
+    .support-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .chat-container {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      padding: 15px 20px;
+      background: #f8f9fa;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      margin-bottom: 15px;
+      max-width: 80%;
+    }
+
+    .message.support {
+      align-self: flex-start;
+    }
+
+    .message.user {
+      align-self: flex-end;
+    }
+
+    .message-bubble {
+      padding: 10px 15px;
+      border-radius: 18px;
+      font-size: 14px;
+    }
+
+    .message.support .message-bubble {
+      background: #f1f1f1;
+      border-top-left-radius: 5px;
+    }
+
+    .message.user .message-bubble {
+      background: #ef4f5f;
+      color: white;
+      border-top-right-radius: 5px;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      border-top: 1px solid #eaeaea;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 20px;
+      margin-right: 10px;
+    }
+
+    .ticket-list {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Notifications */
+    .notifications-list {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .notification-item {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eaeaea;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .notification-item.unread {
+      background: #fff5f6;
+    }
+
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4f5f;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Settings Form */
+    .settings-form {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Inventory Options */
+    .inventory-options {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Reports & Analytics */
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .report-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #ef4f5f;
+    }
+
+    .report-card h3 {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .report-chart {
+      height: 200px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      margin-bottom: 15px;
+    }
+
+    /* Dashboard Widgets */
+    .dashboard-widgets {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .widget {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #ef4f5f;
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .widget-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .widget-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .widget-content {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Farm Visit Requests */
+    .visit-requests {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .visit-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #ef4f5f;
+    }
+
+    .visit-card h3 {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .visit-details {
+      margin-bottom: 15px;
+    }
+
+    .visit-detail {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .visit-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Order Type Badges */
+    .order-type {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .order-restaurant {
+      background: #e7f3ff;
+      color: #0066cc;
+    }
+
+    .order-retailer {
+      background: #e6f7ed;
+      color: #00a651;
+    }
+
+    .order-wholesaler {
+      background: #fff4e6;
+      color: #ff8c00;
+    }
+
+    /* Product Price Tiers */
+    .price-tiers {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .price-tier {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 6px;
+    }
+
+    .price-tier-label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .price-tier-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Photo Upload */
+    .photo-upload {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .photo-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      padding: 8px 15px;
+      background: #f8f9fa;
+      border: 1px dashed #e0e0e0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .upload-btn:hover {
+      background: #e9ecef;
+    }
+
+    /* Certificate Toggle */
+    .certificate-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #f4f6fb;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: #555;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #e23744;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #ebebeb;
+      padding-top: 20px;
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Page Sections */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    /* ===== NEW CONTRIBUTIONS FEATURE STYLES ===== */
+    .contributions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .contribution-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+      border: 1px solid #eaeaea;
+    }
+
+    .contribution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(239, 79, 95, 0.1);
+      border-color: #ef4f5f;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #fff5f6 0%, #ffffff 100%);
+      border-bottom: 1px solid #eaeaea;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .industry-badge {
+      background: #fff5f6;
+      color: #ef4f5f;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .product-tag {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .product-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .requirement-details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .detail-item {
+      text-align: center;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1c1c1c;
+    }
+
+    .price-highlight {
+      color: #ef4f5f;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .progress-section {
+      margin: 20px 0;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #f0f0f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #ef4f5f;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+
+    .contribution-form {
+      background: #fff5f6;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .contribution-input-group {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .contribution-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #ffd5d8;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      background: white;
+    }
+
+    .contribution-input:focus {
+      outline: none;
+      border-color: #ef4f5f;
+      box-shadow: 0 0 0 3px rgba(239, 79, 95, 0.1);
+    }
+
+    .max-hint {
+      font-size: 12px;
+      color: #ef4f5f;
+      margin-top: 8px;
+    }
+
+    .my-contributions {
+      margin-top: 40px;
+    }
+
+    .section-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .section-title-icon {
+      width: 40px;
+      height: 40px;
+      background: #ef4f5f;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .contribution-history-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #eaeaea;
+      transition: all 0.2s;
+    }
+
+    .contribution-history-card:hover {
+      border-color: #ef4f5f;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .history-industry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge-contribution {
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-accepted {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-pending-contribution {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .contribution-filters {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: fixed;
+        z-index: 1000;
+        transform: translateX(-100%);
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .support-container {
+        grid-template-columns: 1fr;
+      }
+
+      .contributions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .custom-header {
+        padding: 15px 20px;
+      }
+
+      .header-right .user-name {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .main-content {
+        padding: 20px 15px;
+      }
+
+      .dashboard-summary {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+
+      .table-filters {
+        flex-direction: column;
+      }
+
+      .table-search {
+        width: 100%;
+      }
+
+      .table-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .table-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .inventory-options {
+        flex-direction: column;
+      }
+
+      .price-tiers {
+        flex-direction: column;
+      }
+
+      .contribution-input-group {
+        flex-direction: column;
+      }
+
+      .contribution-input {
+        width: 100%;
+      }
+
+      .requirement-details {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .payment-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .reports-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-widgets {
+        grid-template-columns: 1fr;
+      }
+
+      .visit-requests {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="custom-header">
+    <div class="header-left">
+      <div class="mobile-menu-btn" id="mobileMenuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <div class="logo-container">
+        <span class="logo-main">Yasai</span>
+        <span class="logo-sub">to Farmers</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="user-profile">
+        <div class="user-avatar">SK</div>
+        <div class="user-name">Sunil Kumar</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active" data-page="dashboard">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Dashboard
+        </li>
+        <li class="sidebar-item" data-page="orders">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9 5H7C6.46957 5 5.96086 5.21071 5.58579 5.58579C5.21071 5.96086 5 6.46957 5 7V19C5 19.5304 5.21071 20.0391 5.58579 20.4142C5.96086 20.7893 6.46957 21 7 21H17C17.5304 21 18.0391 20.7893 18.4142 20.4142C18.7893 20.0391 19 19.5304 19 19V7C19 6.46957 18.7893 5.96086 18.4142 5.58579C18.0391 5.21071 17.5304 5 17 5H15"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 12V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Orders
+        </li>
+        <li class="sidebar-item" data-page="delivery">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 7L12 3L4 7V17L12 21L20 17V7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M12 21V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 9L12 12L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          Delivery Tracking
+        </li>
+        <li class="sidebar-item" data-page="inventory">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Inventory
+        </li>
+        <li class="sidebar-item" data-page="products">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 21 6 21H18C18.5304 21 19.0391 20.7893 19.4142 20.4142C19.7893 20.0391 20 19.5304 20 19V8L14 2Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M16 13H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M16 17H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M10 9H9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Product Catalog
+        </li>
+        <li class="sidebar-item" data-page="add-product">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 5V19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Add Product
+        </li>
+
+        <!-- NEW: Contributions Menu Item -->
+        <li class="sidebar-item" data-page="contributions">
+          <i class="fas fa-hand-holding-usd sidebar-icon" style="font-size: 18px;"></i>
+          Bulk Contributions
+          <span class="sidebar-badge">3 New</span>
+        </li>
+
+        <li class="sidebar-item" data-page="reports">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Reports & Analysis
+        </li>
+        <li class="sidebar-item" data-page="payments">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1V23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Payments
+        </li>
+        <li class="sidebar-item" data-page="support">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M21 11.5C21.0034 12.8199 20.6951 14.1219 20.1 15.3C19.3944 16.7118 18.3098 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1801 20.0035 9.87812 19.6951 8.7 19.1L3 21L4.9 15.3C4.30493 14.1219 3.99656 12.8199 4 11.5C4.00061 9.92179 4.44061 8.37488 5.27072 7.03258C6.10083 5.69028 7.28825 4.6056 8.7 3.90003C9.87812 3.30496 11.1801 2.99659 12.5 3.00003H13C15.0843 3.11502 17.053 3.99479 18.5291 5.47089C20.0052 6.94699 20.885 8.91568 21 11V11.5Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Support
+        </li>
+        <li class="sidebar-item" data-page="notifications">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Notifications
+        </li>
+        <li class="sidebar-item" data-page="farm-visits">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Farm Visit Requests
+        </li>
+        <li class="sidebar-item" data-page="learn">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 14l9-5-9-5-9 5 9 5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path
+              d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 14v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Learn
+        </li>
+        <li class="sidebar-item" data-page="settings">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M19.4 15C19.2667 15.933 18.991 16.84 18.583 17.687C18.2522 18.434 17.7586 19.096 17.1399 19.622C16.5213 20.148 15.7937 20.525 15.0094 20.724C14.2251 20.923 13.4048 20.939 12.6132 20.771C11.8216 20.602 11.0795 20.253 10.4449 19.75C9.81038 19.247 9.30037 18.604 8.955 17.874L7 13L12.4 11.8L14.2 7.2L16.8 8.6L16 10.6L19.4 15Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Settings
+        </li>
+        <li class="sidebar-item" data-page="logout">
+          <i class="fas fa-sign-out-alt sidebar-icon"></i>
+          Logout
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="page-section active">
+        <h1 class="page-title">Dashboard Overview</h1>
+        <p class="page-subtitle">Welcome back, Sunil! Here's what's happening with your business today.</p>
+
+        <div class="dashboard-summary">
+          <div class="summary-card">
+            <h3>Total Orders (Today)</h3>
+            <div class="summary-value">42</div>
+            <div class="summary-change">+12% from yesterday</div>
+          </div>
+          <div class="summary-card">
+            <h3>Pending Orders</h3>
+            <div class="summary-value">18</div>
+            <div class="summary-change">-5% from yesterday</div>
+          </div>
+          <div class="summary-card">
+            <h3>Completed Orders</h3>
+            <div class="summary-value">24</div>
+            <div class="summary-change">+8% from yesterday</div>
+          </div>
+          <div class="summary-card">
+            <h3>Active Deliveries</h3>
+            <div class="summary-value">7</div>
+            <div class="summary-change">+2 from yesterday</div>
+          </div>
+          <div class="summary-card">
+            <h3>Low Inventory Items</h3>
+            <div class="summary-value">5</div>
+            <div class="summary-change negative">Need restocking</div>
+          </div>
+          <div class="summary-card">
+            <h3>Total Sales Amount</h3>
+            <div class="summary-value">₹42,580</div>
+            <div class="summary-change">+15% from yesterday</div>
+          </div>
+          <div class="summary-card">
+            <h3>Next Payment Date</h3>
+            <div class="summary-value">15 Oct 2023</div>
+            <div class="summary-change">3 days remaining</div>
+          </div>
+        </div>
+
+        <div class="dashboard-widgets">
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Recent Orders</div>
+              <div class="widget-actions">
+                <button class="btn btn-sm btn-outline" onclick="showPage('orders')">View All</button>
+              </div>
+            </div>
+            <div class="widget-content">
+              <p>You have 18 pending orders to process</p>
+              <p>7 orders are out for delivery</p>
+              <p>24 orders completed today</p>
+            </div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Inventory Status</div>
+              <div class="widget-actions">
+                <button class="btn btn-sm btn-outline" onclick="showPage('inventory')">Manage</button>
+              </div>
+            </div>
+            <div class="widget-content">
+              <p>5 items are running low on stock</p>
+              <p>2 items are out of stock</p>
+              <p>Freshness alerts: 3 items</p>
+            </div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Farm Visit Requests</div>
+              <div class="widget-actions">
+                <button class="btn btn-sm btn-outline" onclick="showPage('farm-visits')">View All</button>
+              </div>
+            </div>
+            <div class="widget-content">
+              <p>3 new visit requests this week</p>
+              <p>Next scheduled visit: Oct 18</p>
+              <p>Total visitors this month: 12</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">Recent Orders</h2>
+            <div class="table-actions">
+              <button class="btn btn-primary" onclick="showPage('orders')">View All Orders</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Items</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-7842</td>
+                <td>Spice Symphony</td>
+                <td><span class="order-type order-restaurant">Restaurant</span></td>
+                <td>Tomatoes, Onions, Potatoes</td>
+                <td>₹1,250</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td><button class="btn btn-sm btn-outline">View</button></td>
+              </tr>
+              <tr>
+                <td>#ORD-7841</td>
+                <td>Fresh Mart</td>
+                <td><span class="order-type order-retailer">Retailer</span></td>
+                <td>Chicken, Eggs, Butter</td>
+                <td>₹2,150</td>
+                <td><span class="status-badge status-packed">Packed</span></td>
+                <td><button class="btn btn-sm btn-outline">View</button></td>
+              </tr>
+              <tr>
+                <td>#ORD-7840</td>
+                <td>Bulk Foods Ltd</td>
+                <td><span class="order-type order-wholesaler">Wholesaler</span></td>
+                <td>Carrots, Cabbage, Broccoli</td>
+                <td>₹850</td>
+                <td><span class="status-badge status-out">Out for Delivery</span></td>
+                <td><button class="btn btn-sm btn-outline">Track</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section id="orders" class="page-section">
+        <h1 class="page-title">Orders Management</h1>
+        <p class="page-subtitle">Manage all your orders from restaurants, retailers, and wholesalers</p>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">All Orders</h2>
+            <div class="table-actions">
+              <input type="text" class="table-search" placeholder="Search by order ID or customer...">
+              <button class="btn btn-primary">Export</button>
+            </div>
+          </div>
+          <div class="table-filters">
+            <select class="filter-select" id="orderTypeFilter">
+              <option value="all">All Types</option>
+              <option value="restaurant">Restaurants</option>
+              <option value="retailer">Retailers</option>
+              <option value="wholesaler">Wholesalers</option>
+            </select>
+            <select class="filter-select" id="orderStatusFilter">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="packed">Packed</option>
+              <option value="out">Out for Delivery</option>
+              <option value="delivered">Delivered</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <input type="date" class="filter-select">
+            <button class="btn btn-outline" id="applyFilters">Apply Filters</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Type</th>
+                <th>Items Ordered</th>
+                <th>Quantity</th>
+                <th>Order Amount</th>
+                <th>Status</th>
+                <th>Delivery Partner</th>
+                <th>Delivery ETA</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#ORD-7842</td>
+                <td>Spice Symphony</td>
+                <td><span class="order-type order-restaurant">Restaurant</span></td>
+                <td>Tomatoes, Onions, Potatoes</td>
+                <td>10kg, 5kg, 8kg</td>
+                <td>₹1,250</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td>-</td>
+                <td>-</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">View</button>
+                  <button class="btn btn-sm btn-primary">Update</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-7841</td>
+                <td>Fresh Mart</td>
+                <td><span class="order-type order-retailer">Retailer</span></td>
+                <td>Chicken, Eggs, Butter</td>
+                <td>5kg, 2 dozen, 1kg</td>
+                <td>₹2,150</td>
+                <td><span class="status-badge status-packed">Packed</span></td>
+                <td>FastDeliver</td>
+                <td>Today, 4:30 PM</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">View</button>
+                  <button class="btn btn-sm btn-primary">Mark Dispatched</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-7840</td>
+                <td>Bulk Foods Ltd</td>
+                <td><span class="order-type order-wholesaler">Wholesaler</span></td>
+                <td>Carrots, Cabbage, Broccoli</td>
+                <td>3kg, 2kg, 2kg</td>
+                <td>₹850</td>
+                <td><span class="status-badge status-out">Out for Delivery</span></td>
+                <td>QuickShip</td>
+                <td>Today, 3:15 PM</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">View</button>
+                  <button class="btn btn-sm btn-outline">Track</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#ORD-7839</td>
+                <td>Urban Kitchen</td>
+                <td><span class="order-type order-restaurant">Restaurant</span></td>
+                <td>Rice, Flour, Oil</td>
+                <td>25kg, 10kg, 5L</td>
+                <td>₹3,450</td>
+                <td><span class="status-badge status-delivered">Delivered</span></td>
+                <td>SpeedyLogistics</td>
+                <td>Delivered at 11:20 AM</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">View</button>
+                  <button class="btn btn-sm btn-outline">Invoice</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Delivery Tracking Section -->
+      <section id="delivery" class="page-section">
+        <h1 class="page-title">Delivery Tracking</h1>
+        <p class="page-subtitle">Track all your active and completed deliveries</p>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">Active Deliveries</h2>
+            <div class="table-actions">
+              <button class="btn btn-primary" id="refreshDeliveries">Refresh</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Delivery ID</th>
+                <th>Customer</th>
+                <th>Assigned Partner</th>
+                <th>Pickup Time</th>
+                <th>Estimated Drop Time</th>
+                <th>Current Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#DEL-4215</td>
+                <td>Spice Symphony</td>
+                <td>FastDeliver (Rajesh)</td>
+                <td>Today, 2:15 PM</td>
+                <td>Today, 4:30 PM</td>
+                <td>In Transit</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">Contact</button>
+                  <button class="btn btn-sm btn-secondary">Report Issue</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#DEL-4214</td>
+                <td>Fresh Mart</td>
+                <td>QuickShip (Anil)</td>
+                <td>Today, 1:45 PM</td>
+                <td>Today, 3:15 PM</td>
+                <td>Out for Delivery</td>
+                <td>
+                  <button class="btn btn-sm btn-outline">Contact</button>
+                  <button class="btn btn-sm btn-secondary">Report Issue</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-container" style="margin-top: 30px;">
+          <div class="table-header">
+            <h2 class="table-title">Completed Deliveries</h2>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Delivery ID</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Delivery Partner</th>
+                <th>Delivered On</th>
+                <th>Rating</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#DEL-4213</td>
+                <td>Spice Symphony</td>
+                <td><span class="order-type order-restaurant">Restaurant</span></td>
+                <td>SpeedyLogistics</td>
+                <td>Today, 11:20 AM</td>
+                <td>★★★★☆</td>
+                <td><button class="btn btn-sm btn-outline">Details</button></td>
+              </tr>
+              <tr>
+                <td>#DEL-4212</td>
+                <td>Urban Kitchen</td>
+                <td><span class="order-type order-restaurant">Restaurant</span></td>
+                <td>FastDeliver</td>
+                <td>Yesterday, 3:45 PM</td>
+                <td>★★★★★</td>
+                <td><button class="btn btn-sm btn-outline">Details</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Inventory Section -->
+      <section id="inventory" class="page-section">
+        <h1 class="page-title">Inventory Management</h1>
+        <p class="page-subtitle">Manage your stock levels and monitor inventory status across all categories</p>
+
+        <div class="inventory-options">
+          <button class="btn btn-primary" onclick="showPage('add-product')">Add New Item</button>
+          <button class="btn btn-outline" id="lowStockAlert">Low Inventory Alert</button>
+          <button class="btn btn-outline" id="adjustPricing">Adjust to Market Pricing</button>
+          <button class="btn btn-outline" id="stockHistory">Stock History</button>
+          <button class="btn btn-outline" id="bulkUpdate">Bulk Update</button>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">Current Inventory</h2>
+            <div class="table-actions">
+              <input type="text" class="table-search" placeholder="Search products...">
+              <button class="btn btn-primary">Export</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Current Stock</th>
+                <th>Min Stock Level</th>
+                <th>Harvested Date</th>
+                <th>Freshness</th>
+                <th>Stock Status</th>
+                <th>Last Updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tomatoes</td>
+                <td>Vegetables & Fruits</td>
+                <td>25 kg</td>
+                <td>10 kg</td>
+                <td>Oct 10, 2023</td>
+                <td>Fresh (2 days)</td>
+                <td class="stock-ok">OK</td>
+                <td>Today, 9:30 AM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Tomatoes')">Update Stock</button></td>
+              </tr>
+              <tr>
+                <td>Onions</td>
+                <td>Vegetables & Fruits</td>
+                <td>8 kg</td>
+                <td>15 kg</td>
+                <td>Oct 5, 2023</td>
+                <td>Good (7 days)</td>
+                <td class="stock-low">Low</td>
+                <td>Today, 9:30 AM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Onions')">Update Stock</button></td>
+              </tr>
+              <tr>
+                <td>Potatoes</td>
+                <td>Vegetables & Fruits</td>
+                <td>12 kg</td>
+                <td>10 kg</td>
+                <td>Oct 8, 2023</td>
+                <td>Fresh (4 days)</td>
+                <td class="stock-ok">OK</td>
+                <td>Today, 9:30 AM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Potatoes')">Update Stock</button></td>
+              </tr>
+              <tr>
+                <td>Carrots</td>
+                <td>Vegetables & Fruits</td>
+                <td>3 kg</td>
+                <td>5 kg</td>
+                <td>Oct 11, 2023</td>
+                <td>Very Fresh (1 day)</td>
+                <td class="stock-low">Low</td>
+                <td>Today, 9:30 AM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Carrots')">Update Stock</button></td>
+              </tr>
+              <tr>
+                <td>Chicken</td>
+                <td>Chicken & Eggs</td>
+                <td>0 kg</td>
+                <td>5 kg</td>
+                <td>-</td>
+                <td>-</td>
+                <td class="stock-out">Out of Stock</td>
+                <td>Yesterday, 4:15 PM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Chicken')">Update Stock</button></td>
+              </tr>
+              <tr>
+                <td>Basmati Rice</td>
+                <td>Rice & Rice Products</td>
+                <td>50 kg</td>
+                <td>20 kg</td>
+                <td>Sep 15, 2023</td>
+                <td>Good (25 days)</td>
+                <td class="stock-ok">OK</td>
+                <td>Today, 9:30 AM</td>
+                <td><button class="btn btn-sm btn-outline" onclick="updateStock('Basmati Rice')">Update Stock</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Product Catalog Section -->
+      <section id="products" class="page-section">
+        <h1 class="page-title">Product Catalog</h1>
+        <p class="page-subtitle">Manage your product listings and inventory across all customer types</p>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">All Products</h2>
+            <div class="table-actions">
+              <button class="btn btn-primary" onclick="showPage('add-product')">Add New Product</button>
+            </div>
+          </div>
+          <div class="products-grid" id="productsGrid">
+            <div class="product-card">
+              <div class="product-image">Tomatoes Image</div>
+              <div class="product-info">
+                <div class="product-name">Fresh Tomatoes</div>
+                <div class="price-tiers">
+                  <div class="price-tier">
+                    <div class="price-tier-label">Restaurant</div>
+                    <div class="price-tier-value">₹45/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Retailer</div>
+                    <div class="price-tier-value">₹40/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Wholesaler</div>
+                    <div class="price-tier-value">₹35/kg</div>
+                  </div>
+                </div>
+                <div class="product-details">
+                  <span>Category: Vegetables & Fruits</span>
+                  <span>Stock: 25 kg</span>
+                </div>
+                <div class="product-actions">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button class="btn btn-sm btn-outline" onclick="editProduct('Fresh Tomatoes')">Edit</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-image">Onions Image</div>
+              <div class="product-info">
+                <div class="product-name">Organic Onions</div>
+                <div class="price-tiers">
+                  <div class="price-tier">
+                    <div class="price-tier-label">Restaurant</div>
+                    <div class="price-tier-value">₹30/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Retailer</div>
+                    <div class="price-tier-value">₹28/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Wholesaler</div>
+                    <div class="price-tier-value">₹25/kg</div>
+                  </div>
+                </div>
+                <div class="product-details">
+                  <span>Category: Vegetables & Fruits</span>
+                  <span>Stock: 8 kg</span>
+                </div>
+                <div class="product-actions">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button class="btn btn-sm btn-outline" onclick="editProduct('Organic Onions')">Edit</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-image">Potatoes Image</div>
+              <div class="product-info">
+                <div class="product-name">Fresh Potatoes</div>
+                <div class="price-tiers">
+                  <div class="price-tier">
+                    <div class="price-tier-label">Restaurant</div>
+                    <div class="price-tier-value">₹25/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Retailer</div>
+                    <div class="price-tier-value">₹22/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Wholesaler</div>
+                    <div class="price-tier-value">₹20/kg</div>
+                  </div>
+                </div>
+                <div class="product-details">
+                  <span>Category: Vegetables & Fruits</span>
+                  <span>Stock: 12 kg</span>
+                </div>
+                <div class="product-actions">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button class="btn btn-sm btn-outline" onclick="editProduct('Fresh Potatoes')">Edit</button>
+                </div>
+              </div>
+            </div>
+            <div class="product-card">
+              <div class="product-image">Carrots Image</div>
+              <div class="product-info">
+                <div class="product-name">Fresh Carrots</div>
+                <div class="price-tiers">
+                  <div class="price-tier">
+                    <div class="price-tier-label">Restaurant</div>
+                    <div class="price-tier-value">₹60/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Retailer</div>
+                    <div class="price-tier-value">₹55/kg</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Wholesaler</div>
+                    <div class="price-tier-value">₹50/kg</div>
+                  </div>
+                </div>
+                <div class="product-details">
+                  <span>Category: Vegetables & Fruits</span>
+                  <span>Stock: 3 kg</span>
+                </div>
+                <div class="product-actions">
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button class="btn btn-sm btn-outline" onclick="editProduct('Fresh Carrots')">Edit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Product Section -->
+      <section id="add-product" class="page-section">
+        <h1 class="page-title">Add New Product</h1>
+        <p class="page-subtitle">Add a new product to your catalog with detailed information</p>
+
+        <div class="settings-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="newName" class="form-control" placeholder="Enter product name">
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select class="form-control" id="newCategory">
+                <option value="">Select Category</option>
+                <option>Vegetables & Fruits</option>
+                <option>Pulses</option>
+                <option>Flour</option>
+                <option>Dairy</option>
+                <option>Dry Fruits & Nuts</option>
+                <option>Chicken and Eggs</option>
+                <option>Rice and Rice Products</option>
+                <option>Fish, Prawns and Sea Food</option>
+                <option>Mutton, Duck, and Lamb</option>
+                <option>Masala, Salt and Sugar</option>
+                <option>Edible Oils</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price for Restaurants (per unit)</label>
+              <input type="number" id="priceRestaurant" class="form-control" placeholder="Enter price">
+            </div>
+            <div class="form-group">
+              <label>Price for Retailers (per unit)</label>
+              <input type="number" id="priceRetailer" class="form-control" placeholder="Enter price">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price for Wholesalers (per unit)</label>
+              <input type="number" id="priceWholesaler" class="form-control" placeholder="Enter price">
+            </div>
+            <div class="form-group">
+              <label>Unit</label>
+              <select class="form-control" id="newUnit">
+                <option>kg</option>
+                <option>gram</option>
+                <option>piece</option>
+                <option>dozen</option>
+                <option>liter</option>
+                <option>pack</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Current Stock</label>
+              <input type="number" id="newStock" class="form-control" placeholder="Enter current stock">
+            </div>
+            <div class="form-group">
+              <label>Minimum Stock Level</label>
+              <input type="number" id="minStock" class="form-control" placeholder="Enter minimum stock level">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Harvested Date</label>
+              <input type="date" id="harvestDate" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Fertilizers Used</label>
+              <input type="text" id="fertilizers" class="form-control" placeholder="Enter fertilizers used">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Product Description</label>
+            <textarea id="productDesc" class="form-control" rows="4"
+              placeholder="Enter product description including quality, freshness, and any special features"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Product Image</label>
+            <input type="file" id="productImage" class="form-control">
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary" onclick="submitNewProduct()">Add Product</button>
+            <button class="btn btn-outline" onclick="showPage('products')">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: Contributions Section -->
+      <section id="contributions" class="page-section">
+        <h1 class="page-title">Bulk Contributions Hub</h1>
+        <p class="page-subtitle">Partner with industries to fulfill large orders - contribute your produce and earn
+          together</p>
+
+        <div class="contribution-filters">
+          <select class="filter-select">
+            <option>All Products</option>
+            <option>Vegetables</option>
+            <option>Fruits</option>
+            <option>Grains</option>
+            <option>Dairy</option>
+          </select>
+          <select class="filter-select">
+            <option>Sort by: Latest</option>
+            <option>Price: High to Low</option>
+            <option>Price: Low to High</option>
+            <option>Ending Soon</option>
+          </select>
+        </div>
+
+        <!-- Active Contribution Requirements -->
+        <div class="contributions-grid" id="requirementsGrid">
+          <!-- Contribution 1: Tomatoes -->
+          <div class="contribution-card">
+            <div class="card-header">
+              <span class="industry-badge">
+                <i class="fas fa-building"></i> FreshFarms Industries
+              </span>
+              <span class="product-tag">
+                <i class="fas fa-clock"></i> Ends in 3 days
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="product-title">
+                <i class="fas fa-leaf" style="color: #ef4f5f;"></i>
+                Fresh Organic Tomatoes
+              </div>
+              <div class="requirement-details">
+                <div class="detail-item">
+                  <div class="detail-label">Required</div>
+                  <div class="detail-value">1,000 kg</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Price/kg</div>
+                  <div class="detail-value price-highlight">₹45</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Total Value</div>
+                  <div class="detail-value">₹45,000</div>
+                </div>
+              </div>
+
+              <div class="progress-section">
+                <div class="progress-header">
+                  <span>Committed</span>
+                  <span style="font-weight: 700; color: #ef4f5f;">650/1000 kg</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                  <span style="font-size: 12px; color: #666;">5 farmers contributed</span>
+                  <span style="font-size: 12px; color: #ef4f5f;">350 kg still needed</span>
+                </div>
+              </div>
+
+              <div class="contribution-form">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                  <i class="fas fa-hand-holding-heart" style="color: #ef4f5f;"></i>
+                  <span style="font-weight: 600;">Your Contribution</span>
+                </div>
+                <div class="contribution-input-group">
+                  <input type="number" class="contribution-input" id="contributeTomato"
+                    placeholder="Enter quantity (kg)" min="10" max="350">
+                  <button class="btn btn-primary"
+                    onclick="contributeToRequirement('Fresh Organic Tomatoes', 45, 'contributeTomato')">
+                    Commit
+                  </button>
+                </div>
+                <div class="max-hint">
+                  <i class="fas fa-info-circle"></i> Min 10 kg • Available: 350 kg
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contribution 2: Onions -->
+          <div class="contribution-card">
+            <div class="card-header">
+              <span class="industry-badge">
+                <i class="fas fa-building"></i> Spice Symphony
+              </span>
+              <span class="product-tag">
+                <i class="fas fa-clock"></i> Ends in 5 days
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="product-title">
+                <i class="fas fa-leaf" style="color: #ef4f5f;"></i>
+                Premium Red Onions
+              </div>
+              <div class="requirement-details">
+                <div class="detail-item">
+                  <div class="detail-label">Required</div>
+                  <div class="detail-value">800 kg</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Price/kg</div>
+                  <div class="detail-value price-highlight">₹32</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Total Value</div>
+                  <div class="detail-value">₹25,600</div>
+                </div>
+              </div>
+
+              <div class="progress-section">
+                <div class="progress-header">
+                  <span>Committed</span>
+                  <span style="font-weight: 700; color: #ef4f5f;">300/800 kg</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-fill" style="width: 37.5%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                  <span style="font-size: 12px; color: #666;">3 farmers contributed</span>
+                  <span style="font-size: 12px; color: #ef4f5f;">500 kg still needed</span>
+                </div>
+              </div>
+
+              <div class="contribution-form">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                  <i class="fas fa-hand-holding-heart" style="color: #ef4f5f;"></i>
+                  <span style="font-weight: 600;">Your Contribution</span>
+                </div>
+                <div class="contribution-input-group">
+                  <input type="number" class="contribution-input" id="contributeOnion" placeholder="Enter quantity (kg)"
+                    min="10" max="500">
+                  <button class="btn btn-primary"
+                    onclick="contributeToRequirement('Premium Red Onions', 32, 'contributeOnion')">
+                    Commit
+                  </button>
+                </div>
+                <div class="max-hint">
+                  <i class="fas fa-info-circle"></i> Min 10 kg • Available: 500 kg
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contribution 3: Potatoes -->
+          <div class="contribution-card">
+            <div class="card-header">
+              <span class="industry-badge">
+                <i class="fas fa-building"></i> QuickBite Restaurants
+              </span>
+              <span class="product-tag">
+                <i class="fas fa-clock"></i> Ends in 2 days
+              </span>
+            </div>
+            <div class="card-body">
+              <div class="product-title">
+                <i class="fas fa-leaf" style="color: #ef4f5f;"></i>
+                Fresh Potatoes
+              </div>
+              <div class="requirement-details">
+                <div class="detail-item">
+                  <div class="detail-label">Required</div>
+                  <div class="detail-value">600 kg</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Price/kg</div>
+                  <div class="detail-value price-highlight">₹28</div>
+                </div>
+                <div class="detail-item">
+                  <div class="detail-label">Total Value</div>
+                  <div class="detail-value">₹16,800</div>
+                </div>
+              </div>
+
+              <div class="progress-section">
+                <div class="progress-header">
+                  <span>Committed</span>
+                  <span style="font-weight: 700; color: #ef4f5f;">450/600 kg</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                  <span style="font-size: 12px; color: #666;">4 farmers contributed</span>
+                  <span style="font-size: 12px; color: #ef4f5f;">150 kg still needed</span>
+                </div>
+              </div>
+
+              <div class="contribution-form">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                  <i class="fas fa-hand-holding-heart" style="color: #ef4f5f;"></i>
+                  <span style="font-weight: 600;">Your Contribution</span>
+                </div>
+                <div class="contribution-input-group">
+                  <input type="number" class="contribution-input" id="contributePotato"
+                    placeholder="Enter quantity (kg)" min="10" max="150">
+                  <button class="btn btn-primary"
+                    onclick="contributeToRequirement('Fresh Potatoes', 28, 'contributePotato')">
+                    Commit
+                  </button>
+                </div>
+                <div class="max-hint">
+                  <i class="fas fa-info-circle"></i> Min 10 kg • Available: 150 kg
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Contributions Section -->
+        <div class="my-contributions">
+          <div class="section-title-wrapper">
+            <div class="section-title-icon">
+              <i class="fas fa-history"></i>
+            </div>
+            <h2 class="section-title" style="font-size: 22px; font-weight: 700;">My Active Contributions</h2>
+          </div>
+
+          <div id="myContributionsContainer">
+            <!-- Sample Contribution 1 -->
+            <div class="contribution-history-card">
+              <div class="history-header">
+                <div class="history-industry">
+                  <div
+                    style="width: 45px; height: 45px; background: #fff5f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ef4f5f; font-size: 20px;">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-weight: 700; margin-bottom: 4px;">FreshFarms Industries</h4>
+                    <p style="font-size: 13px; color: #666;">Fresh Organic Tomatoes</p>
+                  </div>
+                </div>
+                <span class="status-badge-contribution status-accepted">
+                  <i class="fas fa-check-circle"></i> Accepted
+                </span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 55px;">
+                <div>
+                  <span style="font-size: 14px; color: #666;">Your Contribution</span>
+                  <div style="display: flex; align-items: baseline; gap: 10px;">
+                    <span style="font-size: 24px; font-weight: 700; color: #ef4f5f;">100 kg</span>
+                    <span style="font-size: 16px; font-weight: 600;">₹4,500</span>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 13px; color: #666;">Expected Pickup</span>
+                  <div style="font-weight: 600;">Tomorrow, 7-10 AM</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sample Contribution 2 -->
+            <div class="contribution-history-card">
+              <div class="history-header">
+                <div class="history-industry">
+                  <div
+                    style="width: 45px; height: 45px; background: #fff5f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ef4f5f; font-size: 20px;">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-weight: 700; margin-bottom: 4px;">Spice Symphony</h4>
+                    <p style="font-size: 13px; color: #666;">Premium Red Onions</p>
+                  </div>
+                </div>
+                <span class="status-badge-contribution status-pending-contribution">
+                  <i class="fas fa-clock"></i> Pending Confirmation
+                </span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 55px;">
+                <div>
+                  <span style="font-size: 14px; color: #666;">Your Contribution</span>
+                  <div style="display: flex; align-items: baseline; gap: 10px;">
+                    <span style="font-size: 24px; font-weight: 700; color: #ef4f5f;">50 kg</span>
+                    <span style="font-size: 16px; font-weight: 600;">₹1,600</span>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 13px; color: #666;">Requested on</span>
+                  <div style="font-weight: 600;">Today, 11:30 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports & Analysis Section -->
+      <section id="reports" class="page-section">
+        <h1 class="page-title">Reports & Analysis</h1>
+        <p class="page-subtitle">Analyze your business performance with detailed reports and insights</p>
+
+        <div class="reports-grid">
+          <div class="report-card">
+            <h3>Sales Overview</h3>
+            <div class="report-chart">
+              <div
+                style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                <div style="font-size: 14px; margin-bottom: 10px;">Monthly Sales Trend</div>
+                <div style="width: 80%; height: 2px; background: #ef4f5f; margin-bottom: 5px;"></div>
+                <div style="width: 70%; height: 2px; background: #ef4f5f; margin-bottom: 5px;"></div>
+                <div style="width: 90%; height: 2px; background: #ef4f5f; margin-bottom: 5px;"></div>
+                <div style="width: 60%; height: 2px; background: #ef4f5f;"></div>
+              </div>
+            </div>
+            <p>Total sales: ₹1,42,580</p>
+            <p>Growth: +15% from last month</p>
+            <button class="btn btn-sm btn-outline">View Details</button>
+          </div>
+          <div class="report-card">
+            <h3>Order Trends</h3>
+            <div class="report-chart">
+              <div
+                style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                <div style="font-size: 14px; margin-bottom: 10px;">Orders by Customer Type</div>
+                <div style="display: flex; gap: 5px; align-items: end;">
+                  <div style="width: 20px; height: 60px; background: #0066cc;"></div>
+                  <div style="width: 20px; height: 40px; background: #00a651;"></div>
+                  <div style="width: 20px; height: 30px; background: #ff8c00;"></div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                  <div style="font-size: 10px;">Restaurants</div>
+                  <div style="font-size: 10px;">Retailers</div>
+                  <div style="font-size: 10px;">Wholesalers</div>
+                </div>
+              </div>
+            </div>
+            <p>Average orders per day: 42</p>
+            <p>Restaurants: 60% | Retailers: 25% | Wholesalers: 15%</p>
+            <button class="btn btn-sm btn-outline">View Details</button>
+          </div>
+          <div class="report-card">
+            <h3>Top Products</h3>
+            <div class="report-chart">
+              <div
+                style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                <div style="font-size: 14px; margin-bottom: 10px;">Revenue by Product</div>
+                <div style="width: 80%; background: #f1f1f1; border-radius: 10px; overflow: hidden;">
+                  <div style="height: 20px; background: #ef4f5f; width: 70%;"></div>
+                </div>
+                <div style="width: 80%; background: #f1f1f1; border-radius: 10px; overflow: hidden; margin-top: 5px;">
+                  <div style="height: 20px; background: #ef4f5f; width: 50%;"></div>
+                </div>
+                <div style="width: 80%; background: #f1f1f1; border-radius: 10px; overflow: hidden; margin-top: 5px;">
+                  <div style="height: 20px; background: #ef4f5f; width: 30%;"></div>
+                </div>
+              </div>
+            </div>
+            <p>Best seller: Tomatoes (₹24,500)</p>
+            <p>Top 3 products contribute 65% of revenue</p>
+            <button class="btn btn-sm btn-outline">View Details</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">Detailed Reports</h2>
+            <div class="table-actions">
+              <button class="btn btn-primary" id="generateReport">Generate Report</button>
+              <button class="btn btn-outline">Export</button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Report Type</th>
+                <th>Period</th>
+                <th>Generated On</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Monthly Sales Report</td>
+                <td>September 2023</td>
+                <td>Oct 1, 2023</td>
+                <td><button class="btn btn-sm btn-outline">Download</button></td>
+              </tr>
+              <tr>
+                <td>Inventory Analysis</td>
+                <td>Last 30 days</td>
+                <td>Oct 5, 2023</td>
+                <td><button class="btn btn-sm btn-outline">Download</button></td>
+              </tr>
+              <tr>
+                <td>Customer Insights</td>
+                <td>Q3 2023</td>
+                <td>Oct 10, 2023</td>
+                <td><button class="btn btn-sm btn-outline">Download</button></td>
+              </tr>
+              <tr>
+                <td>Product Performance</td>
+                <td>Last 90 days</td>
+                <td>Oct 12, 2023</td>
+                <td><button class="btn btn-sm btn-outline">Download</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Payments Section -->
+      <section id="payments" class="page-section">
+        <h1 class="page-title">Payments</h1>
+        <p class="page-subtitle">Track your earnings and payment history</p>
+
+        <div class="payment-cards">
+          <div class="payment-card">
+            <h3>Total Earnings</h3>
+            <div class="payment-amount">₹1,42,580</div>
+            <div class="payment-date">Lifetime earnings</div>
+          </div>
+          <div class="payment-card">
+            <h3>Pending Payouts</h3>
+            <div class="payment-amount">₹24,350</div>
+            <div class="payment-date">Will be processed on 15 Oct</div>
+          </div>
+          <div class="payment-card">
+            <h3>Last Payment Received</h3>
+            <div class="payment-amount">₹18,720</div>
+            <div class="payment-date">On 30 Sep 2023</div>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">Payment History</h2>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Payment ID</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#PAY-9872</td>
+                <td>30 Sep 2023</td>
+                <td>₹18,720</td>
+                <td><span class="status-badge status-delivered">Completed</span></td>
+                <td><button class="btn btn-sm btn-outline">Download Invoice</button></td>
+              </tr>
+              <tr>
+                <td>#PAY-9871</td>
+                <td>15 Sep 2023</td>
+                <td>₹22,150</td>
+                <td><span class="status-badge status-delivered">Completed</span></td>
+                <td><button class="btn btn-sm btn-outline">Download Invoice</button></td>
+              </tr>
+              <tr>
+                <td>#PAY-9870</td>
+                <td>31 Aug 2023</td>
+                <td>₹19,840</td>
+                <td><span class="status-badge status-delivered">Completed</span></td>
+                <td><button class="btn btn-sm btn-outline">Download Invoice</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Support Section -->
+      <section id="support" class="page-section">
+        <h1 class="page-title">Support & Communication</h1>
+        <p class="page-subtitle">Get help and communicate with our support team</p>
+
+        <div class="support-container">
+          <div class="chat-container">
+            <div class="chat-header">
+              <h3>Yasai Support</h3>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="message support">
+                <div class="message-bubble">Hello! How can I help you today?</div>
+              </div>
+              <div class="message user">
+                <div class="message-bubble">I have an issue with order #ORD-7842</div>
+              </div>
+              <div class="message support">
+                <div class="message-bubble">I can see that order. What seems to be the problem?</div>
+              </div>
+            </div>
+            <div class="chat-input">
+              <input type="text" id="chatInput" placeholder="Type your message...">
+              <button class="btn btn-primary" id="sendMessage">Send</button>
+            </div>
+          </div>
+          <div class="ticket-list">
+            <div class="table-header">
+              <h2 class="table-title">Support Tickets</h2>
+              <button class="btn btn-primary" id="raiseTicket">Raise Ticket</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Subject</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#TKT-5421</td>
+                  <td>Payment issue for order #ORD-7830</td>
+                  <td><span class="status-badge status-pending">Open</span></td>
+                  <td>2 days ago</td>
+                </tr>
+                <tr>
+                  <td>#TKT-5418</td>
+                  <td>Delivery partner not responding</td>
+                  <td><span class="status-badge status-delivered">Resolved</span></td>
+                  <td>1 week ago</td>
+                </tr>
+                <tr>
+                  <td>#TKT-5412</td>
+                  <td>Product quality complaint</td>
+                  <td><span class="status-badge status-delivered">Resolved</span></td>
+                  <td>2 weeks ago</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notifications Section -->
+      <section id="notifications" class="page-section">
+        <h1 class="page-title">Notifications</h1>
+        <p class="page-subtitle">Stay updated with all your alerts and notifications</p>
+
+        <div class="table-container">
+          <div class="table-header">
+            <h2 class="table-title">All Notifications</h2>
+            <div class="table-actions">
+              <button class="btn btn-outline" id="markAllRead">Mark All as Read</button>
+              <button class="btn btn-outline" id="clearAll">Clear All</button>
+            </div>
+          </div>
+          <div class="notifications-list" id="notificationsList">
+            <div class="notification-item unread">
+              <div class="notification-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path
+                    d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="notification-content">
+                <div class="notification-title">New Order Received</div>
+                <div class="notification-desc">Order #ORD-7843 from Urban Kitchen</div>
+                <div class="notification-time">10 minutes ago</div>
+              </div>
+            </div>
+            <div class="notification-item unread">
+              <div class="notification-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 7L12 3L4 7V17L12 21L20 17V7Z" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12 21V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M9 9L12 12L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="notification-content">
+                <div class="notification-title">Delivery Update</div>
+                <div class="notification-desc">Order #ORD-7840 is out for delivery</div>
+                <div class="notification-time">1 hour ago</div>
+              </div>
+            </div>
+            <div class="notification-item">
+              <div class="notification-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 1V23" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path
+                    d="M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="notification-content">
+                <div class="notification-title">Payment Processed</div>
+                <div class="notification-desc">Payment of ₹18,720 has been credited to your account</div>
+                <div class="notification-time">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Farm Visit Requests Section -->
+      <section id="farm-visits" class="page-section">
+        <h1 class="page-title">Farm Visit Requests</h1>
+        <p class="page-subtitle">Manage requests from visitors interested in learning about your farm</p>
+
+        <div class="visit-requests">
+          <div class="visit-card">
+            <h3>School Educational Trip</h3>
+            <div class="visit-details">
+              <div class="visit-detail">
+                <span>Requested by:</span>
+                <span>Green Valley School</span>
+              </div>
+              <div class="visit-detail">
+                <span>Date Requested:</span>
+                <span>Oct 18, 2023</span>
+              </div>
+              <div class="visit-detail">
+                <span>Group Size:</span>
+                <span>25 students + 3 teachers</span>
+              </div>
+              <div class="visit-detail">
+                <span>Purpose:</span>
+                <span>Educational field trip</span>
+              </div>
+            </div>
+            <div class="visit-actions">
+              <button class="btn btn-sm btn-primary">Accept</button>
+              <button class="btn btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+          <div class="visit-card">
+            <h3>Agriculture Research Team</h3>
+            <div class="visit-details">
+              <div class="visit-detail">
+                <span>Requested by:</span>
+                <span>University of Agriculture</span>
+              </div>
+              <div class="visit-detail">
+                <span>Date Requested:</span>
+                <span>Oct 22, 2023</span>
+              </div>
+              <div class="visit-detail">
+                <span>Group Size:</span>
+                <span>5 researchers</span>
+              </div>
+              <div class="visit-detail">
+                <span>Purpose:</span>
+                <span>Organic farming research</span>
+              </div>
+            </div>
+            <div class="visit-actions">
+              <button class="btn btn-sm btn-primary">Accept</button>
+              <button class="btn btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+          <div class="visit-card">
+            <h3>Family Farm Tour</h3>
+            <div class="visit-details">
+              <div class="visit-detail">
+                <span>Requested by:</span>
+                <span>Rohit Sharma</span>
+              </div>
+              <div class="visit-detail">
+                <span>Date Requested:</span>
+                <span>Oct 25, 2023</span>
+              </div>
+              <div class="visit-detail">
+                <span>Group Size:</span>
+                <span>4 family members</span>
+              </div>
+              <div class="visit-detail">
+                <span>Purpose:</span>
+                <span>Educational experience</span>
+              </div>
+            </div>
+            <div class="visit-actions">
+              <button class="btn btn-sm btn-primary">Accept</button>
+              <button class="btn btn-sm btn-outline">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-container" style="margin-top: 30px;">
+          <div class="table-header">
+            <h2 class="table-title">Scheduled Visits</h2>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Visit ID</th>
+                <th>Visitor</th>
+                <th>Scheduled Date</th>
+                <th>Group Size</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#VIS-1021</td>
+                <td>Agriculture College</td>
+                <td>Oct 15, 2023</td>
+                <td>15 students</td>
+                <td>Field study</td>
+                <td><span class="status-badge status-pending">Confirmed</span></td>
+                <td><button class="btn btn-sm btn-outline">Details</button></td>
+              </tr>
+              <tr>
+                <td>#VIS-1020</td>
+                <td>Local Farmers Group</td>
+                <td>Oct 12, 2023</td>
+                <td>8 farmers</td>
+                <td>Knowledge sharing</td>
+                <td><span class="status-badge status-delivered">Completed</span></td>
+                <td><button class="btn btn-sm btn-outline">Feedback</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Learn Section -->
+      <section id="learn" class="page-section">
+        <h1 class="page-title">Learn</h1>
+        <p class="page-subtitle">Access educational resources to improve your farming practices</p>
+
+        <div class="dashboard-widgets">
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Farming Techniques</div>
+            </div>
+            <div class="widget-content">
+              <p>Learn about modern farming techniques</p>
+              <p>Organic farming methods</p>
+              <p>Crop rotation strategies</p>
+              <button class="btn btn-primary" style="margin-top: 10px;" onclick="redirectToLearn()">Explore
+                Resources</button>
+            </div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Market Insights</div>
+            </div>
+            <div class="widget-content">
+              <p>Current market trends</p>
+              <p>Pricing strategies</p>
+              <p>Customer preferences</p>
+              <button class="btn btn-primary" style="margin-top: 10px;" onclick="redirectToLearn()">View
+                Insights</button>
+            </div>
+          </div>
+          <div class="widget">
+            <div class="widget-header">
+              <div class="widget-title">Government Schemes</div>
+            </div>
+            <div class="widget-content">
+              <p>Subsidies and grants</p>
+              <p>Training programs</p>
+              <p>Equipment support</p>
+              <button class="btn btn-primary" style="margin-top: 10px;" onclick="redirectToLearn()">Learn More</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section id="settings" class="page-section">
+        <h1 class="page-title">Farm & Farmer Details</h1>
+        <p class="page-subtitle">Manage your account, farm details, and business information</p>
+
+        <div class="settings-form">
+          <div class="photo-upload">
+            <div class="photo-preview">
+              <div
+                style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f1f1f1; color: #888;">
+                Farmer Photo
+              </div>
+            </div>
+            <div>
+              <label class="upload-btn">
+                Upload Photo
+                <input type="file" style="display: none;" id="farmerPhoto">
+              </label>
+              <p style="font-size: 12px; color: #666; margin-top: 5px;">Recommended: Square image, max 2MB</p>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Farmer Name</label>
+              <input type="text" class="form-control" value="Sunil Kumar">
+            </div>
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" class="form-control" value="42">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Farm Name</label>
+              <input type="text" class="form-control" value="Green Fields Farm">
+            </div>
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <input type="number" class="form-control" value="15">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nearest City</label>
+              <select class="form-control">
+                <option>Select City</option>
+                <option selected>Sonipat</option>
+                <option>Delhi</option>
+                <option>Panipat</option>
+                <option>Rohtak</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Distance from City (km)</label>
+              <input type="number" class="form-control" value="12">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Farm Address</label>
+            <textarea class="form-control"
+              rows="3">Green Fields Farm, Village: Rajpur, District: Sonipat, Haryana - 131029</textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Farm Area (acres)</label>
+              <input type="number" class="form-control" value="8">
+            </div>
+            <div class="form-group">
+              <label>Main Crops</label>
+              <input type="text" class="form-control" value="Tomatoes, Onions, Potatoes, Carrots">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Farming Methods</label>
+              <select class="form-control">
+                <option>Traditional</option>
+                <option>Organic</option>
+                <option selected>Mixed (Traditional + Organic)</option>
+                <option>Hydroponic</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Water Source</label>
+              <select class="form-control">
+                <option>Tube Well</option>
+                <option selected>Canal</option>
+                <option>Rainwater</option>
+                <option>Mixed</option>
+              </select>
+            </div>
+          </div>
+          <div class="certificate-toggle">
+            <label class="toggle-switch">
+              <input type="checkbox" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Enable GST for Business</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>GST Number</label>
+              <input type="text" class="form-control" value="07AABCU9603R1ZM">
+            </div>
+            <div class="form-group">
+              <label>PAN Number</label>
+              <input type="text" class="form-control" value="ABCPS1234F">
+            </div>
+          </div>
+          <div class="certificate-toggle">
+            <label class="toggle-switch">
+              <input type="checkbox">
+              <span class="toggle-slider"></span>
+            </label>
+            <span>Udyam Certificate Registered</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bank Account Number</label>
+              <input type="text" class="form-control" value="XXXX XXXX 1234 5678">
+            </div>
+            <div class="form-group">
+              <label>IFSC Code</label>
+              <input type="text" class="form-control" value="SBIN0000123">
+            </div>
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary">Save Changes</button>
+            <button class="btn btn-outline" style="margin-left: 10px;">Change Password</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Team</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Know More</h4>
+          <ul class="footer-links">
+            <li><a href="#">Corporate Announcements</a></li>
+            <li><a href="#">Governance</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms of use</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Help</h4>
+          <ul class="footer-links">
+            <li><a href="#">Seller Support</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+            <li><a href="mailto:support@Yasai.com">support@Yasai.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © Yasai All Rights Reserved</p>
+        <p>License No. 10020064002537</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Page navigation functionality
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+
+      // Update active menu item
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      document.querySelector(`.sidebar-item[data-page="${pageId}"]`).classList.add('active');
+
+      // Close mobile menu if open
+      if (window.innerWidth <= 1024) {
+        document.getElementById('sidebar').classList.remove('active');
+      }
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+      document.getElementById('sidebar').classList.toggle('active');
+    });
+
+    // Initialize sidebar items
+    item.addEventListener('click', function () {
+      const pageId = this.getAttribute('data-page');
+      if (pageId === 'logout') {
+        window.location.href = 'index.html';
+        return;
+      }
+      showPage(pageId);
+    });
+
+    // Toggle product active status
+    document.querySelectorAll('.toggle-switch input').forEach(toggle => {
+      toggle.addEventListener('change', function () {
+        const productCard = this.closest('.product-card');
+        if (this.checked) {
+          productCard.style.opacity = '1';
+        } else {
+          productCard.style.opacity = '0.7';
+        }
+      });
+    });
+
+    // Mark notifications as read
+    document.querySelectorAll('.notification-item').forEach(item => {
+      item.addEventListener('click', function () {
+        this.classList.remove('unread');
+      });
+    });
+
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener('click', function (event) {
+      const sidebar = document.getElementById('sidebar');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      if (window.innerWidth <= 1024 &&
+        sidebar.classList.contains('active') &&
+        !sidebar.contains(event.target) &&
+        !mobileMenuBtn.contains(event.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+
+    // Auto-adjust layout based on screen size
+    function adjustLayout() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.getElementById('mainContent');
+
+      if (window.innerWidth <= 1024) {
+        sidebar.classList.remove('active');
+      } else {
+        sidebar.classList.add('active');
+      }
+    }
+
+    // Order filtering functionality
+    document.getElementById('applyFilters').addEventListener('click', function () {
+      const typeFilter = document.getElementById('orderTypeFilter').value;
+      const statusFilter = document.getElementById('orderStatusFilter').value;
+
+      alert(`Applied filters: Type - ${typeFilter}, Status - ${statusFilter}`);
+      // In a real application, this would filter the order table
+    });
+
+    // Inventory functionality
+    function updateStock(productName) {
+      const newStock = prompt(`Enter new stock quantity for ${productName}:`);
+      if (newStock !== null) {
+        alert(`Stock updated for ${productName} to ${newStock}`);
+        // In a real application, this would update the database
+      }
+    }
+
+    document.getElementById('lowStockAlert').addEventListener('click', function () {
+      alert('Showing low stock items that need restocking');
+    });
+
+    document.getElementById('adjustPricing').addEventListener('click', function () {
+      alert('Opening market pricing adjustment tool');
+    });
+
+    document.getElementById('stockHistory').addEventListener('click', function () {
+      alert('Showing stock history and trends');
+    });
+
+    document.getElementById('bulkUpdate').addEventListener('click', function () {
+      alert('Opening bulk stock update interface');
+    });
+
+    // Product catalog functionality
+    function editProduct(productName) {
+      alert(`Editing product: ${productName}`);
+      // In a real application, this would open an edit form
+    }
+
+    // Reports functionality
+    document.getElementById('generateReport').addEventListener('click', function () {
+      alert('Generating custom report...');
+      // In a real application, this would generate a report based on selected parameters
+    });
+
+    // Support functionality
+    document.getElementById('sendMessage').addEventListener('click', function () {
+      const messageInput = document.getElementById('chatInput');
+      const message = messageInput.value.trim();
+
+      if (message) {
+        const chatMessages = document.getElementById('chatMessages');
+        const newMessage = document.createElement('div');
+        newMessage.className = 'message user';
+        newMessage.innerHTML = `<div class="message-bubble">${message}</div>`;
+        chatMessages.appendChild(newMessage);
+
+        // Clear input
+        messageInput.value = '';
+
+        // Auto-scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Simulate support response after a delay
+        setTimeout(() => {
+          const supportResponse = document.createElement('div');
+          supportResponse.className = 'message support';
+          supportResponse.innerHTML = `<div class="message-bubble">Thank you for your message. We'll look into this and get back to you shortly.</div>`;
+          chatMessages.appendChild(supportResponse);
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+      }
+    });
+
+    document.getElementById('raiseTicket').addEventListener('click', function () {
+      alert('Opening ticket creation form');
+      // In a real application, this would open a form to create a new support ticket
+    });
+
+    // Notifications functionality
+    document.getElementById('markAllRead').addEventListener('click', function () {
+      document.querySelectorAll('.notification-item.unread').forEach(item => {
+        item.classList.remove('unread');
+      });
+      alert('All notifications marked as read');
+    });
+
+    document.getElementById('clearAll').addEventListener('click', function () {
+      if (confirm('Are you sure you want to clear all notifications?')) {
+        document.getElementById('notificationsList').innerHTML = '<p style="padding: 20px; text-align: center; color: #666;">No notifications</p>';
+      }
+    });
+
+    // Delivery tracking functionality
+    document.getElementById('refreshDeliveries').addEventListener('click', function () {
+      alert('Refreshing delivery status...');
+      // In a real application, this would fetch the latest delivery status
+    });
+
+    // Learn page redirect
+    function redirectToLearn() {
+      // In a real application, this would redirect to learn.html
+      alert('Redirecting to learning resources...');
+    }
+
+    // ===== NEW: CONTRIBUTION FUNCTIONALITY =====
+    window.contributeToRequirement = function (productName, price, inputId) {
+      const input = document.getElementById(inputId);
+      const quantity = parseInt(input.value);
+
+      if (!quantity || quantity <= 0) {
+        alert('⚠️ Please enter a valid quantity');
+        return;
+      }
+
+      const minQty = 10;
+      if (quantity < minQty) {
+        alert(`⚠️ Minimum contribution is ${minQty} kg`);
+        return;
+      }
+
+      const maxQty = inputId === 'contributeTomato' ? 350 :
+        inputId === 'contributeOnion' ? 500 :
+          inputId === 'contributePotato' ? 150 : 1000;
+
+      if (quantity > maxQty) {
+        alert(`⚠️ Only ${maxQty} kg still needed`);
+        return;
+      }
+
+      const totalValue = quantity * price;
+
+      // Add to My Contributions section
+      const container = document.getElementById('myContributionsContainer');
+      const newContribution = document.createElement('div');
+      newContribution.className = 'contribution-history-card';
+
+      let industryName = 'FreshFarms Industries';
+      if (productName.includes('Onions')) industryName = 'Spice Symphony';
+      if (productName.includes('Potatoes')) industryName = 'QuickBite Restaurants';
+
+      newContribution.innerHTML = `
+        <div class="history-header">
+          <div class="history-industry">
+            <div style="width: 45px; height: 45px; background: #fff5f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ef4f5f; font-size: 20px;">
+              <i class="fas fa-building"></i>
+            </div>
+            <div>
+              <h4 style="font-weight: 700; margin-bottom: 4px;">${industryName}</h4>
+              <p style="font-size: 13px; color: #666;">${productName}</p>
+            </div>
+          </div>
+          <span class="status-badge-contribution status-pending-contribution">
+            <i class="fas fa-clock"></i> Pending Confirmation
+          </span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 55px;">
+          <div>
+            <span style="font-size: 14px; color: #666;">Your Contribution</span>
+            <div style="display: flex; align-items: baseline; gap: 10px;">
+              <span style="font-size: 24px; font-weight: 700; color: #ef4f5f;">${quantity} kg</span>
+              <span style="font-size: 16px; font-weight: 600;">₹${totalValue}</span>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 13px; color: #666;">Requested on</span>
+            <div style="font-weight: 600;">Just now</div>
+          </div>
+        </div>
+      `;
+
+      container.prepend(newContribution);
+
+      // Clear input
+      input.value = '';
+
+      // Success message
+      alert(`✅ Success! You've committed ${quantity}kg of ${productName} worth ₹${totalValue}. The industry will confirm shortly.`);
+    };
+
+    // Load Industry Requirements
+    async function loadRequirements() {
+      const grid = document.getElementById('requirementsGrid');
+      if (!grid) return;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/industry/requirements');
+        const result = await response.json();
+
+        if (result.success) {
+          const requirements = result.data.requirements;
+          if (requirements.length === 0) {
+            grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">No active industry requirements at the moment.</p>';
+            return;
+          }
+
+          grid.innerHTML = '';
+          requirements.forEach(req => {
+            const progress = (req.committed_qty / req.required_qty) * 100;
+            const card = document.createElement('div');
+            card.className = 'contribution-card';
+            card.innerHTML = `
+              <div class="card-header">
+                <span class="industry-badge">
+                  <i class="fas fa-building"></i> ${req.industry_name}
+                </span>
+                <span class="product-tag">
+                  <i class="fas fa-clock"></i> Ends in ${req.days_left || 3} days
+                </span>
+              </div>
+              <div class="card-body">
+                <div class="product-title">
+                  <i class="fas fa-leaf" style="color: #ef4f5f;"></i>
+                  ${req.product_name}
+                </div>
+                <div class="requirement-details">
+                  <div class="detail-item">
+                    <div class="detail-label">Required</div>
+                    <div class="detail-value">${req.required_qty.toLocaleString()} ${req.unit || 'kg'}</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-label">Price/${req.unit || 'kg'}</div>
+                    <div class="detail-value price-highlight">₹${req.price_per_unit}</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-label">Total Value</div>
+                    <div class="detail-value">₹${(req.required_qty * req.price_per_unit).toLocaleString()}</div>
+                  </div>
+                </div>
+
+                <div class="progress-section">
+                  <div class="progress-header">
+                    <span>Committed</span>
+                    <span style="font-weight: 700; color: #ef4f5f;">${req.committed_qty}/${req.required_qty} ${req.unit || 'kg'}</span>
+                  </div>
+                  <div class="progress-bar-bg">
+                    <div class="progress-fill" style="width: ${progress}%;"></div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+                    <span style="font-size: 12px; color: #666;">${req.farmer_count || 0} farmers contributed</span>
+                    <span style="font-size: 12px; color: #ef4f5f;">${req.remaining_qty} ${req.unit || 'kg'} still needed</span>
+                  </div>
+                </div>
+
+                <div class="contribution-form">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <i class="fas fa-hand-holding-heart" style="color: #ef4f5f;"></i>
+                    <span style="font-weight: 600;">Your Contribution</span>
+                  </div>
+                  <div class="contribution-input-group">
+                    <input type="number" class="contribution-input" id="input-${req._id}"
+                      placeholder="Enter quantity (${req.unit || 'kg'})" min="10" max="${req.remaining_qty}">
+                    <button class="btn btn-primary"
+                      onclick="submitContribution('${req._id}', '${req.product_name}', ${req.price_per_unit}, 'input-${req._id}')">
+                      Commit
+                    </button>
+                  </div>
+                  <div class="max-hint">
+                    <i class="fas fa-info-circle"></i> Min 10 ${req.unit || 'kg'} • Available: ${req.remaining_qty} ${req.unit || 'kg'}
+                  </div>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error('Error loading requirements:', err);
+      }
+    }
+
+    // Load Farmer Contributions
+    async function loadContributions() {
+      const container = document.getElementById('myContributionsContainer');
+      if (!container) return;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/farmer/contributions', {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          }
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          const contributions = result.data.contributions;
+          if (contributions.length === 0) {
+            container.innerHTML = '<p style="text-align: center; padding: 20px; color: #666;">You haven\'t made any contributions yet.</p>';
+            return;
+          }
+
+          container.innerHTML = '';
+          contributions.forEach(con => {
+            const card = document.createElement('div');
+            card.className = 'contribution-history-card';
+            const statusClass = con.status === 'accepted' ? 'status-accepted' : 'status-pending-contribution';
+            const statusIcon = con.status === 'accepted' ? 'fas fa-check-circle' : 'fas fa-clock';
+            const statusText = con.status === 'accepted' ? 'Accepted' : 'Pending Confirmation';
+
+            card.innerHTML = `
+              <div class="history-header">
+                <div class="history-industry">
+                  <div style="width: 45px; height: 45px; background: #fff5f6; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ef4f5f; font-size: 20px;">
+                    <i class="fas fa-building"></i>
+                  </div>
+                  <div>
+                    <h4 style="font-weight: 700; margin-bottom: 4px;">${con.industry_name}</h4>
+                    <p style="font-size: 13px; color: #666;">${con.product_name}</p>
+                  </div>
+                </div>
+                <span class="status-badge-contribution ${statusClass}">
+                  <i class="${statusIcon}"></i> ${statusText}
+                </span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding-left: 55px;">
+                <div>
+                  <span style="font-size: 14px; color: #666;">Your Contribution</span>
+                  <div style="display: flex; align-items: baseline; gap: 10px;">
+                    <span style="font-size: 24px; font-weight: 700; color: #ef4f5f;">${con.quantity} kg</span>
+                    <span style="font-size: 16px; font-weight: 600;">₹${con.total_value.toLocaleString()}</span>
+                  </div>
+                </div>
+                <div style="text-align: right;">
+                  <span style="font-size: 13px; color: #666;">Date</span>
+                  <div style="font-weight: 600;">${new Date(con.created_at).toLocaleDateString()}</div>
+                </div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error('Error loading contributions:', err);
+      }
+    }
+
+    // Submit Contribution
+    async function submitContribution(reqId, productName, price, inputId) {
+      const input = document.getElementById(inputId);
+      const quantity = parseFloat(input.value);
+
+      if (!quantity || quantity <= 0) {
+        alert('Please enter a valid quantity');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:5000/api/farmer/contributions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({
+            requirement_id: reqId,
+            quantity: quantity
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert(`✅ Success! You've committed ${quantity}kg of ${productName}.`);
+          loadRequirements();
+          loadContributions();
+        } else {
+          alert('Error: ' + (result.error || 'Failed to submit contribution'));
+        }
+      } catch (err) {
+        console.error('Error submitting contribution:', err);
+        alert('Network error. Is the backend server running?');
+      }
+    }
+
+    // Initialize layout on page load
+    window.addEventListener('load', adjustLayout);
+    window.addEventListener('resize', adjustLayout);
+
+    // Add Product submission logic
+    async function submitNewProduct() {
+      const data = {
+        name: document.getElementById('newName').value,
+        category: document.getElementById('newCategory').value,
+        price_restaurant: document.getElementById('priceRestaurant').value,
+        price_retailer: document.getElementById('priceRetailer').value,
+        price_wholesaler: document.getElementById('priceWholesaler').value,
+        unit: document.getElementById('newUnit').value,
+        stock: document.getElementById('newStock').value,
+        min_stock: document.getElementById('minStock').value,
+        harvested_date: document.getElementById('harvestDate').value,
+        fertilizers: document.getElementById('fertilizers').value,
+        description: document.getElementById('productDesc').value
+      };
+
+      // Basic validation
+      if (!data.name || !data.category || !data.price_restaurant || !data.stock) {
+        alert('Please fill in all required fields (Name, Category, Price, Stock)');
+        return;
+      }
+
+      const btn = document.querySelector('#add-product .btn-primary');
+      const originalText = btn.innerText;
+      btn.innerText = 'Adding...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/farmer/products', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert('Product added successfully!');
+          // Redirect to product catalog or refresh list
+          showPage('products');
+          // Clear form
+          document.querySelectorAll('#add-product input, #add-product textarea, #add-product select').forEach(el => el.value = '');
+        } else {
+          alert('Error: ' + (result.error || 'Failed to add product'));
+        }
+      } catch (err) {
+        console.error('Error adding product:', err);
+        alert('Network error. Is the backend server running?');
+      } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+      }
+    }
+
+    // Load Products dynamically
+    async function loadProducts() {
+      const grid = document.getElementById('productsGrid');
+      if (!grid) return;
+
+      try {
+        const response = await fetch('http://localhost:5000/api/farmer/products', {
+          headers: {
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          }
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          const products = result.data.products;
+          if (products.length === 0) {
+            grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">No products found in your catalog. Add your first product!</p>';
+            return;
+          }
+
+          grid.innerHTML = '';
+          products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+              <div class="product-image">${product.name} Image</div>
+              <div class="product-info">
+                <div class="product-name">${product.name}</div>
+                <div class="price-tiers">
+                  <div class="price-tier">
+                    <div class="price-tier-label">Restaurant</div>
+                    <div class="price-tier-value">₹${product.price_restaurant}/${product.unit}</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Retailer</div>
+                    <div class="price-tier-value">₹${product.price_retailer}/${product.unit}</div>
+                  </div>
+                  <div class="price-tier">
+                    <div class="price-tier-label">Wholesaler</div>
+                    <div class="price-tier-value">₹${product.price_wholesaler}/${product.unit}</div>
+                  </div>
+                </div>
+                <div class="product-details">
+                  <span>Category: ${product.category}</span>
+                  <span>Stock: ${product.stock} ${product.unit}</span>
+                </div>
+                <div class="product-actions">
+                  <label class="toggle-switch">
+                    <input type="checkbox" ${product.is_active ? 'checked' : ''} onchange="toggleProductStatus('${product._id}', this.checked)">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <button class="btn btn-sm btn-outline" onclick="editProduct('${product._id}')">Edit</button>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error('Error loading products:', err);
+      }
+    }
+
+    // Initial load
+    window.addEventListener('load', () => {
+      adjustLayout();
+      loadProducts();
+    });
+
+    // Update showPage to reload products if needed
+    const originalShowPage = showPage;
+    showPage = function (pageId) {
+      originalShowPage(pageId);
+      if (pageId === 'products') {
+        loadProducts();
+      } else if (pageId === 'contributions') {
+        loadRequirements();
+        loadContributions();
+      }
+    };
+
+    async function toggleProductStatus(productId, isActive) {
+      try {
+        await fetch(`http://localhost:5000/api/farmer/products/${productId}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          },
+          body: JSON.stringify({ is_active: isActive })
+        });
+      } catch (err) {
+        console.error('Error toggling product status:', err);
+      }
+    }
+  </script>
+</body>
+
+</html>

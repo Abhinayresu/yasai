@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Agreement - Yasai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ef4f5f;
+            --secondary-color: #1c1c1c;
+            --text-muted: #718096;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #f1f3f5;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: #fff;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--text-muted);
+            font-size: 10px;
+            display: block;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1c1c1c 0%, #333 100%);
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #cbd5e0;
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .main-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+        }
+
+        .content {
+            background: #fff;
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+
+        .content section {
+            margin-bottom: 50px;
+        }
+
+        .content h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .content p {
+            margin-bottom: 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content ul {
+            margin: 15px 0 25px 20px;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .content li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            width: 100%;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .download-btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .signature-box {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            background: #fafafa;
+        }
+
+        .signature-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+        }
+
+        .signature-line {
+            border-bottom: 2px solid var(--secondary-color);
+            width: 200px;
+            margin: 20px auto;
+            padding-top: 20px;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 24px;
+            color: #3182ce;
+        }
+
+        footer {
+            background: #fff;
+            padding: 60px 5%;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-card {
+                position: static;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Yasai<span>to farmers</span></a>
+        <div style="display:flex; gap:20px;">
+            <a href="authentication.html"
+                style="text-decoration:none; color:var(--text-muted); font-weight:600; font-size:14px;">Log In</a>
+            <a href="buypage.html"
+                style="text-decoration:none; color:var(--primary-color); font-weight:700; font-size:14px;">Marketplace</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Farmer Vendor Agreement</h1>
+        <p>Partnership for Progress. Formalizing the direct-to-buyer agricultural relationship.</p>
+    </div>
+
+    <div class="main-container">
+        <main class="content">
+            <section>
+                <h2>FARMER VENDOR AGREEMENT</h2>
+                <p>This Agreement is made between <strong>Yasai Platform</strong> ("Company") and the <strong>Registered
+                        Farmer</strong> ("Vendor"). By registering as a seller, you agree to the following legally
+                    binding terms:</p>
+
+                <h3>1. Scope of Services</h3>
+                <p>The Vendor agrees to:</p>
+                <ul>
+                    <li>List all agricultural products truthfully and accurately on the platform.</li>
+                    <li>Maintain high quality standards consistent with the product descriptions.</li>
+                    <li>Fulfill confirmed orders within the specified dispatch timelines.</li>
+                    <li>Adhere to fair pricing practices designated for the respect of the consumer and the platform.
+                    </li>
+                </ul>
+
+                <h3>2. Pricing & Commissions</h3>
+                <p>The Vendor maintains full independence in setting product prices. Yasai will disclose any platform
+                    commissions or technology fees clearly before any transaction is finalized. The Vendor acknowledges
+                    that prices are visible to various buyer tiers (Retail, Wholesale, Industry).</p>
+
+                <h3>3. Delivery Obligations</h3>
+                <p>Timely fulfillment is critical. The Vendor must dispatch goods as per the agreed schedule. Repeated
+                    failure to meet delivery obligations or quality standards may result in temporary or permanent
+                    suspension from the Yasai marketplace.</p>
+
+                <h3>4. Payment Settlement</h3>
+                <p>Payments for successful deliveries will be credited to the Vendor's registered bank account within
+                    <strong>3–7 business days</strong> post-delivery confirmation. Any disputes raised by the buyer may
+                    delay or withhold settlement until resolution.</p>
+
+                <h3>5. Termination</h3>
+                <p>Either party may terminate this agreement with a 15-day written notice. Termination does not absolve
+                    either party of liabilities incurred during the period of the agreement (e.g., pending deliveries or
+                    payments).</p>
+
+                <h3>6. Governing Law</h3>
+                <p>This Agreement shall be governed by and construed in accordance with the laws of India. Any disputes
+                    arising shall be subject to the exclusive jurisdiction of the courts of the Company’s registered
+                    office state.</p>
+
+                <div class="signature-box" id="sigContainer">
+                    <p style="font-weight: 700; margin-bottom: 15px;">Digital Signature Section</p>
+                    <input type="text" id="signerName" placeholder="Type your Full Name to sign"
+                        oninput="updateSignature()">
+                    <div class="signature-line" id="sigDisplay">Signature</div>
+                    <p style="font-size: 11px; color: var(--text-muted);">By typing your name above, you acknowledge
+                        this as a valid digital signature for the Yasai Vendor Agreement.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <div class="sidebar-card">
+                <h4>Agreement Actions</h4>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Keep a copy of this agreement
+                    for your records.</p>
+
+                <button class="download-btn" onclick="downloadPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    Download as PDF
+                </button>
+
+                <div style="background: #f0fff4; padding: 15px; border-radius: 12px; font-size: 13px; color: #2f855a;">
+                    <i class="fas fa-certificate" style="margin-right: 5px;"></i>
+                    Verified Farmer Agreement
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">About Us</a></li>
+                    <li><a href="buypage.html">Marketplace</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="payment-terms.html">Payment Terms</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="refund-policy.html">Refund & Cancellation</a></li>
+                    <li><a href="legal-disclaimer.html">Legal Disclaimer</a></li>
+                    <li><a href="data-protection.html">Data Protection</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>For Farmers</h4>
+                <ul class="footer-links">
+                    <li><a href="farmerpage.html">Sell on Yasai</a></li>
+                    <li><a href="vendor-agreement.html" style="font-weight:700; color:var(--primary-color);">Vendor
+                            Agreement</a></li>
+                </ul>
+            </div>
+        </div>
+        <p class="copyright">Copyright &copy; 2026 Yasai Marketplace. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function updateSignature() {
+            const name = document.getElementById('signerName').value;
+            const display = document.getElementById('sigDisplay');
+            display.innerText = name || 'Signature';
+        }
+
+        function downloadPDF() {
+            const name = document.getElementById('signerName').value;
+            if (!name) {
+                alert('Please enter your full name in the signature box before downloading.');
+                return;
+            }
+
+            // Mock PDF Download process
+            alert(`Generating dynamic PDF for ${name}...\n\nAgreement Date: ${new Date().toLocaleDateString()}\nStatus: Signed Digitally\n\nYour download will start shortly.`);
+
+            // In a real app we'd trigger a PDF generation or download a static file
+            console.log('PDF Download Triggered');
+        }
+    </script>
+</body>
+
+</html>
